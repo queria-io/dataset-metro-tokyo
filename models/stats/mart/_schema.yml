@@ -294,6 +294,16 @@ models:
       - name: sex
       - name: unemployment_rate
       - name: report_year
+  - name: labour_force_unemployment_rate_quarterly
+    access: public
+    columns:
+      - name: year
+      - name: quarter
+      - name: area
+      - name: sex
+      - name: unemployment_rate
+      - name: report_year
+      - name: report_quarter
   - name: labour_force_activity
     access: public
     columns:
