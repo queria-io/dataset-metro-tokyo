@@ -74,6 +74,8 @@ sources:
     url: https://catalog.data.metro.tokyo.lg.jp/organization/t000003
   - id: rd-index
     url: https://www.toukei.metro.tokyo.lg.jp/roudou/rd-index.htm
+  - id: sb-index
+    url: https://www.toukei.metro.tokyo.lg.jp/seikei/sb-index.htm
 contributors:
   - id: metro
     title: 東京都

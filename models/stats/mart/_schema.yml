@@ -351,3 +351,12 @@ models:
       - name: age_group
       - name: value
       - name: report_year
+  - name: household_budget
+    access: public
+    columns:
+      - name: year
+      - name: item
+      - name: unit
+      - name: value
+      - name: nominal_growth_rate
+      - name: real_growth_rate
