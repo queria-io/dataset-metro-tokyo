@@ -38,6 +38,7 @@ from pipelines.geocode import geocode
 from pipelines.hokenjo import download_hokenjo
 from pipelines.labour_bonus import download_labour_bonus
 from pipelines.household_budget import download_household_budget
+from pipelines.household_budget_by_income import download_household_budget_by_income
 from pipelines.labour_earnings import download_labour_earnings
 from pipelines.labour_earnings_by_employment_type import (
     download_labour_earnings_by_employment_type,
@@ -226,9 +227,10 @@ def main():
     logger.info("28/32: stats (東京の労働力の四半期平均の就業状態・活動状態別15歳以上人口)")
     download_labour_force_activity_quarterly("data/labour_force_activity_quarterly")
 
-    # 29. 東京都生計分析調査（都民のくらしむき。年報の一覧から最新年の長期時系列表1を解決する）
+    # 29. 東京都生計分析調査（都民のくらしむき。年報の一覧から最新年の長期時系列表1と、各年報の第3表を解決する）
     logger.info("29/32: stats (都民のくらしむきの家計収支)")
     download_household_budget("data/household_budget")
+    download_household_budget_by_income("data/household_budget_by_income")
 
     # 30. 東京都第3次産業活動指数（CKAN のパッケージから月次の2ファイルを解決する）
     logger.info("30/32: industry (第3次産業活動指数)")
