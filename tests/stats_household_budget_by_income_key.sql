@@ -52,12 +52,13 @@ against_long_series as (
 ),
 
 matched_years as (
-    select i.year, count(*) as matched
-    from {{ ref('household_budget_by_income') }} as i
-    inner join {{ ref('household_budget') }} as h
+    select y.year, count(h.item) as matched
+    from (select distinct year from {{ ref('household_budget_by_income') }}) as y
+    left join {{ ref('household_budget_by_income') }} as i
+        on y.year = i.year and i.income_class = '都平均'
+    left join {{ ref('household_budget') }} as h
         on i.year = h.year and i.item = h.item
-    where i.income_class = '都平均'
-    group by i.year
+    group by y.year
 )
 
 select year, item, 'duplicate' as check_name
