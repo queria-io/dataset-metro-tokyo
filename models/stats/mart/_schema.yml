@@ -324,6 +324,16 @@ models:
       - name: value
       - name: report_year
       - name: report_quarter
+  - name: labour_force_status_quarterly
+    access: public
+    columns:
+      - name: year
+      - name: quarter
+      - name: sex
+      - name: item
+      - name: value
+      - name: report_year
+      - name: report_quarter
   - name: labour_force_by_age
     access: public
     columns:

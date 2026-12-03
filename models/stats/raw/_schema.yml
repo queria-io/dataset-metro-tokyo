@@ -43,6 +43,8 @@ models:
   - name: raw_labour_force_activity_source
   - name: raw_labour_force_activity_quarterly
   - name: raw_labour_force_activity_quarterly_source
+  - name: raw_labour_force_status_quarterly
+  - name: raw_labour_force_status_quarterly_source
   - name: raw_labour_force_by_age
   - name: raw_labour_force_by_age_source
   - name: raw_labour_force_by_occupation
