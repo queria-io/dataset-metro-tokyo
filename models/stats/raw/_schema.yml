@@ -53,3 +53,5 @@ models:
   - name: raw_labour_force_by_employment_type_source
   - name: raw_household_budget
   - name: raw_household_budget_source
+  - name: raw_household_budget_by_income
+  - name: raw_household_budget_by_income_source

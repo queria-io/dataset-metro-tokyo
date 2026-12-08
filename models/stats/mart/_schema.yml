@@ -370,3 +370,13 @@ models:
       - name: value
       - name: nominal_growth_rate
       - name: real_growth_rate
+  - name: household_budget_by_income
+    access: public
+    columns:
+      - name: year
+      - name: income_class
+      - name: item
+      - name: unit
+      - name: value
+      - name: share
+      - name: growth_rate
