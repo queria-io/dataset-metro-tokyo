@@ -89,8 +89,10 @@ def _item_name(raw: str) -> tuple[str, str | None]:
     return name, None
 
 
-def _parse(text: str, report_year: int) -> list[dict]:
-    """第3表の CSV を、階級 × 項目の行に分ける。
+def _parse(
+    text: str, report_year: int, class_field: str = "income_class"
+) -> list[dict]:
+    """第3表（と同じ形の表）の CSV を、階級 × 項目の行に分ける。階級の名前は class_field に入れる。
 
     項目は上位の項目の名前を「／」でつないだもの、値は原典の文字列のまま
     （「-」は該当なし、空欄は原典に無い列）。
@@ -137,7 +139,7 @@ def _parse(text: str, report_year: int) -> list[dict]:
             records.append(
                 {
                     "report_year": str(report_year),
-                    "income_class": income_class,
+                    class_field: income_class,
                     "item": item,
                     "unit": unit,
                     "value": row[measures["value"]].strip(),

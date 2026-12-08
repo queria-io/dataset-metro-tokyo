@@ -380,3 +380,12 @@ models:
       - name: value
       - name: share
       - name: growth_rate
+  - name: household_budget_by_age
+    access: public
+    columns:
+      - name: year
+      - name: age_class
+      - name: item
+      - name: unit
+      - name: value
+      - name: share
