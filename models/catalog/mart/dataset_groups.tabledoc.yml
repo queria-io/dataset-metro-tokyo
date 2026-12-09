@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: データセット分野
-description: 東京都オープンデータカタログのデータセットと分野分類の対応です。
+title:
+  ja: データセット分野
+  en: Dataset categories
+description:
+  ja: |-
+    東京都オープンデータカタログのデータセットと分野分類の対応です。
+  en: |-
+    Mapping between datasets in the Tokyo Metropolitan Open Data Catalog and their subject categories.
 topics:
   - 東京都
   - オープンデータ

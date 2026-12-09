@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 地域・年齢別人口
-description: |-
-  都内の区市町村が公開する「地域・年齢別人口」（自治体標準オープンデータセット）を統合したものです。1 行が 1 地域・調査年月日で、男女別の人口・5 歳階級の人口・世帯数を持ちます。
+title:
+  ja: 地域・年齢別人口
+  en: Population by area and age
+description:
+  ja: |-
+    都内の区市町村が公開する「地域・年齢別人口」（自治体標準オープンデータセット）を統合したものです。1 行が 1 地域・調査年月日で、男女別の人口・5 歳階級の人口・世帯数を持ちます。
 
-  - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
-  - 町丁字ごとに公開する自治体と、自治体全体の 1 行だけの自治体があります
-  - 年齢階級を縦持ちにしたものは `ods.population_by_age` にあります
+    - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
+    - 町丁字ごとに公開する自治体と、自治体全体の 1 行だけの自治体があります
+    - 年齢階級を縦持ちにしたものは `ods.population_by_age` にあります
+  en: |-
+    Aggregates the "population by area and age" files published by municipalities in Tokyo, based on the Standard Open Dataset for Local Governments (自治体標準オープンデータセット). Each row is one area and one survey date, with population by sex, population by 5-year age group, and number of households.
+
+    - Only some municipalities publish this data. See `ods.source_files` for which municipalities' files are included.
+    - Some municipalities publish by town and block (chome), and others publish only one row for the whole municipality.
+    - A long-format version with one row per age group is in `ods.population_by_age`.
 topics:
   - 東京都
   - 人口

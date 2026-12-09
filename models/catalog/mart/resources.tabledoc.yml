@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: リソース一覧
-description: |-
-  東京都オープンデータカタログのデータセットのリソース（配布ファイル）の一覧です。ファイル名・形式・ダウンロード URL を持ちます。
+title:
+  ja: リソース一覧
+  en: Resource list
+description:
+  ja: |-
+    東京都オープンデータカタログのデータセットのリソース（配布ファイル）の一覧です。ファイル名・形式・ダウンロード URL の列があります。
 
-  - ファイルの更新で URL が変わることがあります。このテーブルの最新の URL を使ってください
+    - ファイルを更新すると URL が変わることがあります。このテーブルの最新の URL を使ってください
+  en: |-
+    The list of resources (distributed files) of datasets in the Tokyo Metropolitan Open Data Catalog, with file name, format, and download URL.
+
+    - The URL may change when a file is updated. Use the latest URL in this table.
 topics:
   - 東京都
   - オープンデータ

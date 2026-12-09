@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 東京都第3次産業活動指数（月次）
-description: |-
-  東京都総務局統計部が公表する第3次産業活動指数（平成27年=100）の月次です。電気・ガス・熱供給・水道業、情報通信業、運輸業、卸売・小売業、金融・保険業、不動産業、サービス業などの業種別に、原指数と季節調整済指数を持ちます。1 行が 1 か月・業種・指数の種類で、2013 年 1 月からです。
+title:
+  ja: 東京都第3次産業活動指数（月次）
+  en: Tokyo Tertiary Industry Activity Index (monthly)
+description:
+  ja: |-
+    東京都総務局統計部が公表する第3次産業活動指数（平成27年=100）の月次の値です。電気・ガス・熱供給・水道業、情報通信業、運輸業、卸売・小売業、金融・保険業、不動産業、サービス業などの業種別に、原指数と季節調整済指数があります。1 行は、1 か月・1 業種・1 種類の指数で、2013 年 1 月以降を収録しています。
 
-  - index_type は original（原指数）と seasonally_adjusted（季節調整済指数）です。月ごとの変化を見るときは季節調整済、前年同月と比べるときは原指数を使います
-  - item_class は品目の階層です。0 は第3次産業総合、1〜5 は大分類・中分類・小分類・細分類・細々分類で、11・12 は原典の再編集系列です。階層をまたいで足すと二重に数えます
-  - weight は第3次産業総合を 10000 としたウェイトです
-  - 業種の系列がまだ無い月の index_value は空です
+    - index_type は original（原指数）と seasonally_adjusted（季節調整済指数）です。月ごとの変化を見るときは季節調整済指数、前年同月と比べるときは原指数を使います
+    - item_class は品目の階層です。0 は第3次産業総合、1〜5 は大分類・中分類・小分類・細分類・細々分類で、11・12 は原典の再編集系列です。階層をまたいで合計すると二重に集計されます
+    - weight は、第3次産業総合を 10000 としたウェイトです
+    - 業種の系列がまだ無い月は、index_value が空です
+  en: |-
+    Monthly values of the Tertiary Industry Activity Index (2015 = 100) published by the Statistics Division of the Tokyo Metropolitan Bureau of General Affairs. It provides the original index and the seasonally adjusted index by industry, such as electricity, gas, heat supply and water, information and communications, transport, wholesale and retail trade, finance and insurance, real estate, and services. Each row is one month, one industry, and one type of index, from January 2013.
+
+    - index_type is original (original index) or seasonally_adjusted (seasonally adjusted index). Use the seasonally adjusted index to look at month-to-month changes, and the original index to compare with the same month of the previous year.
+    - item_class is the item hierarchy level. 0 is the total of the tertiary industry; 1 to 5 are the major, medium, minor, detailed, and sub-detailed classifications; 11 and 12 are re-edited series from the source. Summing across levels counts values more than once.
+    - weight is the weight with the total of the tertiary industry set to 10000.
+    - index_value is empty for months in which the series for an industry does not exist yet.
 topics:
   - 東京都
   - 第3次産業

@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 小中学校通学区域
-description: |-
-  都内の区市町村が公開する「小中学校通学区域情報」（自治体標準オープンデータセット）を統合したものです。1 行が 1 学校の通学区域で、区域の住所をセミコロン区切りで持ちます。
+title:
+  ja: 小中学校通学区域
+  en: Elementary and junior high school districts
+description:
+  ja: |-
+    都内の区市町村が公開する「小中学校通学区域情報」（自治体標準オープンデータセット）を統合したものです。1 行が 1 学校の通学区域で、区域の住所をセミコロン区切りで持ちます。
 
-  - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
-  - 学校の位置は `nlftp.facility.schools` にあります
+    - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
+    - 学校の位置は `nlftp.facility.schools` にあります
+  en: |-
+    Aggregates the "elementary and junior high school district information" files published by municipalities in Tokyo, based on the Standard Open Dataset for Local Governments (自治体標準オープンデータセット). Each row is the school district of one school, with the addresses in the district separated by semicolons.
+
+    - Only some municipalities publish this data. See `ods.source_files` for which municipalities' files are included.
+    - School locations are in `nlftp.facility.schools`.
 topics:
   - 東京都
   - 教育

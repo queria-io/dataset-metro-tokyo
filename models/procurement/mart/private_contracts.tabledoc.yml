@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 随意契約の締結状況
-description: |-
-  都内の区市町村が公表した随意契約の締結状況です。1 行が 1 契約で、件名・業種・契約金額・契約年月日・履行期間・契約者・区内外・随意契約の理由を持ちます。今は練馬区（令和2年12月以降）だけを収録しています。
+title:
+  ja: 随意契約の締結状況
+  en: Negotiated contracts
+description:
+  ja: |-
+    都内の区市町村が公表した、随意契約の締結状況です。1 行は 1 契約で、件名・業種・契約金額・契約年月日・履行期間・契約者・区内外・随意契約の理由の列があります。今は練馬区（令和2年12月以降）だけを収録しています。
 
-  - 区市町村は 4 か月ごとに公表します。どの期間を取り込めたかは `procurement.source_files` にあります
-  - 単価契約の契約金額は単価の合計額です。複数単価契約など金額の記載が無い契約は `contract_amount` が NULL です。電気の単価など小数で書かれた金額は `contract_amount_text` にだけあります
-  - 見出しが「契約金額（契約変更後の金額含む）」の表（令和5年12月以降の一部）では、契約変更後の金額です
+    - 区市町村は 4 か月ごとに公表します。どの期間を取り込めたかは `procurement.source_files` で確認できます
+    - 単価契約の契約金額は、単価の合計額です。複数単価契約など金額の記載が無い契約は、`contract_amount` が NULL です。電気の単価など小数で書かれた金額は、`contract_amount_text` にだけあります
+    - 見出しが「契約金額（契約変更後の金額含む）」の表（令和5年12月以降の一部）では、契約変更後の金額です
+  en: |-
+    Status of negotiated (non-competitive) contracts published by municipalities in Tokyo. Each row is one contract, with title, business type, contract amount, contract date, performance period, contractor, whether the contractor is inside or outside the ward, and the reason for the negotiated contract. Currently only Nerima Ward (December 2020 (Reiwa 2) onward) is included.
+
+    - Municipalities publish every four months. See `procurement.source_files` for which periods were imported.
+    - For unit-price contracts, the contract amount is the sum of the unit prices. For contracts without an amount, such as multiple-unit-price contracts, `contract_amount` is NULL. Amounts written with decimals, such as unit prices for electricity, are only in `contract_amount_text`.
+    - In tables whose heading is "Contract amount (including amount after contract change)" (some tables from December 2023 (Reiwa 5) onward), the value is the amount after the change.
 topics:
   - 東京都
   - 練馬区
