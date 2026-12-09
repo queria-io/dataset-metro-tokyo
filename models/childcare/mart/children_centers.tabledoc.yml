@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 児童館
-description: |-
-  東京都福祉局「社会福祉施設等一覧」の都内の児童館の一覧です。施設名・設置主体・所在地・位置を持ちます。
+title:
+  ja: 児童館
+  en: Children's centers
+description:
+  ja: |-
+    東京都福祉局「社会福祉施設等一覧」の、都内の児童館の一覧です。施設名・設置主体・所在地・位置の列があります。
 
-  - 年 2 回（5 月時点・10 月時点）更新される一覧の最新のものを取り込みます（`source_edition`）
-  - 定員は原典がすべて「-」なので、全行 NULL です
+    - 年 2 回（5 月時点・10 月時点）更新される一覧のうち、最新のものを取り込みます（`source_edition`）
+    - 定員は、原典のすべての行が「-」のため、全行 NULL です
+  en: |-
+    The list of children's centers (jidokan) in Tokyo, from the "List of Social Welfare Facilities" of the Tokyo Metropolitan Bureau of Social Welfare. It has facility name, operator type, address, and location.
+
+    - The list is updated twice a year (May and October). The latest edition is imported (see `source_edition`).
+    - Capacity is NULL in all rows because the source shows "-" for every facility.
 topics:
   - 東京都
   - 子育て

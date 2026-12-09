@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 医療機関
-description: |-
-  都内の区市町村と東京都保健医療局が公開する「医療機関一覧」（自治体標準オープンデータセット）を統合したものです。診療科目・病床数・診療日時を持ちます。
+title:
+  ja: 医療機関
+  en: Medical institutions
+description:
+  ja: |-
+    都内の区市町村と東京都保健医療局が公開する「医療機関一覧」（自治体標準オープンデータセット）を統合したものです。診療科目・病床数・診療日時を持ちます。
 
-  - 東京都の都全域のデータと区市町村のデータで、同じ医療機関が重複することがあります
-  - 地図に表示するときは、Queria が付与した `geo_latitude`・`geo_longitude` を使ってください（由来は `geo_source`）
+    - 東京都の都全域のデータと区市町村のデータで、同じ医療機関が重複することがあります
+    - 地図に表示するときは、Queria が付与した `geo_latitude`・`geo_longitude` を使ってください（由来は `geo_source`）
+  en: |-
+    Aggregates the "medical institution list" files published by municipalities in Tokyo and the Tokyo Metropolitan Bureau of Public Health, based on the Standard Open Dataset for Local Governments (自治体標準オープンデータセット). It has medical departments, number of beds, and consultation hours.
+
+    - The same medical institution can appear twice, once in the Tokyo-wide data of the Metropolitan Government and once in a municipality's data.
+    - To show points on a map, use `geo_latitude` and `geo_longitude`, which Queria assigned (see `geo_source` for how they were derived).
 topics:
   - 東京都
   - 医療

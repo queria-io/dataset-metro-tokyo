@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 文化財
-description: |-
-  都内の区市町村が公開する「文化財一覧」（自治体標準オープンデータセット）を統合したものです。分類・種類・所有者・指定日・所在地を持ちます。
+title:
+  ja: 文化財
+  en: Cultural properties
+description:
+  ja: |-
+    都内の区市町村が公開する「文化財一覧」（自治体標準オープンデータセット）を統合したものです。分類・種類・所有者・指定日・所在地を持ちます。
 
-  - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
-  - 地図に表示するときは、Queria が付与した `geo_latitude`・`geo_longitude` を使ってください（由来は `geo_source`）
-  - 無形文化財や住所非公開のものは位置がありません
+    - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
+    - 地図に表示するときは、Queria が付与した `geo_latitude`・`geo_longitude` を使ってください（由来は `geo_source`）
+    - 無形文化財や住所非公開のものは位置がありません
+  en: |-
+    Aggregates the "cultural property list" files published by municipalities in Tokyo, based on the Standard Open Dataset for Local Governments (自治体標準オープンデータセット). It has classification, type, owner, designation date, and address.
+
+    - Only some municipalities publish this data. See `ods.source_files` for which municipalities' files are included.
+    - To show points on a map, use `geo_latitude` and `geo_longitude`, which Queria assigned (see `geo_source` for how they were derived).
+    - Intangible cultural properties and properties whose addresses are not public have no location.
 topics:
   - 東京都
   - 文化財

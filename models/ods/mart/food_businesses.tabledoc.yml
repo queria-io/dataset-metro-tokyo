@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 食品等営業許可・届出
-description: |-
-  都内の区市町村が公開する「食品等営業許可・届出一覧」（自治体標準オープンデータセット）を統合したものです。1 行が 1 施設で、営業の種類・業態・所在地・許可年月日を持ちます。
+title:
+  ja: 食品等営業許可・届出
+  en: Food business permits and notifications
+description:
+  ja: |-
+    都内の区市町村が公開する「食品等営業許可・届出一覧」（自治体標準オープンデータセット）を統合したものです。1 行が 1 施設で、営業の種類・業態・所在地・許可年月日を持ちます。
 
-  - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
-  - 地図に表示するときは、Queria が付与した `geo_latitude`・`geo_longitude` を使ってください（由来は `geo_source`）
-  - 東京都の保健所台帳は `public_health_centers.food_establishments` にあります
+    - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
+    - 地図に表示するときは、Queria が付与した `geo_latitude`・`geo_longitude` を使ってください（由来は `geo_source`）
+    - 東京都の保健所台帳は `public_health_centers.food_establishments` にあります
+  en: |-
+    Aggregates the "food business permit and notification list" files published by municipalities in Tokyo, based on the Standard Open Dataset for Local Governments (自治体標準オープンデータセット). Each row is one facility, with the type of business, business format, address, and permit date.
+
+    - Only some municipalities publish this data. See `ods.source_files` for which municipalities' files are included.
+    - To show points on a map, use `geo_latitude` and `geo_longitude`, which Queria assigned (see `geo_source` for how they were derived).
+    - The registry of Tokyo Metropolitan health centers is in `public_health_centers.food_establishments`.
 topics:
   - 東京都
   - 食品

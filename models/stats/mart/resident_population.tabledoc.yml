@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 住民基本台帳による世帯と人口
-description: |-
-  東京都の住民基本台帳による世帯数と人口の月次の値です。1 行が 1 月・1 地域で、2001 年 1 月分からです。
+title:
+  ja: 住民基本台帳による世帯と人口
+  en: Households and population by Basic Resident Register
+description:
+  ja: |-
+    東京都の住民基本台帳による世帯数と人口の月次の値です。1 行が 1 月・1 地域で、2001 年 1 月分からです。
 
-  - 区部・市部などの集計行を含みます。区市町村だけを見るときは `area_type = '区市町村'` で絞ってください
-  - 外国人の人口は 2012 年 7 月分まで外国人登録者数、8 月分から住民基本台帳の人口です。この間の増減は制度の変更を含みます
+    - 区部・市部などの集計行を含みます。区市町村だけを見るときは `area_type = '区市町村'` で絞ってください
+    - 外国人の人口は 2012 年 7 月分まで外国人登録者数、8 月分から住民基本台帳の人口です。この間の増減は制度の変更を含みます
+  en: |-
+    Monthly number of households and population in Tokyo according to the Basic Resident Register. Each row is one month and one area, from January 2001.
+
+    - It includes aggregate rows such as ward areas and city areas. To look at municipalities only, filter with `area_type = '区市町村'`.
+    - Foreign population is the number of registered foreign nationals until July 2012, and the population in the Basic Resident Register from August 2012. Changes across this point include the effect of the system change.
 topics:
   - 東京都
   - 人口

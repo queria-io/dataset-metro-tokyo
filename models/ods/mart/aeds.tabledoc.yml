@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: AED設置箇所
-description: |-
-  都内の区市町村が公開する「AED設置箇所一覧」（自治体標準オープンデータセット）を統合したものです。設置位置・利用可能日時・小児対応設備の有無を持ちます。
+title:
+  ja: AED設置箇所
+  en: AED locations
+description:
+  ja: |-
+    都内の区市町村が公開する「AED設置箇所一覧」（自治体標準オープンデータセット）を統合したものです。設置位置・利用可能日時・小児対応設備の有無を持ちます。
 
-  - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
-  - 地図に表示するときは、Queria が付与した `geo_latitude`・`geo_longitude` を使ってください（由来は `geo_source`）
+    - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
+    - 地図に表示するときは、Queria が付与した `geo_latitude`・`geo_longitude` を使ってください（由来は `geo_source`）
+  en: |-
+    Aggregates the "AED location list" files published by municipalities in Tokyo, based on the Standard Open Dataset for Local Governments (自治体標準オープンデータセット). It has the installation location, available days and hours, and whether pediatric equipment is available.
+
+    - Only some municipalities publish this data. See `ods.source_files` for which municipalities' files are included.
+    - To show points on a map, use `geo_latitude` and `geo_longitude`, which Queria assigned (see `geo_source` for how they were derived).
 topics:
   - 東京都
   - AED

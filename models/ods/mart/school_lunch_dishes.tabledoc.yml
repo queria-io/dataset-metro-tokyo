@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 学校給食献立情報
-description: |-
-  都内の区市町村が公開する「学校給食献立情報」（自治体標準オープンデータセット）を統合したものです。1 行が 1 学校・提供日・料理で、料理名・食品・栄養価・アレルゲンを持ちます。
+title:
+  ja: 学校給食献立情報
+  en: School lunch menus
+description:
+  ja: |-
+    都内の区市町村が公開する「学校給食献立情報」（自治体標準オープンデータセット）を統合したものです。1 行が 1 学校・提供日・料理で、料理名・食品・栄養価・アレルゲンを持ちます。
 
-  - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
-  - 栄養価を空欄にしている自治体が多くあります
+    - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
+    - 栄養価を空欄にしている自治体が多くあります
+  en: |-
+    Aggregates the "school lunch menu information" files published by municipalities in Tokyo, based on the Standard Open Dataset for Local Governments (自治体標準オープンデータセット). Each row is one dish at one school on one serving date, with dish name, foods, nutritional values, and allergens.
+
+    - Only some municipalities publish this data. See `ods.source_files` for which municipalities' files are included.
+    - Many municipalities leave nutritional values blank.
 topics:
   - 東京都
   - 教育

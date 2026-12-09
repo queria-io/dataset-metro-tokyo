@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: イベント
-description: |-
-  都内の区市町村が公開する「イベント一覧」（自治体標準オープンデータセット）を統合したものです。祭り・講座・展示などの開催日時・会場・料金・申込方法を持ちます。
+title:
+  ja: イベント
+  en: Events
+description:
+  ja: |-
+    都内の区市町村が公開する「イベント一覧」（自治体標準オープンデータセット）を統合したものです。祭り・講座・展示などの開催日時・会場・料金・申込方法を持ちます。
 
-  - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
-  - 地図に表示するときは、Queria が付与した `geo_latitude`・`geo_longitude` を使ってください（由来は `geo_source`）
-  - 各自治体が公開している時点のファイルの内容で、収録期間は自治体ごとに違います
+    - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
+    - 地図に表示するときは、Queria が付与した `geo_latitude`・`geo_longitude` を使ってください（由来は `geo_source`）
+    - 各自治体が公開している時点のファイルの内容で、収録期間は自治体ごとに違います
+  en: |-
+    Aggregates the "event list" files published by municipalities in Tokyo, based on the Standard Open Dataset for Local Governments (自治体標準オープンデータセット). It has the date and time, venue, fees, and application method of festivals, courses, exhibitions, and other events.
+
+    - Only some municipalities publish this data. See `ods.source_files` for which municipalities' files are included.
+    - To show points on a map, use `geo_latitude` and `geo_longitude`, which Queria assigned (see `geo_source` for how they were derived).
+    - The content is the file as each municipality published it at the time of retrieval, so the covered period differs by municipality.
 topics:
   - 東京都
   - イベント

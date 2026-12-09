@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: ごみの分別方法
-description: |-
-  都内の区市町村が公開する「ごみの分別方法一覧」（自治体標準オープンデータセット）を統合したものです。1 行が 1 自治体の 1 品目で、分別区分・出し方の注意点・手数料を持ちます。
+title:
+  ja: ごみの分別方法
+  en: Garbage separation rules
+description:
+  ja: |-
+    都内の区市町村が公開する「ごみの分別方法一覧」（自治体標準オープンデータセット）を統合したものです。1 行が 1 自治体の 1 品目で、分別区分・出し方の注意点・手数料を持ちます。
 
-  - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
-  - 分別区分の表記は自治体ごとに違います（燃やすごみ / 可燃ごみ など）
+    - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
+    - 分別区分の表記は自治体ごとに違います（燃やすごみ / 可燃ごみ など）
+  en: |-
+    Aggregates the "garbage separation rule list" files published by municipalities in Tokyo, based on the Standard Open Dataset for Local Governments (自治体標準オープンデータセット). Each row is one item of one municipality, with the separation category, disposal notes, and fees.
+
+    - Only some municipalities publish this data. See `ods.source_files` for which municipalities' files are included.
+    - The names of separation categories differ by municipality (for example, 燃やすごみ and 可燃ごみ both mean burnable garbage).
 topics:
   - 東京都
   - ごみ

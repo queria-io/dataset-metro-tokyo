@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 教育機関一覧
-description: |-
-  都内の区市町村が公開する「教育機関一覧」（自治体標準オープンデータセット）を統合したものです。幼稚園・小中学校などの学校種・設置区分・所在地・連絡先を持ちます。
+title:
+  ja: 教育機関一覧
+  en: Educational institutions
+description:
+  ja: |-
+    都内の区市町村が公開する「教育機関一覧」（自治体標準オープンデータセット）を統合したものです。幼稚園・小中学校などの学校種・設置区分・所在地・連絡先を持ちます。
 
-  - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
-  - 地図に表示するときは、Queria が付与した `geo_latitude`・`geo_longitude` を使ってください（由来は `geo_source`）
+    - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
+    - 地図に表示するときは、Queria が付与した `geo_latitude`・`geo_longitude` を使ってください（由来は `geo_source`）
+  en: |-
+    Aggregates the "educational institution list" files published by municipalities in Tokyo, based on the Standard Open Dataset for Local Governments (自治体標準オープンデータセット). It has the school type (kindergartens, elementary and junior high schools, and others), establishment category, address, and contact information.
+
+    - Only some municipalities publish this data. See `ods.source_files` for which municipalities' files are included.
+    - To show points on a map, use `geo_latitude` and `geo_longitude`, which Queria assigned (see `geo_source` for how they were derived).
 topics:
   - 東京都
   - 教育

@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 観光施設
-description: |-
-  都内の区市町村が公開する「観光施設一覧」（自治体標準オープンデータセット）を統合したものです。観光施設の位置・利用可能時間・料金・アクセス方法を持ちます。
+title:
+  ja: 観光施設
+  en: Tourist facilities
+description:
+  ja: |-
+    都内の区市町村が公開する「観光施設一覧」（自治体標準オープンデータセット）を統合したものです。観光施設の位置・利用可能時間・料金・アクセス方法を持ちます。
 
-  - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
-  - 地図に表示するときは、Queria が付与した `geo_latitude`・`geo_longitude` を使ってください（由来は `geo_source`）
+    - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
+    - 地図に表示するときは、Queria が付与した `geo_latitude`・`geo_longitude` を使ってください（由来は `geo_source`）
+  en: |-
+    Aggregates the "tourist facility list" files published by municipalities in Tokyo, based on the Standard Open Dataset for Local Governments (自治体標準オープンデータセット). It has the location, available hours, fees, and access of tourist facilities.
+
+    - Only some municipalities publish this data. See `ods.source_files` for which municipalities' files are included.
+    - To show points on a map, use `geo_latitude` and `geo_longitude`, which Queria assigned (see `geo_source` for how they were derived).
 topics:
   - 東京都
   - 観光

@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: オープンデータ一覧
-description: |-
-  都内の区市町村が公開する「オープンデータ一覧」（自治体標準オープンデータセット）を統合したものです。1 行が 1 データセット（またはそのファイル）で、各自治体が自ら公開しているオープンデータの目録です。
+title:
+  ja: オープンデータ一覧
+  en: Open data lists
+description:
+  ja: |-
+    都内の区市町村が公開する「オープンデータ一覧」（自治体標準オープンデータセット）を統合したものです。1 行が 1 データセット（またはそのファイル）で、各自治体が自ら公開しているオープンデータの目録です。
 
-  - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
-  - カタログ全体のデータセットの一覧は `catalog.datasets` にあります
+    - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
+    - カタログ全体のデータセットの一覧は `catalog.datasets` にあります
+  en: |-
+    Aggregates the "open data list" files published by municipalities in Tokyo, based on the Standard Open Dataset for Local Governments (自治体標準オープンデータセット). Each row is one dataset (or one of its files). It is a catalog of the open data each municipality publishes itself.
+
+    - Only some municipalities publish this data. See `ods.source_files` for which municipalities' files are included.
+    - The list of datasets in the whole catalog is in `catalog.datasets`.
 topics:
   - 東京都
   - オープンデータ

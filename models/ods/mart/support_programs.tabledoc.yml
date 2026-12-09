@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 支援制度情報
-description: |-
-  都内の区市町村が公開する「支援制度情報」（自治体標準オープンデータセット）を統合したものです。1 行が 1 制度で、補助金・助成・手当などの名称・対象者・概要・申請方法を持ちます。
+title:
+  ja: 支援制度情報
+  en: Support programs
+description:
+  ja: |-
+    都内の区市町村が公開する「支援制度情報」（自治体標準オープンデータセット）を統合したものです。1 行が 1 制度で、補助金・助成・手当などの名称・対象者・概要・申請方法を持ちます。
 
-  - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
+    - 公開している自治体は一部だけです。どの自治体のファイルを収録したかは `ods.source_files` にあります
+  en: |-
+    Aggregates the "support program information" files published by municipalities in Tokyo, based on the Standard Open Dataset for Local Governments (自治体標準オープンデータセット). Each row is one program, with the name, eligible people, summary, and application method of subsidies, grants, allowances, and others.
+
+    - Only some municipalities publish this data. See `ods.source_files` for which municipalities' files are included.
 topics:
   - 東京都
   - 支援制度
