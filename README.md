@@ -73,7 +73,7 @@ ORDER BY organizations DESC;
 - `medical_institutions`: 東京都保健医療局が公開する都全域のデータを含むため、区市町村のデータと同じ医療機関が重複することがあります。`medical_institution_code` か名称と所在地で照合してください
 - `bicycle_parking_lots`: 新標準の分割形式では住所が施設情報のファイルに分かれるため、住所が空で緯度経度だけの自治体があります
 - `polling_places`: 期日前投票所を含みます（`polling_place_type`）。住所や位置の無い自治体も多くあります
-- `care_service_offices`: 全国の事業所は `mhlw.kaigo.establishment`（介護サービス情報公表システム）にあります。こちらは区市町村が独自に公開した分です。緯度経度・定員は推奨項目のため、掲載していない自治体があります
+- `care_service_offices`: 全国の事業所は `mhlw.long_term_care.establishments`（介護サービス情報公表システム）にあります。こちらは区市町村が独自に公開した分です。緯度経度・定員は推奨項目のため、掲載していない自治体があります
 - `food_businesses`: 廃業した施設を一覧から除いている自治体があり、掲載範囲は自治体ごとに違います。緯度経度は推奨項目のため、掲載していない自治体があります
 - `cultural_properties`: 無形文化財や個人所有で住所非公開のものは位置がありません
 - `events`: 各自治体が公開している時点のファイルの内容で、過去のイベントを蓄積したものではありません
