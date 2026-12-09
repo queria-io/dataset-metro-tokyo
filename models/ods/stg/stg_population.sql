@@ -8,7 +8,7 @@
 
 with normalized as (
 select
-    municipality_code,
+    municipality_code as local_government_code,
     area_code,
     organization_name,
     prefecture,

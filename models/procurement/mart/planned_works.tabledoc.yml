@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 工事の発注予定
-description: |-
-  都内の区市町村が公表した工事（設計・測量・調査を含む）の発注予定です。1 行が 1 件で、件名・工事場所・工期・概要・入札方法・入札時期を持ちます。今は練馬区だけを収録しています。
+title:
+  ja: 工事の発注予定
+  en: Planned procurement of construction works
+description:
+  ja: |-
+    都内の区市町村が公表した、工事（設計・測量・調査を含む）の発注予定です。1 行は 1 件で、件名・工事場所・工期・概要・入札方法・入札時期の列があります。今は練馬区だけを収録しています。
 
-  - 区市町村は半期ごとに同じファイルを差し替えて公表するため、公開中の最新の半期だけを持ちます（`period_label`）
-  - 工期は原典が年月と年月日の両方で書くため、文字列のまま持ちます
+    - 区市町村は半期ごとに同じファイルを差し替えて公表するため、公開中の最新の半期だけを収録しています（`period_label`）
+    - 工期は、原典が年月と年月日の両方の形式で書いているため、文字列のまま収録しています
+  en: |-
+    Planned orders for construction works (including design, surveying, and investigation), published by municipalities in Tokyo. Each row is one item, with title, work location, construction period, summary, bidding method, and bidding period. Currently only Nerima Ward is included.
+
+    - Municipalities replace the same file every half year, so only the latest half-year currently published is included (see `period_label`).
+    - The construction period is kept as a string because the source writes it both as year and month and as a full date.
 topics:
   - 東京都
   - 練馬区
@@ -43,9 +51,9 @@ columns:
     title: 工事場所の番地以下
   - name: location_building
     title: 建物名等
-  - name: lat
+  - name: latitude
     title: 緯度
-  - name: lon
+  - name: longitude
     title: 経度
   - name: period_start
     title: 工期の始期

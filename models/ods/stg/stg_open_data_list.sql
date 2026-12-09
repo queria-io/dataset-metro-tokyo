@@ -2,7 +2,7 @@
    API対応有無を BOOLEAN に正規化する。施設一覧ではないため緯度経度の列は持たない。 #}
 
 select
-    municipality_code,
+    municipality_code as local_government_code,
     dataset_id,
     organization_name,
     dataset_title,

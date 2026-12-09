@@ -1,8 +1,6 @@
 {# 調達情報の取得結果（1行=1リソース）。
    pipelines/procurement.py が data/procurement/source_files.ndjson に書く。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/procurement/source_files.ndjson',

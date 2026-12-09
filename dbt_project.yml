@@ -14,50 +14,53 @@ models:
     +materialized: view
     catalog:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     ods:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
-    hokenjo:
+    public_health_centers:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     childcare:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     stats:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     industry:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     procurement:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
+
+vars:
+  public_names: true

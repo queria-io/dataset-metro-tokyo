@@ -1,8 +1,6 @@
 {# 自治体標準ODS「投票所一覧」（期日前投票所を含む）の生データ。
    pipelines/ods.py が対象 CSV を標準キーに正規化して data/ods/polling_place.ndjson に保存する。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/ods/polling_place.ndjson',

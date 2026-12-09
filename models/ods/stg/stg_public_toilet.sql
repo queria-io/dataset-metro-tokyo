@@ -2,7 +2,7 @@
 
 {{ ods_geocoded_source('raw_public_toilet') }}
 select
-    municipality_code,
+    municipality_code as local_government_code,
     facility_id,
     name,
     name_kana,
@@ -10,8 +10,8 @@ select
     prefecture,
     city,
     install_position,
-    try_cast(lat as double) as lat,
-    try_cast(lon as double) as lon,
+    try_cast(lat as double) as latitude,
+    try_cast(lon as double) as longitude,
     {{ ods_geo_columns(geocoded=true) }},
     try_cast(male_total as integer) as male_total,
     try_cast(female_total as integer) as female_total,

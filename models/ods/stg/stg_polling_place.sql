@@ -2,7 +2,7 @@
 
 {{ ods_geocoded_source('raw_polling_place') }}
 select
-    municipality_code,
+    municipality_code as local_government_code,
     organization_name,
     facility_id,
     polling_place_id,
@@ -16,13 +16,13 @@ select
     city,
     ward,
     town,
-    town_id,
+    town_id as street_address_id,
     street_number,
     building_name,
     postal_code,
     phone_number,
-    try_cast(lat as double) as lat,
-    try_cast(lon as double) as lon,
+    try_cast(lat as double) as latitude,
+    try_cast(lon as double) as longitude,
     {{ ods_geo_columns(geocoded=true) }},
     crs,
     crs_code,

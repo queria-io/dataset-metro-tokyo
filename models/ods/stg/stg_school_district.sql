@@ -4,14 +4,14 @@
    それ以外の値は生コードを保持して種別を NULL にする。 #}
 
 select
-    municipality_code,
+    municipality_code as local_government_code,
     school_id,
     school_code,
     prefecture,
     district,
     city,
     ward,
-    school_municipality_code,
+    school_municipality_code as school_local_government_code,
     name,
     name_kana,
     poi_code,

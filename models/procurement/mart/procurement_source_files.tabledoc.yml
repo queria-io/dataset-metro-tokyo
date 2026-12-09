@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 調達情報の取り込み結果
-description: |-
-  調達情報の取り込みの結果です。1 行がカタログの 1 リソースで、取り込んだ行数と、取り込めなかった理由を持ちます。
+title:
+  ja: 調達情報の取り込み結果
+  en: Procurement import results
+description:
+  ja: |-
+    調達情報の取り込みの結果です。1 行は、カタログの 1 リソースです。取り込んだ行数と、取り込めなかった理由の列があります。
 
-  - `status` は ok / skipped / error。リンク切れは error、中身が別の期間のリソースと同じものは skipped（reason=duplicate_content）です
-  - `period_label` は随意契約では表の表題から取った期間で、リソース名の期間と違うことがあります
+    - `status` は ok・skipped・error のいずれかです。リンク切れは error、中身が別の期間のリソースと同じものは skipped（reason=duplicate_content）です
+    - 随意契約の `period_label` は、表の表題から取った期間です。リソース名の期間と違うことがあります
+  en: |-
+    Results of importing procurement data. Each row is one resource in the catalog, with the number of rows imported and the reason when it could not be imported.
+
+    - `status` is one of ok, skipped, or error. A broken link is error, and a resource whose content is identical to a resource of another period is skipped (reason=duplicate_content).
+    - For negotiated contracts, `period_label` is the period taken from the table heading. It can differ from the period in the resource name.
 topics:
   - 東京都
   - 調達
@@ -32,5 +40,5 @@ columns:
     title: 理由
   - name: rows
     title: 行数
-  - name: fetched_at
+  - name: retrieved_at
     title: 取得日時

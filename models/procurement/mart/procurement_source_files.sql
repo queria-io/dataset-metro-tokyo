@@ -12,5 +12,5 @@ select
     status,
     reason,
     rows,
-    fetched_at
+    retrieved_at
 from {{ ref('stg_source_files') }}

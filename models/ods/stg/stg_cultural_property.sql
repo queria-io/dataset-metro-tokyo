@@ -4,7 +4,7 @@
 
 {{ ods_geocoded_source('raw_cultural_property') }}
 select
-    municipality_code,
+    municipality_code as local_government_code,
     facility_id,
     name,
     name_kana,
@@ -19,12 +19,12 @@ select
     building_name,
     postal_code,
     phone_number,
-    try_cast(lat as double) as lat,
-    try_cast(lon as double) as lon,
+    try_cast(lat as double) as latitude,
+    try_cast(lon as double) as longitude,
     {{ ods_geo_columns(geocoded=true) }},
     try_cast(quantity as integer) as quantity,
     quantity_unit,
-    corporate_number,
+    corporate_number as legal_entity_number,
     owner,
     designated_date,
     available_days,

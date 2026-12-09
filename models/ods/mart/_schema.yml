@@ -1,14 +1,14 @@
 version: 2
 
 models:
-  - name: evacuation_space
+  - name: evacuation_spaces
     access: public
     data_tests:
       - ods_geo_consistent
       - ods_geo_coverage
       - ods_geocode_coverage
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: facility_id
       - name: name
       - name: name_kana
@@ -17,10 +17,10 @@ models:
       - name: city
       - name: postal_code
       - name: phone_number
-      - name: lat
-      - name: lon
-      - name: geo_lat
-      - name: geo_lon
+      - name: latitude
+      - name: longitude
+      - name: geo_latitude
+      - name: geo_longitude
       - name: geo_source
       - name: geo_level
       - name: geometry
@@ -44,14 +44,14 @@ models:
       - name: package_id
       - name: source_url
 
-  - name: aed
+  - name: aeds
     access: public
     data_tests:
       - ods_geo_consistent
       - ods_geo_coverage
       - ods_geocode_coverage
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: facility_id
       - name: name
       - name: name_kana
@@ -60,10 +60,10 @@ models:
       - name: city
       - name: postal_code
       - name: phone_number
-      - name: lat
-      - name: lon
-      - name: geo_lat
-      - name: geo_lon
+      - name: latitude
+      - name: longitude
+      - name: geo_latitude
+      - name: geo_longitude
       - name: geo_source
       - name: geo_level
       - name: geometry
@@ -81,14 +81,14 @@ models:
       - name: package_id
       - name: source_url
 
-  - name: preschool
+  - name: preschools
     access: public
     data_tests:
       - ods_geo_consistent
       - ods_geo_coverage
       - ods_geocode_coverage
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: facility_id
       - name: name
       - name: name_kana
@@ -98,10 +98,10 @@ models:
       - name: city
       - name: postal_code
       - name: phone_number
-      - name: lat
-      - name: lon
-      - name: geo_lat
-      - name: geo_lon
+      - name: latitude
+      - name: longitude
+      - name: geo_latitude
+      - name: geo_longitude
       - name: geo_source
       - name: geo_level
       - name: geometry
@@ -124,14 +124,14 @@ models:
       - name: package_id
       - name: source_url
 
-  - name: hospital
+  - name: medical_institutions
     access: public
     data_tests:
       - ods_geo_consistent
       - ods_geo_coverage
       - ods_geocode_coverage
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: facility_id
       - name: name
       - name: name_kana
@@ -141,10 +141,10 @@ models:
       - name: city
       - name: postal_code
       - name: phone_number
-      - name: lat
-      - name: lon
-      - name: geo_lat
-      - name: geo_lon
+      - name: latitude
+      - name: longitude
+      - name: geo_latitude
+      - name: geo_longitude
       - name: geo_source
       - name: geo_level
       - name: geometry
@@ -167,14 +167,14 @@ models:
       - name: package_id
       - name: source_url
 
-  - name: public_wireless_lan
+  - name: public_wireless_lan_access_points
     access: public
     data_tests:
       - ods_geo_consistent
       - ods_geo_coverage
       - ods_geocode_coverage
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: facility_id
       - name: name
       - name: name_kana
@@ -183,10 +183,10 @@ models:
       - name: city
       - name: postal_code
       - name: phone_number
-      - name: lat
-      - name: lon
-      - name: geo_lat
-      - name: geo_lon
+      - name: latitude
+      - name: longitude
+      - name: geo_latitude
+      - name: geo_longitude
       - name: geo_source
       - name: geo_level
       - name: geometry
@@ -201,14 +201,14 @@ models:
       - name: package_id
       - name: source_url
 
-  - name: public_facility
+  - name: public_facilities
     access: public
     data_tests:
       - ods_geo_consistent
       - ods_geo_coverage
       - ods_geocode_coverage
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: facility_id
       - name: name
       - name: name_kana
@@ -219,14 +219,14 @@ models:
       - name: city
       - name: postal_code
       - name: phone_number
-      - name: lat
-      - name: lon
-      - name: geo_lat
-      - name: geo_lon
+      - name: latitude
+      - name: longitude
+      - name: geo_latitude
+      - name: geo_longitude
       - name: geo_source
       - name: geo_level
       - name: geometry
-      - name: corporate_number
+      - name: legal_entity_number
       - name: corporate_name
       - name: available_days
       - name: start_time
@@ -243,14 +243,14 @@ models:
       - name: package_id
       - name: source_url
 
-  - name: public_toilet
+  - name: public_toilets
     access: public
     data_tests:
       - ods_geo_consistent
       - ods_geo_coverage
       - ods_geocode_coverage
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: facility_id
       - name: name
       - name: name_kana
@@ -258,10 +258,10 @@ models:
       - name: prefecture
       - name: city
       - name: install_position
-      - name: lat
-      - name: lon
-      - name: geo_lat
-      - name: geo_lon
+      - name: latitude
+      - name: longitude
+      - name: geo_latitude
+      - name: geo_longitude
       - name: geo_source
       - name: geo_level
       - name: geometry
@@ -283,14 +283,14 @@ models:
       - name: package_id
       - name: source_url
 
-  - name: cultural_property
+  - name: cultural_properties
     access: public
     data_tests:
       - ods_geo_consistent
       - ods_geo_coverage
       - ods_geocode_coverage
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: facility_id
       - name: name
       - name: name_kana
@@ -305,16 +305,16 @@ models:
       - name: building_name
       - name: postal_code
       - name: phone_number
-      - name: lat
-      - name: lon
-      - name: geo_lat
-      - name: geo_lon
+      - name: latitude
+      - name: longitude
+      - name: geo_latitude
+      - name: geo_longitude
       - name: geo_source
       - name: geo_level
       - name: geometry
       - name: quantity
       - name: quantity_unit
-      - name: corporate_number
+      - name: legal_entity_number
       - name: owner
       - name: designated_date
       - name: available_days
@@ -335,14 +335,14 @@ models:
       - name: package_id
       - name: source_url
 
-  - name: tourism
+  - name: tourist_facilities
     access: public
     data_tests:
       - ods_geo_consistent
       - ods_geo_coverage
       - ods_geocode_coverage
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: facility_id
       - name: name
       - name: name_kana
@@ -353,14 +353,14 @@ models:
       - name: city
       - name: building_name
       - name: postal_code
-      - name: lat
-      - name: lon
-      - name: geo_lat
-      - name: geo_lon
+      - name: latitude
+      - name: longitude
+      - name: geo_latitude
+      - name: geo_longitude
       - name: geo_source
       - name: geo_level
       - name: geometry
-      - name: corporate_number
+      - name: legal_entity_number
       - name: available_days
       - name: start_time
       - name: end_time
@@ -385,15 +385,15 @@ models:
       - name: package_id
       - name: source_url
 
-  - name: event
+  - name: events
     access: public
     data_tests:
       - ods_geo_consistent
       - ods_geo_coverage
       - ods_geocode_coverage
     columns:
-      - name: municipality_code
-      - name: corporate_number
+      - name: local_government_code
+      - name: legal_entity_number
       - name: event_id
       - name: organization_name
       - name: name
@@ -425,10 +425,10 @@ models:
       - name: prefecture
       - name: city
       - name: building_name
-      - name: lat
-      - name: lon
-      - name: geo_lat
-      - name: geo_lon
+      - name: latitude
+      - name: longitude
+      - name: geo_latitude
+      - name: geo_longitude
       - name: geo_source
       - name: geo_level
       - name: geometry
@@ -450,10 +450,10 @@ models:
       - name: package_id
       - name: source_url
 
-  - name: school_district
+  - name: school_districts
     access: public
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: school_id
       - name: school_code
       - name: name
@@ -464,7 +464,7 @@ models:
       - name: district
       - name: city
       - name: ward
-      - name: school_municipality_code
+      - name: school_local_government_code
       - name: district_addresses
       - name: registered_date
       - name: abolished_date
@@ -476,14 +476,14 @@ models:
       - name: package_id
       - name: source_url
 
-  - name: fire_hydrant
+  - name: fire_water_sources
     access: public
     data_tests:
       - ods_geo_consistent
       - ods_geo_coverage
       - ods_geocode_coverage
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: facility_id
       - name: facility_type
       - name: organization_name
@@ -493,12 +493,12 @@ models:
       - name: town
       - name: street_number
       - name: building_name
-      - name: town_id
-      - name: location_municipality_code
-      - name: lat
-      - name: lon
-      - name: geo_lat
-      - name: geo_lon
+      - name: street_address_id
+      - name: location_local_government_code
+      - name: latitude
+      - name: longitude
+      - name: geo_latitude
+      - name: geo_longitude
       - name: geo_source
       - name: geo_level
       - name: geometry
@@ -510,14 +510,14 @@ models:
       - name: package_id
       - name: source_url
 
-  - name: care_service
+  - name: care_service_offices
     access: public
     data_tests:
       - ods_geo_consistent
       - ods_geo_coverage
       - ods_geocode_coverage
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: facility_id
       - name: name
       - name: name_kana
@@ -529,19 +529,19 @@ models:
       - name: town
       - name: street_number
       - name: building_name
-      - name: town_id
-      - name: location_municipality_code
+      - name: street_address_id
+      - name: location_local_government_code
       - name: postal_code
       - name: phone_number
       - name: fax_number
-      - name: lat
-      - name: lon
-      - name: geo_lat
-      - name: geo_lon
+      - name: latitude
+      - name: longitude
+      - name: geo_latitude
+      - name: geo_longitude
       - name: geo_source
       - name: geo_level
       - name: geometry
-      - name: corporate_number
+      - name: legal_entity_number
       - name: corporate_name
       - name: business_number
       - name: available_days
@@ -555,14 +555,14 @@ models:
       - name: package_id
       - name: source_url
 
-  - name: food_business
+  - name: food_businesses
     access: public
     data_tests:
       - ods_geo_consistent
       - ods_geo_coverage
       - ods_geocode_coverage
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: facility_id
       - name: name
       - name: name_kana
@@ -575,22 +575,22 @@ models:
       - name: town
       - name: street_number
       - name: building_name
-      - name: town_id
-      - name: location_municipality_code
+      - name: street_address_id
+      - name: location_local_government_code
       - name: postal_code
       - name: phone_number
       - name: email
       - name: contact_form_url
       - name: contact_notes
-      - name: lat
-      - name: lon
-      - name: geo_lat
-      - name: geo_lon
+      - name: latitude
+      - name: longitude
+      - name: geo_latitude
+      - name: geo_longitude
       - name: geo_source
       - name: geo_level
       - name: geometry
       - name: corporate_name
-      - name: corporate_number
+      - name: legal_entity_number
       - name: permit_number
       - name: first_permit_date
       - name: permit_date
@@ -606,7 +606,7 @@ models:
       - name: package_id
       - name: source_url
 
-  - name: educational_institution
+  - name: educational_institutions
     access: public
     data_tests:
       - ods_geo_consistent
@@ -633,10 +633,10 @@ models:
       - name: town
       - name: street_number
       - name: postal_code
-      - name: lat
-      - name: lon
-      - name: geo_lat
-      - name: geo_lon
+      - name: latitude
+      - name: longitude
+      - name: geo_latitude
+      - name: geo_longitude
       - name: geo_source
       - name: geo_level
       - name: geometry
@@ -651,10 +651,10 @@ models:
       - name: org_title
       - name: package_id
       - name: source_url
-  - name: garbage_separation
+  - name: garbage_separation_items
     access: public
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: item_id
       - name: organization_name
       - name: item_name
@@ -673,14 +673,14 @@ models:
       - name: org_title
       - name: package_id
       - name: source_url
-  - name: bicycle_parking
+  - name: bicycle_parking_lots
     access: public
     data_tests:
       - ods_geo_consistent
       - ods_geo_coverage
       - ods_geocode_coverage
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: facility_id
       - name: organization_name
       - name: name
@@ -694,10 +694,10 @@ models:
       - name: building_name
       - name: postal_code
       - name: phone_number
-      - name: lat
-      - name: lon
-      - name: geo_lat
-      - name: geo_lon
+      - name: latitude
+      - name: longitude
+      - name: geo_latitude
+      - name: geo_longitude
       - name: geo_source
       - name: geo_level
       - name: geometry
@@ -721,14 +721,14 @@ models:
       - name: org_title
       - name: package_id
       - name: source_url
-  - name: polling_place
+  - name: polling_places
     access: public
     data_tests:
       - ods_geo_consistent
       - ods_geo_coverage
       - ods_geocode_coverage
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: organization_name
       - name: facility_id
       - name: polling_place_id
@@ -742,15 +742,15 @@ models:
       - name: city
       - name: ward
       - name: town
-      - name: town_id
+      - name: street_address_id
       - name: street_number
       - name: building_name
       - name: postal_code
       - name: phone_number
-      - name: lat
-      - name: lon
-      - name: geo_lat
-      - name: geo_lon
+      - name: latitude
+      - name: longitude
+      - name: geo_latitude
+      - name: geo_longitude
       - name: geo_source
       - name: geo_level
       - name: geometry
@@ -765,10 +765,10 @@ models:
       - name: org_title
       - name: package_id
       - name: source_url
-  - name: support_system
+  - name: support_programs
     access: public
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: organization_name
       - name: system_org
       - name: system_id
@@ -802,10 +802,10 @@ models:
       - name: org_title
       - name: package_id
       - name: source_url
-  - name: school_lunch
+  - name: school_lunch_dishes
     access: public
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: school_id
       - name: school_code
       - name: school_name
@@ -815,7 +815,7 @@ models:
       - name: district
       - name: city
       - name: ward
-      - name: school_municipality_code
+      - name: school_local_government_code
       - name: provided_date
       - name: record_id
       - name: menu_id
@@ -857,10 +857,10 @@ models:
       - name: org_title
       - name: package_id
       - name: source_url
-  - name: open_data_list
+  - name: open_datasets
     access: public
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: dataset_id
       - name: organization_name
       - name: dataset_title
@@ -916,7 +916,7 @@ models:
           arguments:
             columns: [org_code, survey_date, area_code, area_name]
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: area_code
       - name: organization_name
       - name: prefecture
@@ -972,7 +972,7 @@ models:
   - name: population_by_age
     access: public
     columns:
-      - name: municipality_code
+      - name: local_government_code
       - name: prefecture
       - name: city
       - name: organization_name
@@ -997,4 +997,4 @@ models:
       - name: reason
       - name: encoding
       - name: row_count
-      - name: fetched_at
+      - name: retrieved_at

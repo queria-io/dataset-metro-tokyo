@@ -1,9 +1,9 @@
 {# ODS の緯度経度から「地図に出せる座標」を決める。
 
    自治体標準オープンデータセットの緯度・経度は自治体が公開した値をそのまま入れており、
-   緯度と経度が入れ替わっている自治体（ods.cultural_property の豊島区は全行）や、
-   小数点が欠落している行（ods.event）がある。原典の lat / lon は補正せずに残し、
-   地図に使える座標を geo_lat / geo_lon として別に持たせる。
+   緯度と経度が入れ替わっている自治体（ods.cultural_properties の豊島区は全行）や、
+   小数点が欠落している行（ods.events）がある。原典の緯度経度は latitude / longitude に補正せずに残し、
+   地図に使える座標を geo_latitude / geo_longitude として別に持たせる。
 
    原典に使える座標が無い行は、住所を ABR（アドレス・ベース・レジストリ）で
    ジオコーディングした座標で補う。原典の座標は常に優先する。
@@ -40,12 +40,12 @@ case
         when {{ ods_geo_in_range(lat, lon) }} then {{ lat }}
         when {{ ods_geo_in_range(lon, lat) }} then {{ lon }}
         else {{ abr_lat }}
-    end as geo_lat,
+    end as geo_latitude,
     case
         when {{ ods_geo_in_range(lat, lon) }} then {{ lon }}
         when {{ ods_geo_in_range(lon, lat) }} then {{ lat }}
         else {{ abr_lon }}
-    end as geo_lon,
+    end as geo_longitude,
     case
         when {{ ods_geo_in_range(lat, lon) }} then 'source'
         when {{ ods_geo_in_range(lon, lat) }} then 'source_swapped'
@@ -61,7 +61,7 @@ case
    ST_Point(NULL, NULL) はジオメトリを返してしまい、地図プレビューの件数に混ざる。
    1 テーブルに GEOMETRY 列は 1 本だけにすること（プレビュー生成も queria-web も
    最初の GEOMETRY 列しか見ない）。 #}
-{% macro ods_geometry(lat='geo_lat', lon='geo_lon') -%}
+{% macro ods_geometry(lat='geo_latitude', lon='geo_longitude') -%}
 case when {{ lat }} is not null then st_point({{ lon }}, {{ lat }}) end
 {%- endmacro %}
 

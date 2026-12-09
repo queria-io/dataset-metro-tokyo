@@ -8,12 +8,12 @@
    あるかどうかとは独立している。
 
    既定の 0.90 は実測から取る。16種別すべてで 93.8% 以上、最小は
-   ods.cultural_property（住所非公開の文化財が多い）の 93.8%。 #}
+   ods.cultural_properties（住所非公開の文化財が多い）の 93.8%。 #}
 
 {% test ods_geocode_coverage(model, address='address', min_ratio=0.90) %}
 
 {%- set with_address = "count(*) filter (where nullif(trim(" ~ address ~ "), '') is not null)" -%}
-{%- set with_geo = "count(*) filter (where nullif(trim(" ~ address ~ "), '') is not null and geo_lat is not null)" -%}
+{%- set with_geo = "count(*) filter (where nullif(trim(" ~ address ~ "), '') is not null and geo_latitude is not null)" -%}
 
 select
     {{ with_address }} as address_rows,

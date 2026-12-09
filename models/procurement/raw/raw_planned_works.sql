@@ -1,8 +1,6 @@
 {# 区市町村が公表した工事の発注予定の生データ（1行=1件）。
    pipelines/procurement.py が data/procurement/planned_works.ndjson に書く。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/procurement/planned_works.ndjson',

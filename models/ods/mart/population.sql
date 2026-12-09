@@ -1,7 +1,7 @@
 -- 地域・年齢別人口（自治体標準ODS、区市町村横断）
 -- 1行 = 地域 × 調査年月日。5歳階級×男女の人口をワイドに持つ。
 select
-    municipality_code,
+    local_government_code,
     area_code,
     organization_name,
     prefecture,

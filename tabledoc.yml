@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: metro_tokyo
-title: 東京都オープンデータカタログ
-description: |-
-  東京都オープンデータカタログのデータセットの一覧と、都内の区市町村が公開する自治体標準オープンデータセット（AED・避難場所・公共施設など 22 種類）を統合したものです。都の保育所・児童館、保健所台帳、住民基本台帳の人口、毎月勤労統計調査、区市町村の調達情報（随意契約の締結状況・発注予定）も収録しています。
+title:
+  ja: 東京都オープンデータカタログ
+  en: Tokyo Metropolitan Open Data Catalog
+description:
+  ja: |-
+    東京都オープンデータカタログのデータセットの一覧と、都内の区市町村が公開する自治体標準オープンデータセット（AED・避難場所・公共施設など 22 種類）を統合したデータセットです。都の保育所・児童館、保健所台帳、住民基本台帳の人口、毎月勤労統計調査、区市町村の調達情報（随意契約の締結状況・発注予定）も収録しています。
 
-  出典：東京都オープンデータカタログ（東京都・都内区市町村）。Queria が加工したものです。
+    出典：東京都オープンデータカタログ（東京都・都内区市町村）。Queria が加工したものです。
+  en: |-
+    The list of datasets in the Tokyo Metropolitan Open Data Catalog, combined with the Standard Open Datasets for Local Governments (22 types, such as AEDs, evacuation sites, and public facilities) published by municipalities in Tokyo. It also includes nursery schools and children's centers of the Tokyo Metropolitan Government, health center registries, population from the Basic Resident Register, the Monthly Labour Survey, and procurement information of municipalities (negotiated contracts and planned orders).
+
+    Source: Tokyo Metropolitan Open Data Catalog (Tokyo Metropolitan Government and municipalities in Tokyo). Processed by Queria.
 image: cover.png
 topics:
   - 東京都
@@ -94,7 +101,7 @@ schemas:
     title: カタログ
   - name: childcare
     title: 子育て施設
-  - name: hokenjo
+  - name: public_health_centers
     title: 保健所台帳
   - name: ods
     title: 自治体標準データセット

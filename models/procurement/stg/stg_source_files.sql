@@ -1,4 +1,2 @@
-{{ config(materialized='ephemeral') }}
-
--- raw_source_files を mart から読むための stg。列は raw のまま
-SELECT * FROM {{ ref('raw_source_files') }}
+-- raw_source_files を mart から読むための stg。取得時刻の列名だけ付け替える
+SELECT * RENAME (fetched_at AS retrieved_at) FROM {{ ref('raw_source_files') }}

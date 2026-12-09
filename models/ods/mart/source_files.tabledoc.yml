@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: ODS取り込み結果
-description: |-
-  自治体標準オープンデータセットの取り込みの結果です。どの自治体のどのファイルを取り込んだか、取り込めなかった理由・文字コード・行数を記録しています。
+title:
+  ja: ODS取り込み結果
+  en: ODS import results
+description:
+  ja: |-
+    自治体標準オープンデータセットの取り込みの結果です。どの自治体のどのファイルを取り込んだか、取り込めなかった理由・文字コード・行数を記録しています。
 
-  - 種類ごとに、どの自治体のデータが入っているかの確認に使います
+    - 種類ごとに、どの自治体のデータが入っているかの確認に使います
+  en: |-
+    Results of importing the Standard Open Dataset for Local Governments (自治体標準オープンデータセット). It records which file of which municipality was imported, and the reason for failure, character encoding, and number of rows.
+
+    - Use it to check which municipalities' data is included for each dataset type.
 topics:
   - 東京都
   - 自治体標準オープンデータセット
@@ -47,5 +54,5 @@ columns:
   - name: row_count
     title: 行数
     description: 取り込んだデータ行数（status=ok のみ）
-  - name: fetched_at
+  - name: retrieved_at
     title: 取得日時

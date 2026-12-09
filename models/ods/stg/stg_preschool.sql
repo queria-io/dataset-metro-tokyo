@@ -3,7 +3,7 @@
 
 {{ ods_geocoded_source('raw_preschool') }}
 select
-    municipality_code,
+    municipality_code as local_government_code,
     facility_id,
     name,
     name_kana,
@@ -13,8 +13,8 @@ select
     city,
     postal_code,
     phone_number,
-    try_cast(lat as double) as lat,
-    try_cast(lon as double) as lon,
+    try_cast(lat as double) as latitude,
+    try_cast(lon as double) as longitude,
     {{ ods_geo_columns(geocoded=true) }},
     access,
     parking,
