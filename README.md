@@ -25,7 +25,7 @@
 | `ods` | 自治体標準オープンデータセット 22 種類（AED・避難場所・公共施設・子育て施設・介護サービス事業所・人口など）を、種類ごとに区市町村をまたいで統合したもの。取り込みの結果は `ods.source_files` |
 | `childcare` | 都内の認可保育所（`nursery_school`）と児童館（`children_center`） |
 | `hokenjo` | 保健所台帳の食品関係営業（`food_establishment`）と環境衛生施設（`sanitation_facility`） |
-| `stats` | 住民基本台帳の世帯と人口（`resident_population`）、国籍・地域別外国人人口（`foreign_population`）、毎月勤労統計調査の給与・労働時間・労働者数・賞与・入職率と離職率・指数（`labour_*`）、労働力調査の就業状態・産業別就業者数・完全失業率（`labour_force`）とその四半期平均（`labour_force_quarterly`）、東京都・南関東・全国の完全失業率（`labour_force_unemployment_rate`）とその四半期平均（`labour_force_unemployment_rate_quarterly`）、就業状態・活動状態別15歳以上人口（`labour_force_activity`）とその四半期平均（`labour_force_activity_quarterly`）、従業上の地位別就業者数の四半期平均（`labour_force_status_quarterly`）、年齢階級別就業状態（`labour_force_by_age`）、主な職業別就業者数（`labour_force_by_occupation`）、年齢階級・雇用形態別の役員を除く雇用者数（`labour_force_by_employment_type`）、都民のくらしむきの家計収支（`household_budget`）と年間収入階級別の家計支出（`household_budget_by_income`） |
+| `stats` | 住民基本台帳の世帯と人口（`resident_population`）、国籍・地域別外国人人口（`foreign_population`）、毎月勤労統計調査の給与・労働時間・労働者数・賞与・入職率と離職率・指数（`labour_*`）、労働力調査の就業状態・産業別就業者数・完全失業率（`labour_force`）とその四半期平均（`labour_force_quarterly`）、東京都・南関東・全国の完全失業率（`labour_force_unemployment_rate`）とその四半期平均（`labour_force_unemployment_rate_quarterly`）、就業状態・活動状態別15歳以上人口（`labour_force_activity`）とその四半期平均（`labour_force_activity_quarterly`）、従業上の地位別就業者数の四半期平均（`labour_force_status_quarterly`）、年齢階級別就業状態（`labour_force_by_age`）、主な職業別就業者数（`labour_force_by_occupation`）、年齢階級・雇用形態別の役員を除く雇用者数（`labour_force_by_employment_type`）、都民のくらしむきの家計収支（`household_budget`）、年間収入階級別の家計支出（`household_budget_by_income`）と世帯主年齢階層別の家計支出（`household_budget_by_age`） |
 | `industry` | 第3次産業活動指数の月次（`tertiary_activity_index`）。業種別の原指数と季節調整済指数を、2013年1月から持つ |
 | `procurement` | 区市町村の随意契約の締結状況（`private_contracts`）、工事の発注予定（`planned_works`）、物品買入れの発注予定（`planned_goods`）。今は練馬区だけ。取り込みの結果は `procurement.source_files` |
 
@@ -241,6 +241,15 @@ ORDER BY organizations DESC;
 - `share` は消費支出を 100 とした割合です。`growth_rate` は都平均だけにあります
 - 都平均の値は、`household_budget` にも載る項目（67 項目）で同じ年の値と全件一致します。消費支出は大分類の和と丸めの範囲（差 5 まで）で、世帯数分布の 5 階級の和は 10,000 と差 5 までで一致します
 - 項目の数は年で違います。2012〜2018 年は現物総額の項目があり、2019 年からはありません。2025 年の年報から被服の項目名が「男子用・婦人用」から「男性用・女性用」に、2015 年から「めん類」が「麺類」に変わっているので、年をまたいで比べるときは両方の名前を指定してください
+
+`household_budget_by_age`（都民のくらしむきの第 5 表）:
+
+- 東京都生計分析調査（都民のくらしむき）の年報の第 5 表で、全世帯の 1 世帯当たり年平均 1 か月間の生計支出を、世帯主の年齢階層と都平均で持ちます。1 行が 1 年・1 階層・1 項目で、2006 年からです。年報が出るたびに、取得する年が増えます
+- 年齢階層は 2011 年までが 30 歳未満・30〜34 歳から 5 歳刻みで 65 歳以上まで、2012 年からが 35 歳未満・35〜39 歳から 5 歳刻みで 65 歳以上までです。2012 年からは 65 歳以上の内数の「（再掲）75歳以上」が加わります。階層の合計を取るときは再掲を除いてください
+- 項目は原典の見出しを「／」でつないだもので、上位の項目を含みます。同じ年の項目を足さないでください。世帯数分布（都内の世帯を 10,000 とした各階層の数）・調査世帯数・世帯人員・有業人員・世帯主平均年齢も項目として入り、単位は `unit` にあります
+- `share` は消費支出を 100 とした割合です。対前年増加率の列は原典にありません
+- 都平均の値は、`household_budget` にも載る項目（67 項目）で同じ年の値と全件一致します。消費支出は大分類の和と丸めの範囲（差 5 まで）で、世帯数分布は、再掲を除く年齢階層（2011 年まで 9、2012 年から 8）の和が 10,000 と差 5 までで一致します
+- 項目の数は年で違います（135〜146）。2006〜2018 年は現物総額の項目があり、2019 年からはありません。2025 年の年報から被服の項目名が「男子用・婦人用」から「男性用・女性用」に、2015 年から「めん類」が「麺類」に変わっているので、年をまたいで比べるときは両方の名前を指定してください
 
 ## procurement の注意
 
