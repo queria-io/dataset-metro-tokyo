@@ -14,7 +14,7 @@ source_files に記録して隔離し、全体を止めない。リソースの�
 status=skipped / reason=duplicate_url で台帳に残す。新しい月のリソースが前の月と同じ
 ファイルを指したまま登録されている例があり、その月はどこにも無い。台帳に行が無いと
 取り込み側が落としたのか原典に無いのかを後から区別できない。名称が空の行（表末尾の
-バージョン表記など）は実体を持たないため落とす。名称の列を持たない種別（ods.fire_hydrant）は
+バージョン表記など）は実体を持たないため落とす。名称の列を持たない種別（ods.fire_water_sources）は
 ods_datasets.yml の identity_column で判定に使う列を差し替える。
 
 自治体のページには、別の種別の CSV が同じページに並ぶことがある。ページから拾うのは、
@@ -24,7 +24,7 @@ title_patterns）が入っている CSV だけで、そのうえでカタログ�
 ストアに無いルート証明書を使う自治体のサイトがある。
 
 種別誤判定を弾くため、名称と所在地の両方をマッピングできないファイルは隔離する。
-名称・所在地の列を持たない種別（ods.school_district / ods.fire_hydrant）は
+名称・所在地の列を持たない種別（ods.school_districts / ods.fire_water_sources）は
 ods_datasets.yml の required_columns で必須列を差し替える。
 
 元データの値は補正せず原典のまま保持する。日付は自治体ごとに表記が異なる

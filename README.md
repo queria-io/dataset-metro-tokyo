@@ -9,7 +9,7 @@
 | 東京都オープンデータカタログの CKAN API（データセット・組織・分野分類のメタデータ） | `catalog` |
 | 都内の区市町村・東京都が公開する自治体標準オープンデータセットの CSV | `ods` |
 | 東京都福祉局「社会福祉施設等一覧」のうち認可保育所と児童館（[提供組織](https://catalog.data.metro.tokyo.lg.jp/organization/t000054)） | `childcare` |
-| 東京都保健医療局の[保健所台帳](https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho)のうち食品関係営業台帳と環境衛生施設台帳 | `hokenjo` |
+| 東京都保健医療局の[保健所台帳](https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho)のうち食品関係営業台帳と環境衛生施設台帳 | `public_health_centers` |
 | 東京都総務局統計部「[住民基本台帳による世帯と人口](https://www.toukei.metro.tokyo.lg.jp/juukim/jm-index.htm)」と「[毎月勤労統計調査](https://www.toukei.metro.tokyo.lg.jp/maikin/mk-index.htm)」の年報 | `stats` |
 | 東京都総務局統計部「[第3次産業活動指数](https://www.toukei.metro.tokyo.lg.jp/ssisuu/ss-index.htm)」（月次、平成27年=100） | `industry` |
 | 練馬区「[調達情報](https://catalog.data.metro.tokyo.lg.jp/dataset/t131202d0000000114)」（工事・物品の発注予定、随意契約の締結状況） | `procurement` |
@@ -23,8 +23,8 @@
 | --- | --- |
 | `catalog` | 東京都オープンデータカタログに登録された全データセット（約 9,600 件）のメタデータ。データセット・リソース・提供組織・分野分類・タグ |
 | `ods` | 自治体標準オープンデータセット 22 種類（AED・避難場所・公共施設・子育て施設・介護サービス事業所・人口など）を、種類ごとに区市町村をまたいで統合したもの。取り込みの結果は `ods.source_files` |
-| `childcare` | 都内の認可保育所（`nursery_school`）と児童館（`children_center`） |
-| `hokenjo` | 保健所台帳の食品関係営業（`food_establishment`）と環境衛生施設（`sanitation_facility`） |
+| `childcare` | 都内の認可保育所（`nursery_schools`）と児童館（`children_centers`） |
+| `public_health_centers` | 保健所台帳の食品関係営業（`food_establishments`）と環境衛生施設（`sanitation_facilities`） |
 | `stats` | 住民基本台帳の世帯と人口（`resident_population`）、国籍・地域別外国人人口（`foreign_population`）、毎月勤労統計調査の給与・労働時間・労働者数・賞与・入職率と離職率・指数（`labour_*`）、労働力調査の就業状態・産業別就業者数・完全失業率（`labour_force`）とその四半期平均（`labour_force_quarterly`）、東京都・南関東・全国の完全失業率（`labour_force_unemployment_rate`）とその四半期平均（`labour_force_unemployment_rate_quarterly`）、就業状態・活動状態別15歳以上人口（`labour_force_activity`）とその四半期平均（`labour_force_activity_quarterly`）、従業上の地位別就業者数の四半期平均（`labour_force_status_quarterly`）、年齢階級別就業状態（`labour_force_by_age`）、主な職業別就業者数（`labour_force_by_occupation`）、年齢階級・雇用形態別の役員を除く雇用者数（`labour_force_by_employment_type`）、都民のくらしむきの家計収支（`household_budget`）、年間収入階級別の家計支出（`household_budget_by_income`）と世帯主年齢階層別の家計支出（`household_budget_by_age`） |
 | `industry` | 第3次産業活動指数の月次（`tertiary_activity_index`）。業種別の原指数と季節調整済指数を、2013年1月から持つ |
 | `procurement` | 区市町村の随意契約の締結状況（`private_contracts`）、工事の発注予定（`planned_works`）、物品買入れの発注予定（`planned_goods`）。今は練馬区だけ。取り込みの結果は `procurement.source_files` |
@@ -70,31 +70,31 @@ ORDER BY organizations DESC;
 種類ごとの注意:
 
 - `population`: 町丁字ごとに公開する自治体（区部・練馬区など）と、自治体全体の 1 行だけの自治体があります。同じファイルに複数の調査年月日を追記する自治体があるので、時系列は `survey_date` で比べてください。月次で公開する自治体では、新しい月のリソースが前の月と同じファイルを指していたり URL が失効していたりして、その月が収録されないことがあります。同じ地域・調査年月日が複数のリソースから入ったときは、リソースの更新が新しいものだけを残しています
-- `hospital`: 東京都保健医療局が公開する都全域のデータを含むため、区市町村のデータと同じ医療機関が重複することがあります。`medical_institution_code` か名称と所在地で照合してください
-- `bicycle_parking`: 新標準の分割形式では住所が施設情報のファイルに分かれるため、住所が空で緯度経度だけの自治体があります
-- `polling_place`: 期日前投票所を含みます（`polling_place_type`）。住所や位置の無い自治体も多くあります
-- `care_service`: 全国の事業所は `mhlw.kaigo.establishment`（介護サービス情報公表システム）にあります。こちらは区市町村が独自に公開した分です。緯度経度・定員は推奨項目のため、掲載していない自治体があります
-- `food_business`: 廃業した施設を一覧から除いている自治体があり、掲載範囲は自治体ごとに違います。緯度経度は推奨項目のため、掲載していない自治体があります
-- `cultural_property`: 無形文化財や個人所有で住所非公開のものは位置がありません
-- `event`: 各自治体が公開している時点のファイルの内容で、過去のイベントを蓄積したものではありません
-- `fire_hydrant`: 名称の列を持たず、種類（消火栓・防火水槽など）で水利を見分けます
-- `garbage_separation`: 1 行が 1 自治体の 1 品目です。一部の自治体では、元データで分別区分と品目名が入れ替わったまま公開されています
-- `school_district`・`school_lunch`: 学校の位置は持ちません（`nlftp.facility.school` にあります）。給食の栄養価やアレルゲンは空欄の自治体が多く、学校 ID が空欄の自治体では学校名で学校を見分けます
-- `open_data_list`: 各自治体が自ら公開しているオープンデータの目録で、自治体ごとに収録範囲・粒度・鮮度が違います。カタログ全体の一覧は `catalog.datasets` にあります
-- `support_system`: 制度名（`title`）で制度を見分けます。金額や条件、産業分類・ライフステージなどのタグは `extras` にあります
+- `medical_institutions`: 東京都保健医療局が公開する都全域のデータを含むため、区市町村のデータと同じ医療機関が重複することがあります。`medical_institution_code` か名称と所在地で照合してください
+- `bicycle_parking_lots`: 新標準の分割形式では住所が施設情報のファイルに分かれるため、住所が空で緯度経度だけの自治体があります
+- `polling_places`: 期日前投票所を含みます（`polling_place_type`）。住所や位置の無い自治体も多くあります
+- `care_service_offices`: 全国の事業所は `mhlw.kaigo.establishment`（介護サービス情報公表システム）にあります。こちらは区市町村が独自に公開した分です。緯度経度・定員は推奨項目のため、掲載していない自治体があります
+- `food_businesses`: 廃業した施設を一覧から除いている自治体があり、掲載範囲は自治体ごとに違います。緯度経度は推奨項目のため、掲載していない自治体があります
+- `cultural_properties`: 無形文化財や個人所有で住所非公開のものは位置がありません
+- `events`: 各自治体が公開している時点のファイルの内容で、過去のイベントを蓄積したものではありません
+- `fire_water_sources`: 名称の列を持たず、種類（消火栓・防火水槽など）で水利を見分けます
+- `garbage_separation_items`: 1 行が 1 自治体の 1 品目です。一部の自治体では、元データで分別区分と品目名が入れ替わったまま公開されています
+- `school_districts`・`school_lunch_dishes`: 学校の位置は持ちません（`nlftp.facility.schools` にあります）。給食の栄養価やアレルゲンは空欄の自治体が多く、学校 ID が空欄の自治体では学校名で学校を見分けます
+- `open_datasets`: 各自治体が自ら公開しているオープンデータの目録で、自治体ごとに収録範囲・粒度・鮮度が違います。カタログ全体の一覧は `catalog.datasets` にあります
+- `support_programs`: 制度名（`title`）で制度を見分けます。金額や条件、産業分類・ライフステージなどのタグは `extras` にあります
 
 ## 位置の列
 
-`ods` の緯度経度を持つ 16 種類と `childcare` の 2 テーブルには、原典の `lat`・`lon` のほかに、地図に表示するための列があります。`hokenjo` は台帳に緯度経度が無いので、位置はすべて所在地から求めたものです。
+`ods` の緯度経度を持つ 16 種類と `childcare` の 2 テーブルには、原典の `latitude`・`longitude` のほかに、地図に表示するための列があります。`public_health_centers` は台帳に緯度経度が無いので、位置はすべて所在地から求めたものです。
 
-- `geo_lat`・`geo_lon`: 採用した座標です。採用できなければ NULL です
+- `geo_latitude`・`geo_longitude`: 採用した座標です。採用できなければ NULL です
 - `geo_source`: 座標の由来です。`source`（原典のまま）/ `source_swapped`（緯度と経度が入れ替わっていたので入れ替えた）/ `abr`（原典に使える座標が無く、住所から求めた）/ NULL
 - `geo_level`: 座標の粒度です。原典由来は `source`、住所から求めたものは細かい順に `residential_detail`（住居番号）/ `residential_block`（街区）/ `machiaza_detail`（丁目）/ `machiaza`（町字）です。市区町村の代表点は位置の情報にならないため採用していません
-- `geometry`: `geo_lat`・`geo_lon` の POINT です
+- `geometry`: `geo_latitude`・`geo_longitude` の POINT です
 
-原典の `lat`・`lon` は自治体が公開した値のままです。緯度と経度が入れ替わったまま公開している自治体（`cultural_property` の豊島区、`public_wireless_lan` の世田谷区など）や、経度の小数点が欠落している行（`event` の狛江市）があります。どちらとも解釈できない値は採用しないので、`lat IS NOT NULL AND geo_lat IS NULL` で取り出せます。
+原典の `latitude`・`longitude` は自治体が公開した値のままです。緯度と経度が入れ替わったまま公開している自治体（`cultural_properties` の豊島区、`public_wireless_lan_access_points` の世田谷区など）や、経度の小数点が欠落している行（`events` の狛江市）があります。どちらとも解釈できない値は採用しないので、`latitude IS NOT NULL AND geo_latitude IS NULL` で取り出せます。
 
-採用する座標の範囲は日本全域（緯度 20.0〜46.0、経度 122.0〜154.5）です。区市町村が都外に持つ保養所など、都外の所在地の行があるためです。住所から求める座標は、住所を[アドレス・ベース・レジストリ](https://www.digital.go.jp/policies/base_registry_address)で照合したもので、原典の座標を常に優先します。`hokenjo.food_establishment` の住所の 13% は町字の代表点までしか照合できないので、店舗ごとの距離を測るときは `geo_level` を確認してください。
+採用する座標の範囲は日本全域（緯度 20.0〜46.0、経度 122.0〜154.5）です。区市町村が都外に持つ保養所など、都外の所在地の行があるためです。住所から求める座標は、住所を[アドレス・ベース・レジストリ](https://www.digital.go.jp/policies/base_registry_address)で照合したもので、原典の座標を常に優先します。`public_health_centers.food_establishments` の住所の 13% は町字の代表点までしか照合できないので、店舗ごとの距離を測るときは `geo_level` を確認してください。
 
 ## childcare の注意
 
@@ -102,20 +102,20 @@ ORDER BY organizations DESC;
 - 所在地は都道府県名を含みません（「千代田区外神田…」の形式）。座標系は JGD2011 です
 - 児童館の定員は、原典がすべて「-」なので全行 NULL です
 
-## hokenjo の注意
+## public_health_centers の注意
 
 - 東京都が設置する保健所の管轄だけで、八王子市・町田市を除く多摩地域と島しょが対象です。23 区・八王子市・町田市はそれぞれが保健所を設置しているため含みません
 - 台帳は毎月更新されます。台帳の時点は `source_as_of` にあります
-- 区市町村が自ら公開する `ods.food_business` とは出所が別で、収録範囲が重なる市があります
+- 区市町村が自ら公開する `ods.food_businesses` とは出所が別で、収録範囲が重なる市があります
 
-`food_establishment`:
+`food_establishments`:
 
 - 1 行が 1 施設・1 つの営業の種類で、複数の種類の許可を受けた施設は行が分かれます（最多で 13 行）。施設の数は `count(DISTINCT (name, address))` で数えてください（38,707 行に対して 31,089 施設）
 - 収録は平成29年1月以降の新規許可と同年4月以降の更新で、それ以前に許可を受けて以降更新のない施設は入っていません。`permit_date` は初回の許可日なので、これより古い日付も入ります（最も古いのは 1956 年）
 - 2021 年 6 月の食品衛生法の改正で、一部の業種は届出だけで営業できるようになりました。飲食店は許可、コンビニエンスストアや食料品の販売は届出に入るので、業態を数えるときは `permit_type` の両方を見てください
 - 移動販売・自動販売機・行商、廃止・休止した施設、公表を希望しない施設は含みません
 
-`sanitation_facility`:
+`sanitation_facilities`:
 
 - 理容所・美容所・旅館・クリーニング所の一覧です。旅館は休止している施設を含み、クリーニング所は無店舗取次店を含みます
 

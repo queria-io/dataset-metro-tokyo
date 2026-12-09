@@ -3,7 +3,7 @@
    ここでは公開列のみを整形する。 #}
 
 select
-    municipality_code,
+    municipality_code as local_government_code,
     organization_name,
     system_org,
     system_id,

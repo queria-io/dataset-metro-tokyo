@@ -9,7 +9,7 @@ topics:
 sources:
   - catalog
 columns:
-  - name: municipality_code
+  - name: local_government_code
     title: 全国地方公共団体コード
     entity: city
   - name: prefecture

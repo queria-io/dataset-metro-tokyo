@@ -14,7 +14,7 @@ topics:
 sources:
   - catalog
 columns:
-  - name: municipality_code
+  - name: local_government_code
     title: 全国地方公共団体コード
     description: 情報の管理主体の全国地方公共団体コード（元データの表記のまま。6桁）
     entity: city

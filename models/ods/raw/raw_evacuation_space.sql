@@ -2,8 +2,6 @@
    pipelines/ods.py が対象 CSV を標準キーに正規化して data/ods/evacuation_space.ndjson に
    保存する。型変換は stg で行うため全列 VARCHAR、マッピング外の列は _extras (JSON)。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/ods/evacuation_space.ndjson',

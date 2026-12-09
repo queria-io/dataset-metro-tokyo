@@ -3,8 +3,6 @@
    data/household_budget_by_age/household_budget_by_age.ndjson に保存する。
    取得元 URL は raw_household_budget_by_age_source を参照。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/household_budget_by_age/household_budget_by_age.ndjson',

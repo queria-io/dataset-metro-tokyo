@@ -3,7 +3,7 @@
    料金・粗大ごみ回収料金は「500円」「計量」「申込制…」など自由記述が混在するため文字列のまま。 #}
 
 select
-    municipality_code,
+    municipality_code as local_government_code,
     item_id,
     organization_name,
     collection_area,

@@ -1,8 +1,6 @@
 {# 自治体標準ODS「食品等営業許可・届出一覧」の生データ。
    pipelines/ods.py が対象 CSV を標準キーに正規化して data/ods/food_business.ndjson に保存する。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/ods/food_business.ndjson',

@@ -1,8 +1,6 @@
 {# 区市町村が公表した随意契約の締結状況の生データ（1行=1契約）。
    pipelines/procurement.py が data/procurement/private_contracts.ndjson に書く。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/procurement/private_contracts.ndjson',

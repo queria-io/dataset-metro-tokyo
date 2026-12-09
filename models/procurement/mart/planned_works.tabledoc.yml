@@ -43,9 +43,9 @@ columns:
     title: 工事場所の番地以下
   - name: location_building
     title: 建物名等
-  - name: lat
+  - name: latitude
     title: 緯度
-  - name: lon
+  - name: longitude
     title: 経度
   - name: period_start
     title: 工期の始期

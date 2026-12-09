@@ -2,8 +2,6 @@
    pipelines/geocode.py が abr-geocoder の出力を (組織コード, 住所) 単位にまとめて
    data/geocode/addresses.ndjson に保存する。ODS と保健所台帳の住所が同じ表に入る。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/geocode/addresses.ndjson',

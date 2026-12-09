@@ -94,7 +94,7 @@ schemas:
     title: カタログ
   - name: childcare
     title: 子育て施設
-  - name: hokenjo
+  - name: public_health_centers
     title: 保健所台帳
   - name: ods
     title: 自治体標準データセット

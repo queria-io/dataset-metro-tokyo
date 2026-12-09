@@ -47,5 +47,5 @@ columns:
   - name: row_count
     title: 行数
     description: 取り込んだデータ行数（status=ok のみ）
-  - name: fetched_at
+  - name: retrieved_at
     title: 取得日時

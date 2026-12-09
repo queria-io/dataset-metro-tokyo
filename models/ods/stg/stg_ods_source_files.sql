@@ -14,5 +14,5 @@ select
     reason,
     encoding,
     try_cast(row_count as integer) as row_count,
-    try_cast(fetched_at as timestamp) as fetched_at
+    try_cast(fetched_at as timestamp) as retrieved_at
 from {{ ref('raw_ods_source_files') }}

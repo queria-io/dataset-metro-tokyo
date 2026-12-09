@@ -2,14 +2,14 @@
    分量・栄養価を数値に変換、アレルゲン情報公開区分を BOOLEAN に正規化する。 #}
 
 select
-    municipality_code,
+    municipality_code as local_government_code,
     school_id,
     school_code,
     prefecture,
     district,
     city,
     ward,
-    school_municipality_code,
+    school_municipality_code as school_local_government_code,
     school_name,
     school_name_kana,
     target_grade,

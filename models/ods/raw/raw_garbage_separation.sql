@@ -1,8 +1,6 @@
 {# 自治体標準ODS「ごみの分別方法一覧」の生データ。
    pipelines/ods.py が対象 CSV を標準キーに正規化して data/ods/garbage_separation.ndjson に保存する。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/ods/garbage_separation.ndjson',

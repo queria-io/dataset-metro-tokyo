@@ -1,8 +1,6 @@
 {# 自治体標準ODS「小中学校通学区域情報」の生データ。
    pipelines/ods.py が対象 CSV を標準キーに正規化して data/ods/school_district.ndjson に保存する。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/ods/school_district.ndjson',

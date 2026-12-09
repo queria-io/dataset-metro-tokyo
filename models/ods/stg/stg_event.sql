@@ -3,8 +3,8 @@
 
 {{ ods_geocoded_source('raw_event') }}
 select
-    municipality_code,
-    corporate_number,
+    municipality_code as local_government_code,
+    corporate_number as legal_entity_number,
     event_id,
     organization_name,
     name,
@@ -36,8 +36,8 @@ select
     prefecture,
     city,
     building_name,
-    try_cast(rtrim(lat, ',') as double) as lat,
-    try_cast(rtrim(lon, ',') as double) as lon,
+    try_cast(rtrim(lat, ',') as double) as latitude,
+    try_cast(rtrim(lon, ',') as double) as longitude,
     {{ ods_geo_columns("try_cast(rtrim(lat, ',') as double)", "try_cast(rtrim(lon, ',') as double)", geocoded=true) }},
     access,
     parking,

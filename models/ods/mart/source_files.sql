@@ -15,5 +15,5 @@ select
     reason,
     encoding,
     row_count,
-    fetched_at
+    retrieved_at
 from {{ ref('stg_ods_source_files') }}

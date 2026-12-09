@@ -2,7 +2,7 @@
 
 {{ ods_geocoded_source('raw_tourism') }}
 select
-    municipality_code,
+    municipality_code as local_government_code,
     facility_id,
     name,
     name_kana,
@@ -13,10 +13,10 @@ select
     city,
     building_name,
     postal_code,
-    try_cast(lat as double) as lat,
-    try_cast(lon as double) as lon,
+    try_cast(lat as double) as latitude,
+    try_cast(lon as double) as longitude,
     {{ ods_geo_columns(geocoded=true) }},
-    corporate_number,
+    corporate_number as legal_entity_number,
     available_days,
     start_time,
     end_time,

@@ -4,8 +4,6 @@
    1行になり、via_page_url にたどったページが入る。
    pipelines/ods.py が data/ods/source_files.ndjson に保存する。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/ods/source_files.ndjson',

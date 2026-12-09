@@ -49,7 +49,7 @@ with long as (
 )
 
 select
-    municipality_code,
+    local_government_code,
     prefecture,
     city,
     organization_name,
