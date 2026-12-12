@@ -57,3 +57,5 @@ models:
   - name: raw_household_budget_by_income_source
   - name: raw_household_budget_by_age
   - name: raw_household_budget_by_age_source
+  - name: raw_household_budget_by_size
+  - name: raw_household_budget_by_size_source
