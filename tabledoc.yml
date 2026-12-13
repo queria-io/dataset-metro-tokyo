@@ -75,6 +75,8 @@ sources:
     url: https://catalog.data.metro.tokyo.lg.jp/dataset/t131202d0000000114
   - id: t000054
     url: https://catalog.data.metro.tokyo.lg.jp/organization/t000054
+  - id: t000008d0000000012
+    url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d0000000012
   - id: ss-index
     url: https://www.toukei.metro.tokyo.lg.jp/ssisuu/ss-index.htm
   - id: t000003
@@ -109,5 +111,7 @@ schemas:
     title: 都の統計
   - name: industry
     title: 産業活動指数
+  - name: disaster
+    title: 防災
   - name: procurement
     title: 調達情報
