@@ -389,3 +389,12 @@ models:
       - name: unit
       - name: value
       - name: share
+  - name: household_budget_by_size
+    access: public
+    columns:
+      - name: year
+      - name: size_class
+      - name: item
+      - name: unit
+      - name: value
+      - name: share
