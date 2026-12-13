@@ -12,6 +12,7 @@
 | 東京都保健医療局の[保健所台帳](https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho)のうち食品関係営業台帳と環境衛生施設台帳 | `public_health_centers` |
 | 東京都総務局統計部「[住民基本台帳による世帯と人口](https://www.toukei.metro.tokyo.lg.jp/juukim/jm-index.htm)」と「[毎月勤労統計調査](https://www.toukei.metro.tokyo.lg.jp/maikin/mk-index.htm)」の年報 | `stats` |
 | 東京都総務局統計部「[第3次産業活動指数](https://www.toukei.metro.tokyo.lg.jp/ssisuu/ss-index.htm)」（月次、平成27年=100） | `industry` |
+| 東京都都市整備局「[地震に関する地域危険度測定調査](https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d0000000012)」（第9回、令和4年9月公表）の町丁目別の地域危険度 | `disaster` |
 | 練馬区「[調達情報](https://catalog.data.metro.tokyo.lg.jp/dataset/t131202d0000000114)」（工事・物品の発注予定、随意契約の締結状況） | `procurement` |
 
 - [クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/deed.ja)に従います。使うときは、使った資料の出典（「社会福祉施設等一覧」（東京都福祉局）など）と、Queria が加工したものであることを書いてください
@@ -27,6 +28,7 @@
 | `public_health_centers` | 保健所台帳の食品関係営業（`food_establishments`）と環境衛生施設（`sanitation_facilities`） |
 | `stats` | 住民基本台帳の世帯と人口（`resident_population`）、国籍・地域別外国人人口（`foreign_population`）、毎月勤労統計調査の給与・労働時間・労働者数・賞与・入職率と離職率・指数（`labour_*`）、労働力調査の就業状態・産業別就業者数・完全失業率（`labour_force`）とその四半期平均（`labour_force_quarterly`）、東京都・南関東・全国の完全失業率（`labour_force_unemployment_rate`）とその四半期平均（`labour_force_unemployment_rate_quarterly`）、就業状態・活動状態別15歳以上人口（`labour_force_activity`）とその四半期平均（`labour_force_activity_quarterly`）、従業上の地位別就業者数の四半期平均（`labour_force_status_quarterly`）、年齢階級別就業状態（`labour_force_by_age`）、主な職業別就業者数（`labour_force_by_occupation`）、年齢階級・雇用形態別の役員を除く雇用者数（`labour_force_by_employment_type`）、都民のくらしむきの家計収支（`household_budget`）、年間収入階級別の家計支出（`household_budget_by_income`）、世帯主年齢階層別の家計支出（`household_budget_by_age`）と世帯人員別の家計支出（`household_budget_by_size`） |
 | `industry` | 第3次産業活動指数の月次（`tertiary_activity_index`）。業種別の原指数と季節調整済指数を、2013年1月から持つ |
+| `disaster` | 町丁目別の地震の地域危険度（`seismic_risk`）。建物倒壊・火災・総合の危険量と順位とランク、災害時活動困難度、地盤分類、町丁目の境界。東京都の 5,192 町丁目 |
 | `procurement` | 区市町村の随意契約の締結状況（`private_contracts`）、工事の発注予定（`planned_works`）、物品買入れの発注予定（`planned_goods`）。今は練馬区だけ。取り込みの結果は `procurement.source_files` |
 
 ## 使い方
@@ -258,6 +260,21 @@ ORDER BY organizations DESC;
 - 項目は原典の見出しを「／」でつないだもので、上位の項目を含みます。同じ年の項目を足さないでください。世帯数分布（都内の世帯を 10,000 とした各階層の数）・調査世帯数・世帯人員・有業人員・世帯主平均年齢も項目として入り、単位は `unit` にあります
 - `share` は消費支出を 100 とした割合です。対前年増加率の列は原典にありません
 - 項目の数は年で違います（2006〜2011 年 140、2012〜2018 年 146、2019 年から 135）。2006〜2018 年は現物総額の項目があり、2019 年からはありません。2025 年の年報から被服の項目名が「男子用・婦人用」から「男性用・女性用」に、2015 年から「めん類」が「麺類」に変わっているので、年をまたいで比べるときは両方の名前を指定してください
+
+## disaster の注意
+
+- `seismic_risk` は 1 行が 1 町丁目で、最新の 1 回（`survey_round`）だけを持ちます。調査は約 5 年ごとで、回ごとに算出の前提が違うので、回をまたいだ値は直接比べられません
+- ランクは 1（低い）〜5（高い）、順位は 1 が最も危険です。危険量は棟/ha で、総合危険度は建物倒壊危険度と火災危険度に災害時活動困難度を加味した値です
+- 区市町名と町丁目名は原典の表記のままで、数字は全角です（`飯田橋１丁目`）。住所データと突き合わせるときは、表記をそろえるか、`geometry` で位置から結びます
+- 町丁目の境界は、調査時点の区域です。島しょ部は含みません
+
+地点の地域危険度を引く:
+
+```sql
+SELECT city_name, town_name, ground_class, total_rank
+FROM metro_tokyo.disaster.seismic_risk
+WHERE ST_Contains(geometry, ST_Point(139.7454, 35.6586))
+```
 
 ## procurement の注意
 

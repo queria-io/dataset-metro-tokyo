@@ -113,6 +113,9 @@ zip として読めないファイルが残っていれば、その先頭と取�
   ダウンロードして共通キーに正規化し data/hokenjo/ に保存する。リンクの URL は更新のたびに
   変わるため固定せず、台帳名をページの本文から引き当てる。6種すべてが揃わなければ止める
   （ジオコーディングの前に実行する）
+- pipelines/seismic_risk.py: catalog のパッケージ（t000008d0000000012）から最新の回（回の数字が最大で CSV と SHP がそろうもの）を解決し、
+  CSV を NDJSON に、SHP を data/seismic_risk/shapefile.* に保存する。SHP の属性表（DBF）の区市町名・町丁目名を CSV と行ごとに照合し、
+  並びが違えば止める。新しい回が公開されたら、次のビルドでその回に入れ替わる（過去の回は残さない）
 - pipelines/resident_population.py: catalog のメタデータから公開済みの最新月を解決し、
   2001年1月分からその月までの月次 CSV をダウンロードして共通キーに正規化し
   data/resident_population/ に保存する（catalog の後に実行する）。公開済みの月にも
