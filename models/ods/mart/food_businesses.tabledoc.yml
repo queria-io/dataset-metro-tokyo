@@ -102,7 +102,7 @@ columns:
   - name: legal_entity_number
     title: 法人番号
     description: 申請主体が法人の場合の法人番号（記載している自治体のみ）。houjin_bangou と結合可能
-    entity: corporate_number
+    entity: legal_entity
   - name: permit_number
     title: 許可番号
   - name: first_permit_date

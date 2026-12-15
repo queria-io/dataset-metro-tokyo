@@ -93,7 +93,7 @@ columns:
   - name: legal_entity_number
     title: 法人番号
     description: 所有者・管理者・保護団体等の法人番号（元データの表記のまま）
-    entity: corporate_number
+    entity: legal_entity
   - name: owner
     title: 所有者等
     description: 所有者・管理者・保護団体等。個人所有は「個人」と記載される
