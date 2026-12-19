@@ -30,4 +30,5 @@ models:
   - name: stg_household_budget_by_income
   - name: stg_household_budget_by_age
   - name: stg_household_budget_by_size
+  - name: stg_household_budget_by_type
   - name: stg_household_budget_by_tenure
