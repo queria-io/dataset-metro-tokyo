@@ -59,5 +59,9 @@ models:
   - name: raw_household_budget_by_age_source
   - name: raw_household_budget_by_size
   - name: raw_household_budget_by_size_source
+  - name: raw_household_budget_by_type
+  - name: raw_household_budget_by_type_source
+  - name: raw_household_budget_by_tenure
+  - name: raw_household_budget_by_tenure_source
   - name: raw_household_budget_by_occupation
   - name: raw_household_budget_by_occupation_source
