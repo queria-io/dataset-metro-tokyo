@@ -416,3 +416,12 @@ models:
       - name: unit
       - name: value
       - name: share
+  - name: household_budget_by_occupation
+    access: public
+    columns:
+      - name: year
+      - name: occupation_class
+      - name: item
+      - name: unit
+      - name: value
+      - name: share
