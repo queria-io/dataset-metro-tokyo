@@ -74,7 +74,7 @@ columns:
   - name: legal_entity_number
     title: 法人番号
     description: 情報の管理主体が地方公共団体以外の場合の法人番号
-    entity: corporate_number
+    entity: legal_entity
   - name: available_days
     title: 利用可能曜日
   - name: start_time
