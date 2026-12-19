@@ -61,3 +61,5 @@ models:
   - name: raw_household_budget_by_size_source
   - name: raw_household_budget_by_type
   - name: raw_household_budget_by_type_source
+  - name: raw_household_budget_by_tenure
+  - name: raw_household_budget_by_tenure_source

@@ -407,3 +407,12 @@ models:
       - name: unit
       - name: value
       - name: share
+  - name: household_budget_by_tenure
+    access: public
+    columns:
+      - name: year
+      - name: tenure_class
+      - name: item
+      - name: unit
+      - name: value
+      - name: share
