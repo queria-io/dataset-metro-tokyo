@@ -26,7 +26,7 @@
 | `ods` | 自治体標準オープンデータセット 22 種類（AED・避難場所・公共施設・子育て施設・介護サービス事業所・人口など）を、種類ごとに区市町村をまたいで統合したもの。取り込みの結果は `ods.source_files` |
 | `childcare` | 都内の認可保育所（`nursery_schools`）と児童館（`children_centers`） |
 | `public_health_centers` | 保健所台帳の食品関係営業（`food_establishments`）と環境衛生施設（`sanitation_facilities`） |
-| `stats` | 住民基本台帳の世帯と人口（`resident_population`）、国籍・地域別外国人人口（`foreign_population`）、毎月勤労統計調査の給与・労働時間・労働者数・賞与・入職率と離職率・指数（`labour_*`）、労働力調査の就業状態・産業別就業者数・完全失業率（`labour_force`）とその四半期平均（`labour_force_quarterly`）、東京都・南関東・全国の完全失業率（`labour_force_unemployment_rate`）とその四半期平均（`labour_force_unemployment_rate_quarterly`）、就業状態・活動状態別15歳以上人口（`labour_force_activity`）とその四半期平均（`labour_force_activity_quarterly`）、従業上の地位別就業者数の四半期平均（`labour_force_status_quarterly`）、年齢階級別就業状態（`labour_force_by_age`）、主な職業別就業者数（`labour_force_by_occupation`）、年齢階級・雇用形態別の役員を除く雇用者数（`labour_force_by_employment_type`）、都民のくらしむきの家計収支（`household_budget`）、年間収入階級別の家計支出（`household_budget_by_income`）、世帯主年齢階層別の家計支出（`household_budget_by_age`）、世帯人員別の家計支出（`household_budget_by_size`）、世帯類型別の家計支出（`household_budget_by_type`）、住居所有形態別の家計支出（`household_budget_by_tenure`）と職能形態別の家計支出（`household_budget_by_occupation`） |
+| `stats` | 住民基本台帳の世帯と人口（`resident_population`）、国籍・地域別外国人人口（`foreign_population`）、毎月勤労統計調査の給与・労働時間・労働者数・賞与・入職率と離職率・指数（`labour_*`）、労働力調査の就業状態・産業別就業者数・完全失業率（`labour_force`）とその四半期平均（`labour_force_quarterly`）、東京都・南関東・全国の完全失業率（`labour_force_unemployment_rate`）とその四半期平均（`labour_force_unemployment_rate_quarterly`）、就業状態・活動状態別15歳以上人口（`labour_force_activity`）とその四半期平均（`labour_force_activity_quarterly`）、従業上の地位別就業者数の四半期平均（`labour_force_status_quarterly`）、年齢階級別就業状態（`labour_force_by_age`）、主な職業別就業者数（`labour_force_by_occupation`）、年齢階級・雇用形態別の役員を除く雇用者数（`labour_force_by_employment_type`）、都民のくらしむきの家計収支（`household_budget`）、年間収入階級別の家計支出（`household_budget_by_income`）、年間収入7分位階層別の家計支出（`household_budget_by_income_septile`）、世帯主年齢階層別の家計支出（`household_budget_by_age`）、世帯人員別の家計支出（`household_budget_by_size`）、世帯類型別の家計支出（`household_budget_by_type`）、住居所有形態別の家計支出（`household_budget_by_tenure`）と職能形態別の家計支出（`household_budget_by_occupation`） |
 | `industry` | 第3次産業活動指数の月次（`tertiary_activity_index`）。業種別の原指数と季節調整済指数を、2013年1月から持つ |
 | `disaster` | 町丁目別の地震の地域危険度（`seismic_risk`）。建物倒壊・火災・総合の危険量と順位とランク、災害時活動困難度、地盤分類、町丁目の境界。東京都の 5,192 町丁目 |
 | `procurement` | 区市町村の随意契約の締結状況（`private_contracts`）、工事の発注予定（`planned_works`）、物品買入れの発注予定（`planned_goods`）。今は練馬区だけ。取り込みの結果は `procurement.source_files` |
@@ -243,6 +243,15 @@ ORDER BY organizations DESC;
 - `share` は消費支出を 100 とした割合です。`growth_rate` は都平均だけにあります
 - 都平均の値は、`household_budget` にも載る項目（67 項目）で同じ年の値と全件一致します。消費支出は大分類の和と丸めの範囲（差 5 まで）で、世帯数分布の 5 階級の和は 10,000 と差 5 までで一致します
 - 項目の数は年で違います。2012〜2018 年は現物総額の項目があり、2019 年からはありません。2025 年の年報から被服の項目名が「男子用・婦人用」から「男性用・女性用」に、2015 年から「めん類」が「麺類」に変わっているので、年をまたいで比べるときは両方の名前を指定してください
+
+`household_budget_by_income_septile`（都民のくらしむきの第 4 表）:
+
+- 東京都生計分析調査（都民のくらしむき）の年報の第 4 表で、全世帯の 1 世帯当たり年平均 1 か月間の生計支出を、年間収入の 7 分位階層（第 1 階層〜第 7 階層）と都平均で持ちます。1 行が 1 年・1 階層・1 項目で、2006 年からです。年報が出るたびに、取得する年が増えます
+- 7 分位階層は、世帯を年間収入の低い方から順に並べて 7 等分したものです。階層の境界の金額は年ごとに変わるので、各階層の平均年間収入（項目「平均年間収入」、単位は万円）をあわせて見てください。2025 年は第 1 階層が 256 万円、第 7 階層が 1,785 万円です
+- 項目は原典の見出しを「／」でつないだもので、上位の項目を含みます。同じ年の項目を足さないでください。世帯数分布（都内の世帯を 10,000 とした各階層の数。各年とも 1,429 で、7 階層の和は 10,003）・調査世帯数・世帯人員・有業人員・世帯主平均年齢・平均年間収入も項目として入り、単位は `unit` にあります
+- `share` は消費支出を 100 とした割合です。`growth_rate` は都平均だけにあります
+- 都平均の値は、`household_budget` にも載る項目（1,340 件）で同じ年の値と全件一致します。消費支出は大分類の和と丸めの範囲（差 5 まで）で一致します
+- 項目の数は年で違います（2006〜2011 年 141、2012〜2018 年 147、2019 年から 136）。2006〜2018 年は現物総額の項目があり、2019 年からはありません。2025 年の年報から被服の項目名が「男子用・婦人用」から「男性用・女性用」に、2015 年から「めん類」が「麺類」に変わっているので、年をまたいで比べるときは両方の名前を指定してください
 
 `household_budget_by_age`（都民のくらしむきの第 5 表）:
 

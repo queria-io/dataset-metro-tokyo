@@ -40,6 +40,9 @@ from pipelines.labour_bonus import download_labour_bonus
 from pipelines.household_budget import download_household_budget
 from pipelines.household_budget_by_age import download_household_budget_by_age
 from pipelines.household_budget_by_income import download_household_budget_by_income
+from pipelines.household_budget_by_income_septile import (
+    download_household_budget_by_income_septile,
+)
 from pipelines.household_budget_by_occupation import (
     download_household_budget_by_occupation,
 )
@@ -242,10 +245,13 @@ def main():
     logger.info("29/34: stats (東京の労働力の四半期平均の従業上の地位別就業者数)")
     download_labour_force_status_quarterly("data/labour_force_status_quarterly")
 
-    # 30. 東京都生計分析調査（都民のくらしむき。年報の一覧から最新年の長期時系列表1と、各年報の第3表・第5表・第6表・第7表・第8表・第9表を解決する）
+    # 30. 東京都生計分析調査（都民のくらしむき。年報の一覧から最新年の長期時系列表1と、各年報の第3表・第4表・第5表・第6表・第7表・第8表・第9表を解決する）
     logger.info("30/34: stats (都民のくらしむきの家計収支)")
     download_household_budget("data/household_budget")
     download_household_budget_by_income("data/household_budget_by_income")
+    download_household_budget_by_income_septile(
+        "data/household_budget_by_income_septile"
+    )
     download_household_budget_by_age("data/household_budget_by_age")
     download_household_budget_by_size("data/household_budget_by_size")
     download_household_budget_by_type("data/household_budget_by_type")
