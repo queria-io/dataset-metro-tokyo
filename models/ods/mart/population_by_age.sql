@@ -1,8 +1,6 @@
--- 【任意・メイン判断で採否】地域・年齢別人口の縦持ち（ロング）ビュー。
+-- 【任意・メイン判断で採否】地域・年齢別人口の縦持ち（ロング）テーブル。
 -- population（ワイド46列）を UNPIVOT し 1行 = 地域 × 調査年月日 × 年齢階級 × 性別 → 人口。
 -- 年齢階級別の集計・可視化を容易にするための補助モデル（本体 population とは別に提供）。
-
-{{ config(materialized='view') }}
 
 with long as (
     unpivot {{ ref('population') }}
