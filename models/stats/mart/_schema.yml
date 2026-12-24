@@ -425,3 +425,13 @@ models:
       - name: unit
       - name: value
       - name: share
+  - name: household_budget_by_income_septile
+    access: public
+    columns:
+      - name: year
+      - name: income_septile
+      - name: item
+      - name: unit
+      - name: value
+      - name: share
+      - name: growth_rate
