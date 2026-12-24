@@ -67,3 +67,5 @@ models:
   - name: raw_household_budget_by_occupation_source
   - name: raw_household_budget_by_income_septile
   - name: raw_household_budget_by_income_septile_source
+  - name: raw_household_budget_by_expenditure_septile
+  - name: raw_household_budget_by_expenditure_septile_source
