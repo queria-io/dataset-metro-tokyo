@@ -100,18 +100,34 @@ spatial_coverage:
 update_frequency: monthly
 schemas:
   - name: catalog
-    title: カタログ
+    title:
+      ja: カタログ
+      en: Catalog
   - name: childcare
-    title: 子育て施設
+    title:
+      ja: 子育て施設
+      en: Childcare facilities
   - name: public_health_centers
-    title: 保健所台帳
+    title:
+      ja: 保健所台帳
+      en: Public health center registries
   - name: ods
-    title: 自治体標準データセット
+    title:
+      ja: 自治体標準データセット
+      en: Standard Open Datasets for Local Governments
   - name: stats
-    title: 都の統計
+    title:
+      ja: 都の統計
+      en: Tokyo Metropolitan Government statistics
   - name: industry
-    title: 産業活動指数
+    title:
+      ja: 産業活動指数
+      en: Industry activity index
   - name: disaster
-    title: 防災
+    title:
+      ja: 防災
+      en: Disaster prevention
   - name: procurement
-    title: 調達情報
+    title:
+      ja: 調達情報
+      en: Procurement information
