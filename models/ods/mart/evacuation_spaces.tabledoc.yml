@@ -25,91 +25,191 @@ sources:
   - catalog
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6桁の全国地方公共団体コード（元データの表記のまま。5桁の場合もある）
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6桁の全国地方公共団体コード（元データの表記のまま。5桁の場合もある）
+      en: 6-digit local government code (as written in the source data; sometimes 5 digits)
     entity: city
   - name: facility_id
     title: ID
-    description: 元データの ID / NO 列。Excel の指数表記のまま復元できない値がある
+    description:
+      ja: 元データの ID / NO 列。Excel の指数表記のまま復元できない値がある
+      en: ID / NO column of the source data. Some values remain in Excel scientific notation and cannot be restored
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: name_kana
-    title: 名称カナ
+    title:
+      ja: 名称カナ
+      en: Name kana
   - name: address
-    title: 所在地
-    description: 所在地の連結表記（旧形式の「住所」列を含む）
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 所在地の連結表記（旧形式の「住所」列を含む）
+      en: Concatenated form of the address (including the "住所" column of the old format)
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture
   - name: city
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: postal_code
-    title: 郵便番号
+    title:
+      ja: 郵便番号
+      en: Postal code
     entity: postal_code
   - name: phone_number
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Phone number
   - name: latitude
-    title: 緯度
-    description: 十進度
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 十進度
+      en: Decimal degrees
   - name: longitude
-    title: 経度
-    description: 十進度
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 十進度
+      en: Decimal degrees
   - name: geo_latitude
-    title: 緯度（地図表示用）
-    description: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+    title:
+      ja: 緯度（地図表示用）
+      en: Latitude (for map display)
+    description:
+      ja: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+      en: Latitude assigned by Queria. Either the value from the original source or one derived from the address. geo_source indicates the origin
   - name: geo_longitude
-    title: 経度（地図表示用）
-    description: Queria が付与。geo_latitude と対になる経度
+    title:
+      ja: 経度（地図表示用）
+      en: Longitude (for map display)
+    description:
+      ja: Queria が付与。geo_latitude と対になる経度
+      en: Longitude assigned by Queria, paired with geo_latitude
   - name: geo_source
-    title: 座標の由来
-    description: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+    title:
+      ja: 座標の由来
+      en: Origin of coordinates
+    description:
+      ja: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+      en: source=original source / source_swapped=latitude and longitude swapped / abr=from the address / NULL=none
   - name: geo_level
-    title: 座標の粒度
-    description: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+    title:
+      ja: 座標の粒度
+      en: Granularity of coordinates
+    description:
+      ja: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+      en: Granularity of the coordinates. source for values from the original source, and 町字 (town or aza) to 住居番号 (residence number) for values derived from the address
   - name: geometry
-    title: ジオメトリ
-    description: geo_latitude / geo_longitude の POINT。座標が無い行は NULL
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: geo_latitude / geo_longitude の POINT。座標が無い行は NULL
+      en: POINT of geo_latitude / geo_longitude. NULL for rows without coordinates
   - name: elevation
-    title: 標高
-    description: メートル
+    title:
+      ja: 標高
+      en: Elevation
+    description:
+      ja: メートル
+      en: Meters
   - name: for_flood
-    title: 災害種別_洪水
-    description: 対応=true、非対応=false、不明=NULL（以下の災害種別も同じ）
+    title:
+      ja: 災害種別_洪水
+      en: Disaster type, flood
+    description:
+      ja: 対応=true、非対応=false、不明=NULL（以下の災害種別も同じ）
+      en: 対応 (supported)=true, 非対応 (not supported)=false, 不明 (unknown)=NULL (the same applies to the disaster types below)
   - name: for_landslide
-    title: 災害種別_崖崩れ土石流地滑り
+    title:
+      ja: 災害種別_崖崩れ土石流地滑り
+      en: 'Disaster type: slope failure, debris flow, and landslide'
   - name: for_storm_surge
-    title: 災害種別_高潮
+    title:
+      ja: 災害種別_高潮
+      en: Disaster type, storm surge
   - name: for_earthquake
-    title: 災害種別_地震
+    title:
+      ja: 災害種別_地震
+      en: Disaster type, earthquake
   - name: for_tsunami
-    title: 災害種別_津波
+    title:
+      ja: 災害種別_津波
+      en: Disaster type, tsunami
   - name: for_large_fire
-    title: 災害種別_大規模な火事
+    title:
+      ja: 災害種別_大規模な火事
+      en: Disaster type, large-scale fire
   - name: for_inland_flooding
-    title: 災害種別_内水氾濫
+    title:
+      ja: 災害種別_内水氾濫
+      en: Disaster type, inland flooding
   - name: for_volcano
-    title: 災害種別_火山現象
+    title:
+      ja: 災害種別_火山現象
+      en: Disaster type, volcanic phenomena
   - name: shelter_overlap
-    title: 指定避難所との重複
+    title:
+      ja: 指定避難所との重複
+      en: Overlap with designated evacuation shelters
   - name: capacity_note
-    title: 想定収容人数
-    description: 元データの表記のまま（「810人（2平方メートルあたり1人）」等の自由記述）
+    title:
+      ja: 想定収容人数
+      en: Assumed capacity
+    description:
+      ja: 元データの表記のまま（「810人（2平方メートルあたり1人）」等の自由記述）
+      en: Value as written in the source data (free text such as "810人（2平方メートルあたり1人）" (810 persons, 1 person per 2 square meters))
   - name: target_area
-    title: 対象地区
-    description: 対象となる町会・自治会等（; 区切り）
+    title:
+      ja: 対象地区
+      en: Target district
+    description:
+      ja: 対象となる町会・自治会等（; 区切り）
+      en: Neighborhood associations, residents' associations, and similar groups covered (separated by ;)
   - name: url
     title: URL
   - name: notes
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: extras
-    title: 追加列
-    description: 標準列にマッピングできなかった元データの列（JSON、ヘッダー名→値）
+    title:
+      ja: 追加列
+      en: Additional columns
+    description:
+      ja: 標準列にマッピングできなかった元データの列（JSON、ヘッダー名→値）
+      en: Source data columns that could not be mapped to standard columns (JSON, header name → value)
   - name: org_code
-    title: 提供組織コード
-    description: catalog.organizations との結合キー
+    title:
+      ja: 提供組織コード
+      en: Providing organization code
+    description:
+      ja: catalog.organizations との結合キー
+      en: Join key to catalog.organizations
   - name: org_title
-    title: 提供組織名
+    title:
+      ja: 提供組織名
+      en: Providing organization name
   - name: package_id
-    title: データセットID
-    description: catalog.datasets との結合キー
+    title:
+      ja: データセットID
+      en: Dataset ID
+    description:
+      ja: catalog.datasets との結合キー
+      en: Join key to catalog.datasets
   - name: source_url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL

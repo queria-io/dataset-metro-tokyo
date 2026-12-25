@@ -25,88 +25,182 @@ sources:
   - catalog
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: organization_name
-    title: 地方公共団体名
+    title:
+      ja: 地方公共団体名
+      en: Local government name
   - name: facility_id
-    title: 施設ID
+    title:
+      ja: 施設ID
+      en: Facility ID
   - name: polling_place_id
-    title: 投票所ID
+    title:
+      ja: 投票所ID
+      en: Polling place ID
   - name: voting_district_number
-    title: 投票区番号
+    title:
+      ja: 投票区番号
+      en: Voting district number
   - name: name
-    title: 名称
-    description: 投票所（期日前投票所）の名称
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: 投票所（期日前投票所）の名称
+      en: Name of the polling place (early voting polling place)
   - name: name_kana
-    title: 名称カナ
+    title:
+      ja: 名称カナ
+      en: Name kana
   - name: name_en
-    title: 名称英字
+    title:
+      ja: 名称英字
+      en: Name in Latin characters
   - name: description
-    title: 説明
+    title:
+      ja: 説明
+      en: Description
   - name: address
-    title: 所在地
+    title:
+      ja: 所在地
+      en: Location
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture
   - name: city
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: ward
-    title: 行政区
+    title:
+      ja: 行政区
+      en: Administrative ward
   - name: town
-    title: 町字
+    title:
+      ja: 町字
+      en: Machiaza (town section)
   - name: street_address_id
-    title: 町字ID
+    title:
+      ja: 町字ID
+      en: Machiaza ID
   - name: street_number
-    title: 番地以下
+    title:
+      ja: 番地以下
+      en: Block number and below
   - name: building_name
-    title: 建物名等（方書）
+    title:
+      ja: 建物名等（方書）
+      en: Building name, etc. (address supplement)
   - name: postal_code
-    title: 郵便番号
+    title:
+      ja: 郵便番号
+      en: Postal code
     entity: postal_code
   - name: phone_number
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Phone number
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: geo_latitude
-    title: 緯度（地図表示用）
-    description: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+    title:
+      ja: 緯度（地図表示用）
+      en: Latitude (for map display)
+    description:
+      ja: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+      en: Latitude assigned by Queria. Either the value from the original source or one derived from the address. geo_source indicates the origin
   - name: geo_longitude
-    title: 経度（地図表示用）
-    description: Queria が付与。geo_latitude と対になる経度
+    title:
+      ja: 経度（地図表示用）
+      en: Longitude (for map display)
+    description:
+      ja: Queria が付与。geo_latitude と対になる経度
+      en: Longitude assigned by Queria, paired with geo_latitude
   - name: geo_source
-    title: 座標の由来
-    description: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+    title:
+      ja: 座標の由来
+      en: Origin of coordinates
+    description:
+      ja: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+      en: source=original source / source_swapped=latitude and longitude swapped / abr=from the address / NULL=none
   - name: geo_level
-    title: 座標の粒度
-    description: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+    title:
+      ja: 座標の粒度
+      en: Granularity of coordinates
+    description:
+      ja: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+      en: Granularity of the coordinates. source for values from the original source, and 町字 (town or aza) to 住居番号 (residence number) for values derived from the address
   - name: geometry
-    title: ジオメトリ
-    description: geo_latitude / geo_longitude の POINT。座標が無い行は NULL
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: geo_latitude / geo_longitude の POINT。座標が無い行は NULL
+      en: POINT of geo_latitude / geo_longitude. NULL for rows without coordinates
   - name: crs
-    title: 座標参照系
+    title:
+      ja: 座標参照系
+      en: Coordinate reference system
   - name: crs_code
-    title: 座標参照系コード
+    title:
+      ja: 座標参照系コード
+      en: Coordinate reference system code
   - name: polling_place_type
-    title: 投票所区分
-    description: 「投票所」「期日前投票所」等の区分
+    title:
+      ja: 投票所区分
+      en: Polling station category
+    description:
+      ja: 「投票所」「期日前投票所」等の区分
+      en: Category such as "投票所" (polling place) or "期日前投票所" (early voting polling place)
   - name: voting_district
-    title: 投票区名
+    title:
+      ja: 投票区名
+      en: Voting district name
   - name: election_type
-    title: 選挙区分
+    title:
+      ja: 選挙区分
+      en: Election category
   - name: notes
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: extras
-    title: 追加列
-    description: 標準列にマッピングできなかった元データの列（JSON）
+    title:
+      ja: 追加列
+      en: Additional columns
+    description:
+      ja: 標準列にマッピングできなかった元データの列（JSON）
+      en: Source data columns that could not be mapped to standard columns (JSON)
   - name: org_code
-    title: 提供組織コード
-    description: catalog.organizations との結合キー
+    title:
+      ja: 提供組織コード
+      en: Providing organization code
+    description:
+      ja: catalog.organizations との結合キー
+      en: Join key to catalog.organizations
   - name: org_title
-    title: 提供組織名
+    title:
+      ja: 提供組織名
+      en: Providing organization name
   - name: package_id
-    title: データセットID
-    description: catalog.datasets との結合キー
+    title:
+      ja: データセットID
+      en: Dataset ID
+    description:
+      ja: catalog.datasets との結合キー
+      en: Join key to catalog.datasets
   - name: source_url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL

@@ -24,55 +24,119 @@ sources:
   - catalog
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6桁の全国地方公共団体コード（元データの表記のまま。5桁の場合もある）
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6桁の全国地方公共団体コード（元データの表記のまま。5桁の場合もある）
+      en: 6-digit local government code (as written in the source data; sometimes 5 digits)
     entity: city
   - name: item_id
     title: ID
-    description: 自治体内で一意の品目 ID（元データの ID / NO 列）。付番していない自治体は NULL
+    description:
+      ja: 自治体内で一意の品目 ID（元データの ID / NO 列）。付番していない自治体は NULL
+      en: Item ID unique within the municipality (ID / NO column of the source data). NULL for municipalities that do not assign numbers
   - name: organization_name
-    title: 地方公共団体名
+    title:
+      ja: 地方公共団体名
+      en: Local government name
   - name: item_name
-    title: ゴミの品目
-    description: 品目名（アイロン・生ごみなど）
+    title:
+      ja: ゴミの品目
+      en: Garbage item
+    description:
+      ja: 品目名（アイロン・生ごみなど）
+      en: Item name (アイロン (iron), 生ごみ (kitchen waste), etc.)
   - name: item_name_kana
-    title: ゴミの品目_カナ
-    description: 品目名のカナ表記（記載している自治体のみ）
+    title:
+      ja: ゴミの品目_カナ
+      en: 'Garbage item: kana'
+    description:
+      ja: 品目名のカナ表記（記載している自治体のみ）
+      en: Kana notation of the item name (only for municipalities that provide it)
   - name: item_name_en
-    title: ゴミの品目_英字
-    description: 品目名の英語表記（記載している自治体のみ）
+    title:
+      ja: ゴミの品目_英字
+      en: 'Garbage item: Latin characters'
+    description:
+      ja: 品目名の英語表記（記載している自治体のみ）
+      en: English notation of the item name (only for municipalities that provide it)
   - name: separation_category
-    title: 分別区分
-    description: 燃やすごみ・資源・粗大ごみなど。表記は自治体ごとに違う
+    title:
+      ja: 分別区分
+      en: Sorting category
+    description:
+      ja: 燃やすごみ・資源・粗大ごみなど。表記は自治体ごとに違う
+      en: 燃やすごみ (burnable waste), 資源 (recyclables), 粗大ごみ (bulky waste), etc. Notation varies by municipality
   - name: caution
-    title: 注意点
-    description: 出し方の注意点
+    title:
+      ja: 注意点
+      en: Cautions
+    description:
+      ja: 出し方の注意点
+      en: Precautions for putting out the item
   - name: fee_type
-    title: 料金種別
-    description: 有料・無料の別（記載している自治体のみ）
+    title:
+      ja: 料金種別
+      en: Fee type
+    description:
+      ja: 有料・無料の別（記載している自治体のみ）
+      en: Whether it is 有料 (paid) or 無料 (free) (only for municipalities that provide it)
   - name: fee
-    title: 料金
-    description: 手数料。金額のほか自由記述が混在するため文字列のまま
+    title:
+      ja: 料金
+      en: Fee
+    description:
+      ja: 手数料。金額のほか自由記述が混在するため文字列のまま
+      en: Fee. Kept as a string because free text is mixed in with amounts
   - name: bulky_fee
-    title: 粗大ごみ回収料金
-    description: 粗大ごみとして出す場合の回収料金。金額・「計量」・申込案内など自由記述が混在するため文字列のまま
+    title:
+      ja: 粗大ごみ回収料金
+      en: Bulky waste collection fee
+    description:
+      ja: 粗大ごみとして出す場合の回収料金。金額・「計量」・申込案内など自由記述が混在するため文字列のまま
+      en: Collection fee when put out as bulky waste. Kept as a string because free text such as amounts, "計量" (by weight), and application instructions is mixed in
   - name: fee_notes
-    title: 料金備考
+    title:
+      ja: 料金備考
+      en: Fee remarks
   - name: collection_area
-    title: 地区名
-    description: 分別ルールが適用される地区（多くは「全域」。地区で分別が異なる自治体のみ細分）
+    title:
+      ja: 地区名
+      en: District name
+    description:
+      ja: 分別ルールが適用される地区（多くは「全域」。地区で分別が異なる自治体のみ細分）
+      en: District to which the sorting rules apply (mostly "全域" (entire area); subdivided only for municipalities where sorting differs by district)
   - name: notes
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: extras
-    title: 追加列
-    description: 標準列にマッピングできなかった元データの列（JSON）。連絡先など自治体独自の項目
+    title:
+      ja: 追加列
+      en: Additional columns
+    description:
+      ja: 標準列にマッピングできなかった元データの列（JSON）。連絡先など自治体独自の項目
+      en: Source data columns that could not be mapped to standard columns (JSON). Municipality-specific items such as contact information
   - name: org_code
-    title: 提供組織コード
-    description: catalog.organizations との結合キー
+    title:
+      ja: 提供組織コード
+      en: Providing organization code
+    description:
+      ja: catalog.organizations との結合キー
+      en: Join key to catalog.organizations
   - name: org_title
-    title: 提供組織名
+    title:
+      ja: 提供組織名
+      en: Providing organization name
   - name: package_id
-    title: データセットID
-    description: catalog.datasets との結合キー
+    title:
+      ja: データセットID
+      en: Dataset ID
+    description:
+      ja: catalog.datasets との結合キー
+      en: Join key to catalog.datasets
   - name: source_url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL

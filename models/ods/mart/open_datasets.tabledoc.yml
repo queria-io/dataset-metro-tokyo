@@ -24,117 +24,251 @@ sources:
   - catalog
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 情報の管理主体の全国地方公共団体コード（旧様式では都道府県コード又は市区町村コード）
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 情報の管理主体の全国地方公共団体コード（旧様式では都道府県コード又は市区町村コード）
+      en: Local government code of the entity managing the information (prefecture code or municipality code in the old format)
     entity: city
   - name: dataset_id
-    title: データセットID
-    description: 自治体内で一意のデータセットID。旧様式の連番（NO）を含む
+    title:
+      ja: データセットID
+      en: Dataset ID
+    description:
+      ja: 自治体内で一意のデータセットID。旧様式の連番（NO）を含む
+      en: Dataset ID unique within the municipality. Includes the serial number (NO) of the old format
   - name: organization_name
-    title: 地方公共団体名
+    title:
+      ja: 地方公共団体名
+      en: Local government name
   - name: dataset_title
-    title: データセットタイトル
-    description: データセットの名称（旧様式の「データ名称」を含む）
+    title:
+      ja: データセットタイトル
+      en: Dataset title
+    description:
+      ja: データセットの名称（旧様式の「データ名称」を含む）
+      en: Dataset name (including "データ名称" of the old format)
   - name: dataset_subtitle
-    title: データセットサブタイトル
+    title:
+      ja: データセットサブタイトル
+      en: Dataset subtitle
   - name: dataset_description
-    title: データセット概要
+    title:
+      ja: データセット概要
+      en: Dataset summary
   - name: keywords
-    title: キーワード
-    description: 検索タグ（; 区切り）
+    title:
+      ja: キーワード
+      en: Keywords
+    description:
+      ja: 検索タグ（; 区切り）
+      en: Search tags (separated by ;)
   - name: category
-    title: 分類
+    title:
+      ja: 分類
+      en: Classification
   - name: universal_menu
-    title: ユニバーサルメニュー
-    description: ユニバーサルメニューによる分類（; 区切り）
+    title:
+      ja: ユニバーサルメニュー
+      en: Universal menu
+    description:
+      ja: ユニバーサルメニューによる分類（; 区切り）
+      en: Classification by the Universal Menu (separated by ;)
   - name: published_date
-    title: データセット公開日
-    description: 登録日。解釈できない表記は NULL
+    title:
+      ja: データセット公開日
+      en: Dataset publication date
+    description:
+      ja: 登録日。解釈できない表記は NULL
+      en: Registration date. NULL for notations that cannot be interpreted
   - name: dataset_updated
-    title: データセット最終更新日
-    description: 解釈できない表記は NULL
+    title:
+      ja: データセット最終更新日
+      en: Dataset last updated date
+    description:
+      ja: 解釈できない表記は NULL
+      en: NULL for notations that cannot be interpreted
   - name: version
-    title: データセットバージョン
+    title:
+      ja: データセットバージョン
+      en: Dataset version
   - name: language
-    title: データセット言語
-    description: ISO 639-1 の2文字コード（ja 等）
+    title:
+      ja: データセット言語
+      en: Dataset language
+    description:
+      ja: ISO 639-1 の2文字コード（ja 等）
+      en: ISO 639-1 2-letter code (ja, etc.)
   - name: dataset_url
-    title: データセットURL
-    description: データセットが公開されている Web ページ
+    title:
+      ja: データセットURL
+      en: Dataset URL
+    description:
+      ja: データセットが公開されている Web ページ
+      en: Web page where the dataset is published
   - name: update_frequency
-    title: 更新頻度
+    title:
+      ja: 更新頻度
+      en: Update frequency
   - name: conforms_to
-    title: 準拠する標準
+    title:
+      ja: 準拠する標準
+      en: Conforming standard
   - name: related_documents
-    title: 関連ドキュメント
+    title:
+      ja: 関連ドキュメント
+      en: Related documents
   - name: provenance
-    title: 来歴情報
+    title:
+      ja: 来歴情報
+      en: Provenance information
   - name: spatial_coverage
-    title: 対象地域
+    title:
+      ja: 対象地域
+      en: Target area
   - name: temporal_coverage
-    title: 対象期間
+    title:
+      ja: 対象期間
+      en: Temporal coverage
   - name: contact_name
-    title: 連絡先名称
+    title:
+      ja: 連絡先名称
+      en: Contact name
   - name: contact_email
-    title: 連絡先メールアドレス
+    title:
+      ja: 連絡先メールアドレス
+      en: Contact email address
   - name: contact_phone
-    title: 連絡先電話番号
+    title:
+      ja: 連絡先電話番号
+      en: Contact phone number
   - name: contact_extension
-    title: 連絡先内線番号
+    title:
+      ja: 連絡先内線番号
+      en: Contact extension number
   - name: contact_form_url
-    title: 連絡先FormURL
+    title:
+      ja: 連絡先FormURL
+      en: Contact form URL
   - name: contact_notes
-    title: 連絡先備考
+    title:
+      ja: 連絡先備考
+      en: Contact remarks
   - name: dataset_notes
-    title: データセット備考
+    title:
+      ja: データセット備考
+      en: Dataset remarks
   - name: file_title
-    title: ファイルタイトル
+    title:
+      ja: ファイルタイトル
+      en: File title
   - name: file_access_url
-    title: ファイルアクセスURL
-    description: ファイルが掲載されている Web ページ
+    title:
+      ja: ファイルアクセスURL
+      en: File access URL
+    description:
+      ja: ファイルが掲載されている Web ページ
+      en: Web page where the file is posted
   - name: file_download_url
-    title: ファイルダウンロードURL
-    description: ファイルを直接ダウンロードできる URL
+    title:
+      ja: ファイルダウンロードURL
+      en: File download URL
+    description:
+      ja: ファイルを直接ダウンロードできる URL
+      en: URL for downloading the file directly
   - name: file_description
-    title: ファイル説明
+    title:
+      ja: ファイル説明
+      en: File description
   - name: file_format
-    title: ファイル形式
-    description: メディアタイプ（csv 等。旧様式の「データ形式」を含む）
+    title:
+      ja: ファイル形式
+      en: File format
+    description:
+      ja: メディアタイプ（csv 等。旧様式の「データ形式」を含む）
+      en: Media type (csv, etc.; including "データ形式" of the old format)
   - name: file_license
-    title: ファイルライセンス
+    title:
+      ja: ファイルライセンス
+      en: File license
   - name: file_status
-    title: ファイルステータス
-    description: 配信中／配信準備中／配信停止中
+    title:
+      ja: ファイルステータス
+      en: File status
+    description:
+      ja: 配信中／配信準備中／配信停止中
+      en: 配信中 (being distributed) / 配信準備中 (preparing for distribution) / 配信停止中 (distribution suspended)
   - name: file_size
-    title: ファイルサイズ
-    description: バイト単位。数値化できない表記は NULL
+    title:
+      ja: ファイルサイズ
+      en: File size
+    description:
+      ja: バイト単位。数値化できない表記は NULL
+      en: Size in bytes. NULL for notations that cannot be converted to a number
   - name: file_published_date
-    title: ファイル公開日
-    description: 解釈できない表記は NULL
+    title:
+      ja: ファイル公開日
+      en: File publication date
+    description:
+      ja: 解釈できない表記は NULL
+      en: NULL for notations that cannot be interpreted
   - name: file_updated
-    title: ファイル最終更新日
-    description: 解釈できない表記は NULL
+    title:
+      ja: ファイル最終更新日
+      en: File last updated date
+    description:
+      ja: 解釈できない表記は NULL
+      en: NULL for notations that cannot be interpreted
   - name: file_terms
-    title: ファイル利用規約
+    title:
+      ja: ファイル利用規約
+      en: File terms of use
   - name: file_related_documents
-    title: ファイル関連ドキュメント
+    title:
+      ja: ファイル関連ドキュメント
+      en: File related documents
   - name: file_language
-    title: ファイル言語
+    title:
+      ja: ファイル言語
+      en: File language
   - name: file_conforms_to
-    title: ファイル準拠する標準
+    title:
+      ja: ファイル準拠する標準
+      en: Standard the file conforms to
   - name: api_available
-    title: API対応有無
-    description: 有=true、無=false、不明=NULL
+    title:
+      ja: API対応有無
+      en: API support
+    description:
+      ja: 有=true、無=false、不明=NULL
+      en: 有 (yes)=true, 無 (no)=false, 不明 (unknown)=NULL
   - name: extras
-    title: 追加列
-    description: 標準列にマッピングできなかった元データの列（JSON、ヘッダー名→値）
+    title:
+      ja: 追加列
+      en: Additional columns
+    description:
+      ja: 標準列にマッピングできなかった元データの列（JSON、ヘッダー名→値）
+      en: Source data columns that could not be mapped to standard columns (JSON, header name → value)
   - name: org_code
-    title: 提供組織コード
-    description: catalog.organizations との結合キー
+    title:
+      ja: 提供組織コード
+      en: Providing organization code
+    description:
+      ja: catalog.organizations との結合キー
+      en: Join key to catalog.organizations
   - name: org_title
-    title: 提供組織名
+    title:
+      ja: 提供組織名
+      en: Providing organization name
   - name: package_id
-    title: データセットID
-    description: catalog.datasets との結合キー
+    title:
+      ja: データセットID
+      en: Dataset ID
+    description:
+      ja: catalog.datasets との結合キー
+      en: Join key to catalog.datasets
   - name: source_url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL

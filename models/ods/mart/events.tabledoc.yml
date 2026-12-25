@@ -24,145 +24,309 @@ sources:
   - catalog
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6桁の全国地方公共団体コード（元データの表記のまま。5桁の場合もある）
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6桁の全国地方公共団体コード（元データの表記のまま。5桁の場合もある）
+      en: 6-digit local government code (as written in the source data; sometimes 5 digits)
     entity: city
   - name: legal_entity_number
-    title: 法人番号
-    description: 情報の管理主体が地方公共団体以外の場合の法人番号
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 情報の管理主体が地方公共団体以外の場合の法人番号
+      en: Corporate number when the entity managing the information is not a local government
     entity: legal_entity
   - name: event_id
     title: ID
-    description: 自治体内で一意のイベント ID（元データの ID / NO 列）
+    description:
+      ja: 自治体内で一意のイベント ID（元データの ID / NO 列）
+      en: Event ID unique within the municipality (ID / NO column of the source data)
   - name: organization_name
-    title: 地方公共団体名
+    title:
+      ja: 地方公共団体名
+      en: Local government name
   - name: name
-    title: イベント名
+    title:
+      ja: イベント名
+      en: Event name
   - name: name_kana
-    title: イベント名カナ
+    title:
+      ja: イベント名カナ
+      en: Event name kana
   - name: name_en
-    title: イベント名_英語
+    title:
+      ja: イベント名_英語
+      en: 'Event name: English'
   - name: name_alias
-    title: イベント通称
+    title:
+      ja: イベント通称
+      en: Event common name
   - name: subtitle
-    title: サブタイトル
+    title:
+      ja: サブタイトル
+      en: Subtitle
   - name: event_type
-    title: イベント種類
+    title:
+      ja: イベント種類
+      en: Event type
   - name: status
-    title: 状態
-    description: 準備中・開催中などイベントの状態
+    title:
+      ja: 状態
+      en: Status
+    description:
+      ja: 準備中・開催中などイベントの状態
+      en: Status of the event, such as 準備中 (in preparation) or 開催中 (in progress)
   - name: keywords
-    title: キーワード
-    description: 検索用キーワード（セミコロン区切り）
+    title:
+      ja: キーワード
+      en: Keywords
+    description:
+      ja: 検索用キーワード（セミコロン区切り）
+      en: Search keywords (separated by semicolons)
   - name: tags
-    title: タグ
-    description: 分類用タグ（セミコロン区切り）
+    title:
+      ja: タグ
+      en: Tag
+    description:
+      ja: 分類用タグ（セミコロン区切り）
+      en: Classification tags (separated by semicolons)
   - name: schedule_pattern
-    title: 開催パターン
+    title:
+      ja: 開催パターン
+      en: Schedule pattern
   - name: start_date
-    title: 開始日
-    description: 自治体により表記が異なるため DATE に正規化。解釈できない表記は NULL
+    title:
+      ja: 開始日
+      en: Start date
+    description:
+      ja: 自治体により表記が異なるため DATE に正規化。解釈できない表記は NULL
+      en: Value normalized to DATE because notation varies by municipality. NULL for notations that cannot be interpreted
   - name: end_date
-    title: 終了日
-    description: 自治体により表記が異なるため DATE に正規化。解釈できない表記は NULL
+    title:
+      ja: 終了日
+      en: End date
+    description:
+      ja: 自治体により表記が異なるため DATE に正規化。解釈できない表記は NULL
+      en: Value normalized to DATE because notation varies by municipality. NULL for notations that cannot be interpreted
   - name: start_time
-    title: 開始時間
-    description: 元データの表記のまま（hh:mm と hh:mm:ss が混在）
+    title:
+      ja: 開始時間
+      en: Start time
+    description:
+      ja: 元データの表記のまま（hh:mm と hh:mm:ss が混在）
+      en: Value as written in the source data (a mix of hh:mm and hh:mm:ss)
   - name: end_time
-    title: 終了時間
-    description: 元データの表記のまま（hh:mm と hh:mm:ss が混在）
+    title:
+      ja: 終了時間
+      en: End time
+    description:
+      ja: 元データの表記のまま（hh:mm と hh:mm:ss が混在）
+      en: Value as written in the source data (a mix of hh:mm and hh:mm:ss)
   - name: schedule_notes
-    title: 開始日時特記事項
+    title:
+      ja: 開始日時特記事項
+      en: Special notes on start date and time
   - name: summary
-    title: 概要
+    title:
+      ja: 概要
+      en: Summary
   - name: description
-    title: 説明
+    title:
+      ja: 説明
+      en: Description
   - name: fee
-    title: 料金(基本)
-    description: 日本円。数値化できない表記は NULL
+    title:
+      ja: 料金(基本)
+      en: Fee (basic)
+    description:
+      ja: 日本円。数値化できない表記は NULL
+      en: Japanese yen. NULL for notations that cannot be converted to a number
   - name: fee_details
-    title: 料金(詳細)
+    title:
+      ja: 料金(詳細)
+      en: Fee (details)
   - name: fee_type
-    title: 料金種別
-    description: 有料・無料の区分（旧形式の「料金_要否」列を含む）
+    title:
+      ja: 料金種別
+      en: Fee type
+    description:
+      ja: 有料・無料の区分（旧形式の「料金_要否」列を含む）
+      en: Category of 有料 (paid) or 無料 (free) (including the "料金_要否" column of the old format)
   - name: organizer
-    title: 主催者
+    title:
+      ja: 主催者
+      en: Organizer
   - name: co_organizer
-    title: 共催団体
+    title:
+      ja: 共催団体
+      en: Co-organizing body
   - name: target_audience
-    title: 対象者
+    title:
+      ja: 対象者
+      en: Target audience
   - name: capacity
-    title: 定員
-    description: 「先着30人」などの自由記述が混在するため文字列
+    title:
+      ja: 定員
+      en: Capacity
+    description:
+      ja: 「先着30人」などの自由記述が混在するため文字列
+      en: String type because free text such as "先着30人" (first 30 people) is mixed in
   - name: venue_name
-    title: 場所名称
-    description: 会場名。オンライン開催の場合は「オンライン」等
+    title:
+      ja: 場所名称
+      en: Place name
+    description:
+      ja: 会場名。オンライン開催の場合は「オンライン」等
+      en: Venue name. "オンライン" (online) or similar for online events
   - name: address
-    title: 所在地
-    description: 会場所在地の連結表記（旧形式の「住所」列を含む）
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 会場所在地の連結表記（旧形式の「住所」列を含む）
+      en: Concatenated form of the venue address (including the "住所" column of the old format)
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture
   - name: city
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: building_name
-    title: 建物名等(方書)
+    title:
+      ja: 建物名等(方書)
+      en: Building name, etc. (additional address line)
   - name: latitude
-    title: 緯度
-    description: 原典の値。入れ替わりや誤りがあるので地図には geo_latitude を使う
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 原典の値。入れ替わりや誤りがあるので地図には geo_latitude を使う
+      en: Value from the original source. Use geo_latitude for maps because of swapped or erroneous values
   - name: longitude
-    title: 経度
-    description: 原典の値。入れ替わりや誤りがあるので地図には geo_longitude を使う
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 原典の値。入れ替わりや誤りがあるので地図には geo_longitude を使う
+      en: Value from the original source. Use geo_longitude for maps because of swapped or erroneous values
   - name: geo_latitude
-    title: 緯度（地図表示用）
-    description: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+    title:
+      ja: 緯度（地図表示用）
+      en: Latitude (for map display)
+    description:
+      ja: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+      en: Latitude assigned by Queria. Either the value from the original source or one derived from the address. geo_source indicates the origin
   - name: geo_longitude
-    title: 経度（地図表示用）
-    description: Queria が付与。geo_latitude と対になる経度
+    title:
+      ja: 経度（地図表示用）
+      en: Longitude (for map display)
+    description:
+      ja: Queria が付与。geo_latitude と対になる経度
+      en: Longitude assigned by Queria, paired with geo_latitude
   - name: geo_source
-    title: 座標の由来
-    description: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+    title:
+      ja: 座標の由来
+      en: Origin of coordinates
+    description:
+      ja: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+      en: source=original source / source_swapped=latitude and longitude swapped / abr=from the address / NULL=none
   - name: geo_level
-    title: 座標の粒度
-    description: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+    title:
+      ja: 座標の粒度
+      en: Granularity of coordinates
+    description:
+      ja: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+      en: Granularity of the coordinates. source for values from the original source, and 町字 (town or aza) to 住居番号 (residence number) for values derived from the address
   - name: geometry
-    title: ジオメトリ
-    description: geo_latitude / geo_longitude の POINT。座標が無い行は NULL
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: geo_latitude / geo_longitude の POINT。座標が無い行は NULL
+      en: POINT of geo_latitude / geo_longitude. NULL for rows without coordinates
   - name: access
-    title: アクセス方法
+    title:
+      ja: アクセス方法
+      en: Access method
   - name: parking
-    title: 駐車場情報
+    title:
+      ja: 駐車場情報
+      en: Parking information
   - name: application_deadline_date
-    title: 参加申込終了日
-    description: DATE に正規化。解釈できない表記は NULL
+    title:
+      ja: 参加申込終了日
+      en: Application deadline date
+    description:
+      ja: DATE に正規化。解釈できない表記は NULL
+      en: Value normalized to DATE. NULL for notations that cannot be interpreted
   - name: application_deadline_time
-    title: 参加申込終了時間
+    title:
+      ja: 参加申込終了時間
+      en: Application deadline time
   - name: application_method
-    title: 参加申込方法
+    title:
+      ja: 参加申込方法
+      en: Application method
   - name: contact_name
-    title: 連絡先名称
+    title:
+      ja: 連絡先名称
+      en: Contact name
   - name: contact_phone
-    title: 連絡先電話番号
+    title:
+      ja: 連絡先電話番号
+      en: Contact phone number
   - name: contact_extension
-    title: 連絡先内線番号
+    title:
+      ja: 連絡先内線番号
+      en: Contact extension number
   - name: image
-    title: 画像
-    description: 画像の格納先 URL
+    title:
+      ja: 画像
+      en: Image
+    description:
+      ja: 画像の格納先 URL
+      en: URL where the image is stored
   - name: content_url
-    title: コンテンツURL
+    title:
+      ja: コンテンツURL
+      en: Content URL
   - name: url
     title: URL
   - name: notes
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: extras
-    title: 追加列
-    description: 標準列にマッピングできなかった元データの列（JSON）。対象年齢別の可否等
+    title:
+      ja: 追加列
+      en: Additional columns
+    description:
+      ja: 標準列にマッピングできなかった元データの列（JSON）。対象年齢別の可否等
+      en: Source data columns that could not be mapped to standard columns (JSON). Eligibility by target age group, etc
   - name: org_code
-    title: 提供組織コード
-    description: catalog.organizations との結合キー
+    title:
+      ja: 提供組織コード
+      en: Providing organization code
+    description:
+      ja: catalog.organizations との結合キー
+      en: Join key to catalog.organizations
   - name: org_title
-    title: 提供組織名
+    title:
+      ja: 提供組織名
+      en: Providing organization name
   - name: package_id
-    title: データセットID
-    description: catalog.datasets との結合キー
+    title:
+      ja: データセットID
+      en: Dataset ID
+    description:
+      ja: catalog.datasets との結合キー
+      en: Join key to catalog.datasets
   - name: source_url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL

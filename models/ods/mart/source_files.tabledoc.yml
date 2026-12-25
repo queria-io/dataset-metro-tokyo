@@ -19,40 +19,88 @@ sources:
   - catalog
 columns:
   - name: dataset_id
-    title: 種別ID
-    description: ODS のデータセット種別（evacuation_space 等）
+    title:
+      ja: 種別ID
+      en: Type ID
+    description:
+      ja: ODS のデータセット種別（evacuation_space 等）
+      en: ODS dataset type (evacuation_space, etc.)
   - name: org_code
-    title: 提供組織コード
+    title:
+      ja: 提供組織コード
+      en: Providing organization code
   - name: org_title
-    title: 提供組織名
+    title:
+      ja: 提供組織名
+      en: Providing organization name
   - name: package_id
-    title: データセットID
-    description: catalog.datasets との結合キー
+    title:
+      ja: データセットID
+      en: Dataset ID
+    description:
+      ja: catalog.datasets との結合キー
+      en: Join key to catalog.datasets
   - name: package_title
-    title: データセット名
+    title:
+      ja: データセット名
+      en: Dataset name
   - name: resource_id
-    title: リソースID
-    description: CKAN のリソース ID。パッケージ単位の行では空
+    title:
+      ja: リソースID
+      en: Resource ID
+    description:
+      ja: CKAN のリソース ID。パッケージ単位の行では空
+      en: CKAN resource ID. Empty for package-level rows
   - name: resource_name
-    title: リソース名
-    description: CSVリソースが無く、パッケージ単位で記録した行では空
+    title:
+      ja: リソース名
+      en: Resource name
+    description:
+      ja: CSVリソースが無く、パッケージ単位で記録した行では空
+      en: Empty for rows recorded at the package level because there is no CSV resource
   - name: url
-    title: 取得元URL
-    description: 取り込んだ CSV の URL。パッケージ単位の行では空
+    title:
+      ja: 取得元URL
+      en: Source URL
+    description:
+      ja: 取り込んだ CSV の URL。パッケージ単位の行では空
+      en: URL of the imported CSV. Empty for package-level rows
   - name: via_page_url
-    title: たどったページのURL
-    description: HTML のページからたどった CSV の行での、そのページの URL
+    title:
+      ja: たどったページのURL
+      en: URL of the page followed
+    description:
+      ja: HTML のページからたどった CSV の行での、そのページの URL
+      en: For rows of CSVs reached by following an HTML page, the URL of that page
   - name: status
-    title: 取得結果
-    description: ok / failed（取得エラー）/ skipped（ヘッダー不一致・CSV未登録・URL重複等）
+    title:
+      ja: 取得結果
+      en: Retrieval result
+    description:
+      ja: ok / failed（取得エラー）/ skipped（ヘッダー不一致・CSV未登録・URL重複等）
+      en: ok / failed (retrieval error) / skipped (header mismatch, no CSV registered, duplicate URL, etc.)
   - name: reason
-    title: 理由
-    description: failed / skipped の理由（no_csv_resource・duplicate_url など）
+    title:
+      ja: 理由
+      en: Reason
+    description:
+      ja: failed / skipped の理由（no_csv_resource・duplicate_url など）
+      en: Reason for failed / skipped (no_csv_resource, duplicate_url, etc.)
   - name: encoding
-    title: エンコーディング
-    description: 判定されたエンコーディング（utf-8-sig / cp932 等）
+    title:
+      ja: エンコーディング
+      en: Encoding
+    description:
+      ja: 判定されたエンコーディング（utf-8-sig / cp932 等）
+      en: Detected encoding (utf-8-sig / cp932, etc.)
   - name: row_count
-    title: 行数
-    description: 取り込んだデータ行数（status=ok のみ）
+    title:
+      ja: 行数
+      en: Row count
+    description:
+      ja: 取り込んだデータ行数（status=ok のみ）
+      en: Number of data rows imported (status=ok only)
   - name: retrieved_at
-    title: 取得日時
+    title:
+      ja: 取得日時
+      en: Retrieval date and time

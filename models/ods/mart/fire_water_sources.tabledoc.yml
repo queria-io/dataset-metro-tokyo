@@ -24,71 +24,151 @@ sources:
   - catalog
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 情報の管理主体の6桁の全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 情報の管理主体の6桁の全国地方公共団体コード
+      en: 6-digit local government code of the entity managing the information
     entity: city
   - name: facility_id
     title: ID
-    description: 自治体内で一意の施設 ID（元データの ID / NO 列）。付番していない自治体は NULL
+    description:
+      ja: 自治体内で一意の施設 ID（元データの ID / NO 列）。付番していない自治体は NULL
+      en: Facility ID unique within the municipality (ID / NO column of the source data). NULL for municipalities that do not assign numbers
   - name: facility_type
-    title: 種別
-    description: 消火栓・防火水槽・プール・河川など。表記は自治体ごとに違う
+    title:
+      ja: 種別
+      en: Type
+    description:
+      ja: 消火栓・防火水槽・プール・河川など。表記は自治体ごとに違う
+      en: 消火栓 (fire hydrant), 防火水槽 (fire cistern), プール (pool), 河川 (river), etc. Notation varies by municipality
   - name: organization_name
-    title: 地方公共団体名
+    title:
+      ja: 地方公共団体名
+      en: Local government name
   - name: address
-    title: 所在地
-    description: 所在地の連結表記（旧形式の「住所」列を含む）
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 所在地の連結表記（旧形式の「住所」列を含む）
+      en: Concatenated form of the address (including the "住所" column of the old format)
   - name: prefecture
-    title: 所在地_都道府県
+    title:
+      ja: 所在地_都道府県
+      en: 'Address: prefecture'
   - name: city
-    title: 所在地_市区町村
+    title:
+      ja: 所在地_市区町村
+      en: 'Address: municipality'
   - name: town
-    title: 所在地_町字
+    title:
+      ja: 所在地_町字
+      en: 'Address: town or aza'
   - name: street_number
-    title: 所在地_番地以下
+    title:
+      ja: 所在地_番地以下
+      en: 'Address: street number and below'
   - name: building_name
-    title: 建物名等（方書）
+    title:
+      ja: 建物名等（方書）
+      en: Building name, etc. (address supplement)
   - name: street_address_id
-    title: 町字ID
-    description: アドレス・ベース・レジストリの町字ID（記載している自治体のみ）
+    title:
+      ja: 町字ID
+      en: Machiaza ID
+    description:
+      ja: アドレス・ベース・レジストリの町字ID（記載している自治体のみ）
+      en: Town/aza ID of the Address Base Registry (only for municipalities that provide it)
   - name: location_local_government_code
-    title: 所在地_全国地方公共団体コード
-    description: 水利の所在地の6桁コード。管轄外にある場合は管理主体のコードと異なる
+    title:
+      ja: 所在地_全国地方公共団体コード
+      en: 'Address: local government code'
+    description:
+      ja: 水利の所在地の6桁コード。管轄外にある場合は管理主体のコードと異なる
+      en: 6-digit code of the water source location. Differs from the managing entity's code when the source is outside its jurisdiction
     entity: city
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: geo_latitude
-    title: 緯度（地図表示用）
-    description: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+    title:
+      ja: 緯度（地図表示用）
+      en: Latitude (for map display)
+    description:
+      ja: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+      en: Latitude assigned by Queria. Either the value from the original source or one derived from the address. geo_source indicates the origin
   - name: geo_longitude
-    title: 経度（地図表示用）
-    description: Queria が付与。geo_latitude と対になる経度
+    title:
+      ja: 経度（地図表示用）
+      en: Longitude (for map display)
+    description:
+      ja: Queria が付与。geo_latitude と対になる経度
+      en: Longitude assigned by Queria, paired with geo_latitude
   - name: geo_source
-    title: 座標の由来
-    description: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+    title:
+      ja: 座標の由来
+      en: Origin of coordinates
+    description:
+      ja: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+      en: source=original source / source_swapped=latitude and longitude swapped / abr=from the address / NULL=none
   - name: geo_level
-    title: 座標の粒度
-    description: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+    title:
+      ja: 座標の粒度
+      en: Granularity of coordinates
+    description:
+      ja: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+      en: Granularity of the coordinates. source for values from the original source, and 町字 (town or aza) to 住居番号 (residence number) for values derived from the address
   - name: geometry
-    title: ジオメトリ
-    description: geo_latitude / geo_longitude の POINT。座標が無い行は NULL
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: geo_latitude / geo_longitude の POINT。座標が無い行は NULL
+      en: POINT of geo_latitude / geo_longitude. NULL for rows without coordinates
   - name: diameter
-    title: 口径
-    description: 対応する口径（ミリメートル）。記載のない水利は NULL
+    title:
+      ja: 口径
+      en: Diameter
+    description:
+      ja: 対応する口径（ミリメートル）。記載のない水利は NULL
+      en: Compatible bore diameter (millimeters). NULL for water sources that do not state it
   - name: notes
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: extras
-    title: 追加列
-    description: 標準列にマッピングできなかった元データの列（JSON）。容量・目標施設など自治体独自の項目
+    title:
+      ja: 追加列
+      en: Additional columns
+    description:
+      ja: 標準列にマッピングできなかった元データの列（JSON）。容量・目標施設など自治体独自の項目
+      en: Source data columns that could not be mapped to standard columns (JSON). Municipality-specific items such as capacity and target facility
   - name: org_code
-    title: 提供組織コード
-    description: catalog.organizations との結合キー
+    title:
+      ja: 提供組織コード
+      en: Providing organization code
+    description:
+      ja: catalog.organizations との結合キー
+      en: Join key to catalog.organizations
   - name: org_title
-    title: 提供組織名
+    title:
+      ja: 提供組織名
+      en: Providing organization name
   - name: package_id
-    title: データセットID
-    description: catalog.datasets との結合キー
+    title:
+      ja: データセットID
+      en: Dataset ID
+    description:
+      ja: catalog.datasets との結合キー
+      en: Join key to catalog.datasets
   - name: source_url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL

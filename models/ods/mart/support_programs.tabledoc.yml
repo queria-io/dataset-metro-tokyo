@@ -21,86 +21,180 @@ sources:
   - catalog
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6桁の全国地方公共団体コード（記載している自治体のみ）
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6桁の全国地方公共団体コード（記載している自治体のみ）
+      en: 6-digit local government code (only for local governments that list it)
     entity: city
   - name: organization_name
-    title: 地方公共団体名
+    title:
+      ja: 地方公共団体名
+      en: Local government name
   - name: system_org
-    title: 制度所管組織
-    description: 所管組織の13桁の法人番号。多くの自治体で未入力
+    title:
+      ja: 制度所管組織
+      en: Organization in charge of the program
+    description:
+      ja: 所管組織の13桁の法人番号。多くの自治体で未入力
+      en: 13-digit Corporate number of the organization in charge. Not filled in by many local governments
   - name: system_id
-    title: 支援制度ID
-    description: 自治体が付与する10桁の支援制度ID（付番していない自治体は NULL）
+    title:
+      ja: 支援制度ID
+      en: Support program ID
+    description:
+      ja: 自治体が付与する10桁の支援制度ID（付番していない自治体は NULL）
+      en: 10-digit support program ID assigned by the local government (NULL for local governments that do not assign one)
   - name: system_type
-    title: 支援制度種別
-    description: 1=個人、2=事業者、3=自治体
+    title:
+      ja: 支援制度種別
+      en: Support program type
+    description:
+      ja: 1=個人、2=事業者、3=自治体
+      en: 1=individuals, 2=businesses, 3=local governments
   - name: title
-    title: タイトル（制度名）
-    description: 支援制度の名称。この列で制度を識別する
+    title:
+      ja: タイトル（制度名）
+      en: Title (program name)
+    description:
+      ja: 支援制度の名称。この列で制度を識別する
+      en: Name of the support program. Programs are identified by this column
   - name: subtitle
-    title: サブタイトル（通称等）
+    title:
+      ja: サブタイトル（通称等）
+      en: Subtitle (common name, etc.)
   - name: target_person
-    title: 対象者
+    title:
+      ja: 対象者
+      en: Target audience
   - name: target_area
-    title: 対象地域
-    description: 対象となる地方公共団体コード（セミコロン区切り。記載のある自治体のみ）
+    title:
+      ja: 対象地域
+      en: Target area
+    description:
+      ja: 対象となる地方公共団体コード（セミコロン区切り。記載のある自治体のみ）
+      en: Target local government codes (semicolon-separated. Only for local governments that list them)
   - name: summary
-    title: 制度概要
+    title:
+      ja: 制度概要
+      en: Program overview
   - name: content
-    title: 内容
+    title:
+      ja: 内容
+      en: Contents
   - name: application_method
-    title: 利用・申請方法
+    title:
+      ja: 利用・申請方法
+      en: How to use or apply
   - name: application_period
-    title: 募集時期
+    title:
+      ja: 募集時期
+      en: Application period
   - name: acceptance_start_date
-    title: 受付開始日
+    title:
+      ja: 受付開始日
+      en: Application start date
   - name: acceptance_end_date
-    title: 受付終了日
-    description: 常時受付の制度は NULL
+    title:
+      ja: 受付終了日
+      en: Application end date
+    description:
+      ja: 常時受付の制度は NULL
+      en: NULL for programs that accept applications at any time
   - name: legal_basis
-    title: 根拠法令
+    title:
+      ja: 根拠法令
+      en: Legal basis
   - name: reference_url
-    title: 詳細参照先
-    description: タイトル:URL 形式（セミコロン区切りで複数）
+    title:
+      ja: 詳細参照先
+      en: Reference for details
+    description:
+      ja: タイトル:URL 形式（セミコロン区切りで複数）
+      en: title:URL format (multiple entries separated by semicolons)
   - name: related_systems
-    title: 関連制度
-    description: タイトル:URL 形式（セミコロン区切りで複数）
+    title:
+      ja: 関連制度
+      en: Related programs
+    description:
+      ja: タイトル:URL 形式（セミコロン区切りで複数）
+      en: title:URL format (multiple entries separated by semicolons)
   - name: contact
-    title: お問い合わせ先
+    title:
+      ja: お問い合わせ先
+      en: Contact for inquiries
   - name: online_application_url
-    title: 電子申請URL
+    title:
+      ja: 電子申請URL
+      en: Online application URL
   - name: keyword
-    title: キーワード
-    description: セミコロン区切りの検索キーワード
+    title:
+      ja: キーワード
+      en: Keywords
+    description:
+      ja: セミコロン区切りの検索キーワード
+      en: Semicolon-separated search keywords
   - name: published_date
-    title: 公開日
+    title:
+      ja: 公開日
+      en: Publication date
   - name: contact_name
-    title: 連絡先名称
+    title:
+      ja: 連絡先名称
+      en: Contact name
   - name: contact_phone
-    title: 連絡先電話番号
+    title:
+      ja: 連絡先電話番号
+      en: Contact phone number
   - name: contact_email
-    title: 連絡先メールアドレス
+    title:
+      ja: 連絡先メールアドレス
+      en: Contact email address
   - name: contact_form_url
-    title: 連絡先FormURL
+    title:
+      ja: 連絡先FormURL
+      en: Contact form URL
   - name: postal_code
-    title: 郵便番号
+    title:
+      ja: 郵便番号
+      en: Postal code
     entity: postal_code
   - name: contact_address
-    title: 連絡先住所
+    title:
+      ja: 連絡先住所
+      en: Contact address
   - name: url
     title: URL
-    description: 制度の参照 URL（拡張様式の自治体のみ）
+    description:
+      ja: 制度の参照 URL（拡張様式の自治体のみ）
+      en: Reference URL of the program (only for local governments using the extended format)
   - name: extras
-    title: 追加列
-    description: 標準の列に当てはまらなかった元データの列（JSON）
+    title:
+      ja: 追加列
+      en: Additional columns
+    description:
+      ja: 標準の列に当てはまらなかった元データの列（JSON）
+      en: Source data columns that did not fit the standard columns (JSON)
   - name: org_code
-    title: 提供組織コード
-    description: catalog.organizations との結合キー
+    title:
+      ja: 提供組織コード
+      en: Providing organization code
+    description:
+      ja: catalog.organizations との結合キー
+      en: Join key to catalog.organizations
   - name: org_title
-    title: 提供組織名
+    title:
+      ja: 提供組織名
+      en: Providing organization name
   - name: package_id
-    title: データセットID
-    description: catalog.datasets との結合キー
+    title:
+      ja: データセットID
+      en: Dataset ID
+    description:
+      ja: catalog.datasets との結合キー
+      en: Join key to catalog.datasets
   - name: source_url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL

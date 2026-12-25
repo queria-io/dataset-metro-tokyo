@@ -25,58 +25,120 @@ sources:
   - t131202d0000000114
 columns:
   - name: org_code
-    title: 全国地方公共団体コード
-    description: 公表した区市町村の 6 桁のコード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 公表した区市町村の 6 桁のコード
+      en: 6-digit code of the ward or municipality that published the data
     entity: city
   - name: org_name
-    title: 地方公共団体名
+    title:
+      ja: 地方公共団体名
+      en: Local government name
   - name: category
-    title: 区分
-    description: 工事・設計等 / 物品・委託・賃貸借等
+    title:
+      ja: 区分
+      en: Category
+    description:
+      ja: 工事・設計等 / 物品・委託・賃貸借等
+      en: Construction, design, etc. / goods, services, leasing, etc.
   - name: period_label
-    title: 公表対象期間
-    description: 表題に書かれた対象期間（「令和3年4月から令和3年7月まで」）
+    title:
+      ja: 公表対象期間
+      en: Period covered by the announcement
+    description:
+      ja: 表題に書かれた対象期間（「令和3年4月から令和3年7月まで」）
+      en: Covered period written in the table heading ("令和3年4月から令和3年7月まで")
   - name: period_start_month
-    title: 公表対象期間の始まり
+    title:
+      ja: 公表対象期間の始まり
+      en: Start of the period covered by the announcement
     description: YYYY-MM
   - name: period_end_month
-    title: 公表対象期間の終わり
+    title:
+      ja: 公表対象期間の終わり
+      en: End of the period covered by the announcement
     description: YYYY-MM
   - name: seq_no
-    title: 整理番号
-    description: 公表の表の中の番号。区分と公表対象期間ごとに 1 から振られる
+    title:
+      ja: 整理番号
+      en: Reference number
+    description:
+      ja: 公表の表の中の番号。区分と公表対象期間ごとに 1 から振られる
+      en: Number within the published table. Numbered from 1 for each category and publication period
   - name: title
-    title: 件名
+    title:
+      ja: 件名
+      en: Subject
   - name: business_type
-    title: 業種
+    title:
+      ja: 業種
+      en: Industry
   - name: contract_amount
-    title: 契約金額
-    description: 円。金額の記載が無い契約と、小数で書かれた単価は NULL
+    title:
+      ja: 契約金額
+      en: Contract amount
+    description:
+      ja: 円。金額の記載が無い契約と、小数で書かれた単価は NULL
+      en: Yen. NULL for contracts with no stated amount and for unit prices written as decimals
   - name: contract_amount_text
-    title: 契約金額（原典の表記）
+    title:
+      ja: 契約金額（原典の表記）
+      en: Contract amount (as written in the source)
   - name: contract_date
-    title: 契約年月日
+    title:
+      ja: 契約年月日
+      en: Contract date
   - name: contract_date_text
-    title: 契約年月日（原典の表記）
+    title:
+      ja: 契約年月日（原典の表記）
+      en: Contract date (as written in the source)
   - name: performance_start
-    title: 履行期間の始期
-    description: 履行期間が 1 つの日付（納期）だけで書かれている契約は NULL
+    title:
+      ja: 履行期間の始期
+      en: Start of the performance period
+    description:
+      ja: 履行期間が 1 つの日付（納期）だけで書かれている契約は NULL
+      en: NULL for contracts whose performance period is written as only a single date (delivery deadline)
   - name: performance_end
-    title: 履行期間の終期
+    title:
+      ja: 履行期間の終期
+      en: End of the performance period
   - name: performance_period
-    title: 履行期間（原典の表記）
+    title:
+      ja: 履行期間（原典の表記）
+      en: Performance period (as written in the source)
   - name: contractor
-    title: 契約者
+    title:
+      ja: 契約者
+      en: Contractor
   - name: contractor_area
-    title: 区内外
-    description: 原典の区分（区内 / 準区内 / 区外 / 都外）
+    title:
+      ja: 区内外
+      en: Inside or outside the ward
+    description:
+      ja: 原典の区分（区内 / 準区内 / 区外 / 都外）
+      en: Category in the original source (区内 (within the ward) / 準区内 (semi-within the ward) / 区外 (outside the ward) / 都外 (outside Tokyo))
   - name: reason
-    title: 随意契約理由
+    title:
+      ja: 随意契約理由
+      en: Reason for negotiated contract
   - name: requesting_section
-    title: 契約請求課
-    description: 令和4年4月以降の表にだけある
+    title:
+      ja: 契約請求課
+      en: Section requesting the contract
+    description:
+      ja: 令和4年4月以降の表にだけある
+      en: Present only in tables from April 2022 onward
   - name: source_resource
-    title: リソース名
-    description: 取り込んだカタログのリソース名
+    title:
+      ja: リソース名
+      en: Resource name
+    description:
+      ja: 取り込んだカタログのリソース名
+      en: Name of the imported catalog resource
   - name: source_url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL

@@ -16,23 +16,45 @@ sources:
   - catalog
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: city
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
   - name: organization_name
-    title: 地方公共団体名
+    title:
+      ja: 地方公共団体名
+      en: Local government name
   - name: survey_date
-    title: 調査年月日
+    title:
+      ja: 調査年月日
+      en: Survey date
   - name: area_name
-    title: 地域名
+    title:
+      ja: 地域名
+      en: Area name
   - name: age_band
-    title: 年齢階級
-    description: 5歳階級（0-4 〜 80-84、85歳以上は 85+）
+    title:
+      ja: 年齢階級
+      en: Age group
+    description:
+      ja: 5歳階級（0-4 〜 80-84、85歳以上は 85+）
+      en: 5-year age group (0-4 〜 80-84; 85 and over is 85+)
   - name: sex
-    title: 性別
-    description: 男性 / 女性
+    title:
+      ja: 性別
+      en: Sex
+    description:
+      ja: 男性 / 女性
+      en: 男性 (male) / 女性 (female)
   - name: population
-    title: 人口
+    title:
+      ja: 人口
+      en: Population

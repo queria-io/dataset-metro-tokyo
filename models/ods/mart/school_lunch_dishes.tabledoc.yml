@@ -23,149 +23,335 @@ sources:
   - catalog
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 情報の管理主体の全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 情報の管理主体の全国地方公共団体コード
+      en: Local government code of the entity managing the information
     entity: city
   - name: school_id
-    title: 学校ID
-    description: 自治体内で一意の学校 ID。空欄の自治体もある
+    title:
+      ja: 学校ID
+      en: School ID
+    description:
+      ja: 自治体内で一意の学校 ID。空欄の自治体もある
+      en: School ID unique within the municipality. Blank for some municipalities
   - name: school_code
-    title: 学校コード
-    description: 文部科学省が定める学校コード（付番済の自治体のみ）
+    title:
+      ja: 学校コード
+      en: School code
+    description:
+      ja: 文部科学省が定める学校コード（付番済の自治体のみ）
+      en: School code defined by the Ministry of Education, Culture, Sports, Science and Technology (only for municipalities that have assigned it)
   - name: school_name
-    title: 学校名称
+    title:
+      ja: 学校名称
+      en: School name
   - name: school_name_kana
-    title: 学校名称カナ
+    title:
+      ja: 学校名称カナ
+      en: School name in kana
   - name: target_grade
-    title: 対象学年
-    description: 献立の提供対象学年。複数学年はセミコロン区切り
+    title:
+      ja: 対象学年
+      en: Target grades
+    description:
+      ja: 献立の提供対象学年。複数学年はセミコロン区切り
+      en: Grades to which the menu is served. Multiple grades are separated by semicolons
   - name: prefecture
-    title: 学校所在地_都道府県名
+    title:
+      ja: 学校所在地_都道府県名
+      en: 'School location: prefecture name'
   - name: district
-    title: 学校所在地_郡名
+    title:
+      ja: 学校所在地_郡名
+      en: 'School location: district (gun) name'
   - name: city
-    title: 学校所在地_市区町村名
+    title:
+      ja: 学校所在地_市区町村名
+      en: 'School location: municipality name'
   - name: ward
-    title: 学校所在地_行政区名
-    description: 政令指定都市の場合のみ
+    title:
+      ja: 学校所在地_行政区名
+      en: 'School location: ward name'
+    description:
+      ja: 政令指定都市の場合のみ
+      en: Only for ordinance-designated cities
   - name: school_local_government_code
-    title: 学校所在地_全国地方公共団体コード
+    title:
+      ja: 学校所在地_全国地方公共団体コード
+      en: 'School location: local government code'
     entity: city
   - name: provided_date
-    title: 提供年月日
-    description: 献立を提供した年月日
+    title:
+      ja: 提供年月日
+      en: Date served
+    description:
+      ja: 献立を提供した年月日
+      en: Date on which the menu was served
   - name: record_id
-    title: レコードID
-    description: 1つの表の中で一意の行 ID
+    title:
+      ja: レコードID
+      en: Record ID
+    description:
+      ja: 1つの表の中で一意の行 ID
+      en: Row ID unique within one table
   - name: menu_id
-    title: 献立ID
-    description: 同じ献立（主食・主菜・副菜のセット）に属する料理に共通で振られる ID
+    title:
+      ja: 献立ID
+      en: Menu ID
+    description:
+      ja: 同じ献立（主食・主菜・副菜のセット）に属する料理に共通で振られる ID
+      en: ID shared by dishes belonging to the same menu (set of staple, main dish, and side dish)
   - name: dish_id
-    title: 料理ID
-    description: 日ごとのメニュー別番号
+    title:
+      ja: 料理ID
+      en: Dish ID
+    description:
+      ja: 日ごとのメニュー別番号
+      en: Number for each daily menu
   - name: dish_name
-    title: 料理名称
-    description: 「カレーライス」「牛乳」など料理・食品の名称
+    title:
+      ja: 料理名称
+      en: Dish name
+    description:
+      ja: 「カレーライス」「牛乳」など料理・食品の名称
+      en: Name of the dish or food, such as "カレーライス" (curry and rice) or "牛乳" (milk)
   - name: ingredient_seq
-    title: 同一料理内通し番号
-    description: 同一料理内の食材別の通し番号
+    title:
+      ja: 同一料理内通し番号
+      en: Sequence number within the dish
+    description:
+      ja: 同一料理内の食材別の通し番号
+      en: Serial number of each ingredient within the same dish
   - name: food_id
-    title: 食品ID
-    description: 日本食品標準成分表の食品番号
+    title:
+      ja: 食品ID
+      en: Food ID
+    description:
+      ja: 日本食品標準成分表の食品番号
+      en: Food number in the Standard Tables of Food Composition in Japan
   - name: food_name_standard
-    title: 食品名称（成分表）
-    description: 日本食品標準成分表の食品名称
+    title:
+      ja: 食品名称（成分表）
+      en: Food name (food composition tables)
+    description:
+      ja: 日本食品標準成分表の食品名称
+      en: Food name in the Standard Tables of Food Composition in Japan
   - name: food_name_local
-    title: 食品名称（独自）
-    description: 産地・原材料など独自に付与した食品名称
+    title:
+      ja: 食品名称（独自）
+      en: Food name (own naming)
+    description:
+      ja: 産地・原材料など独自に付与した食品名称
+      en: Independently assigned food name reflecting production area, raw materials, etc
   - name: food_group_6
-    title: 食品群（6群）
-    description: 6つの基礎食品群（1～6）
+    title:
+      ja: 食品群（6群）
+      en: Food group (6 groups)
+    description:
+      ja: 6つの基礎食品群（1～6）
+      en: 6 basic food groups (1～6)
   - name: food_group_3
-    title: 食品群（3群）
-    description: 3色食品群（赤・緑・黄）
+    title:
+      ja: 食品群（3群）
+      en: Food group (3 groups)
+    description:
+      ja: 3色食品群（赤・緑・黄）
+      en: 3-color food groups (赤 (red), 緑 (green), 黄 (yellow))
   - name: amount_g
-    title: 分量
-    description: 食材の分量（g）
+    title:
+      ja: 分量
+      en: Amount
+    description:
+      ja: 食材の分量（g）
+      en: Quantity of the ingredient (g)
   - name: energy_kcal
-    title: エネルギー
-    description: 日本食品標準成分表に準拠（kcal）
+    title:
+      ja: エネルギー
+      en: Energy
+    description:
+      ja: 日本食品標準成分表に準拠（kcal）
+      en: Value based on the Standard Tables of Food Composition in Japan (kcal)
   - name: protein_g
-    title: たんぱく質
-    description: 日本食品標準成分表に準拠（g）
+    title:
+      ja: たんぱく質
+      en: Protein
+    description:
+      ja: 日本食品標準成分表に準拠（g）
+      en: Value based on the Standard Tables of Food Composition in Japan (g)
   - name: protein_energy_ratio
-    title: たんぱく質エネルギー比
-    description: たんぱく質由来エネルギー比（%E）
+    title:
+      ja: たんぱく質エネルギー比
+      en: Protein energy ratio
+    description:
+      ja: たんぱく質由来エネルギー比（%E）
+      en: Percentage of energy from protein (%E)
   - name: fat_g
-    title: 脂質
-    description: 日本食品標準成分表に準拠（g）
+    title:
+      ja: 脂質
+      en: Fat
+    description:
+      ja: 日本食品標準成分表に準拠（g）
+      en: Value based on the Standard Tables of Food Composition in Japan (g)
   - name: fat_energy_ratio
-    title: 脂質エネルギー比
-    description: 脂質由来エネルギー比（%E）
+    title:
+      ja: 脂質エネルギー比
+      en: Fat energy ratio
+    description:
+      ja: 脂質由来エネルギー比（%E）
+      en: Percentage of energy from fat (%E)
   - name: salt_g
-    title: 食塩相当量
-    description: 日本食品標準成分表に準拠（g）
+    title:
+      ja: 食塩相当量
+      en: Salt equivalent
+    description:
+      ja: 日本食品標準成分表に準拠（g）
+      en: Value based on the Standard Tables of Food Composition in Japan (g)
   - name: calcium_mg
-    title: カルシウム
-    description: 日本食品標準成分表に準拠（mg）
+    title:
+      ja: カルシウム
+      en: Calcium
+    description:
+      ja: 日本食品標準成分表に準拠（mg）
+      en: Value based on the Standard Tables of Food Composition in Japan (mg)
   - name: magnesium_mg
-    title: マグネシウム
-    description: 日本食品標準成分表に準拠（mg）
+    title:
+      ja: マグネシウム
+      en: Magnesium
+    description:
+      ja: 日本食品標準成分表に準拠（mg）
+      en: Value based on the Standard Tables of Food Composition in Japan (mg)
   - name: iron_mg
-    title: 鉄
-    description: 日本食品標準成分表に準拠（mg）
+    title:
+      ja: 鉄
+      en: Iron
+    description:
+      ja: 日本食品標準成分表に準拠（mg）
+      en: Value based on the Standard Tables of Food Composition in Japan (mg)
   - name: vitamin_a_ug
-    title: ビタミンA_ug
-    description: 日本食品標準成分表に準拠（μg。特殊文字回避のため列名は ug）
+    title:
+      ja: ビタミンA_ug
+      en: Vitamin A_ug
+    description:
+      ja: 日本食品標準成分表に準拠（μg。特殊文字回避のため列名は ug）
+      en: Value based on the Standard Tables of Food Composition in Japan (μg; the column name uses ug to avoid special characters)
   - name: vitamin_a_ugrae
-    title: ビタミンA_ugRAE
-    description: 学校給食実施基準に準拠（μgRAE）
+    title:
+      ja: ビタミンA_ugRAE
+      en: Vitamin A_ugRAE
+    description:
+      ja: 学校給食実施基準に準拠（μgRAE）
+      en: Value based on the School Lunch Implementation Standards (μgRAE)
   - name: vitamin_a_iu
-    title: ビタミンA_IU
-    description: 改定前の学校給食実施基準に準拠（IU）
+    title:
+      ja: ビタミンA_IU
+      en: Vitamin A_IU
+    description:
+      ja: 改定前の学校給食実施基準に準拠（IU）
+      en: Value based on the School Lunch Implementation Standards before revision (IU)
   - name: vitamin_b1_mg
-    title: ビタミンB1
-    description: 日本食品標準成分表に準拠（mg）
+    title:
+      ja: ビタミンB1
+      en: Vitamin B1
+    description:
+      ja: 日本食品標準成分表に準拠（mg）
+      en: Value based on the Standard Tables of Food Composition in Japan (mg)
   - name: vitamin_b2_mg
-    title: ビタミンB2
-    description: 日本食品標準成分表に準拠（mg）
+    title:
+      ja: ビタミンB2
+      en: Vitamin B2
+    description:
+      ja: 日本食品標準成分表に準拠（mg）
+      en: Value based on the Standard Tables of Food Composition in Japan (mg)
   - name: vitamin_c_mg
-    title: ビタミンC
-    description: 日本食品標準成分表に準拠（mg）
+    title:
+      ja: ビタミンC
+      en: Vitamin C
+    description:
+      ja: 日本食品標準成分表に準拠（mg）
+      en: Value based on the Standard Tables of Food Composition in Japan (mg)
   - name: dietary_fiber_g
-    title: 食物繊維
-    description: 日本食品標準成分表に準拠（g）
+    title:
+      ja: 食物繊維
+      en: Dietary fiber
+    description:
+      ja: 日本食品標準成分表に準拠（g）
+      en: Value based on the Standard Tables of Food Composition in Japan (g)
   - name: zinc_mg
-    title: 亜鉛
-    description: 日本食品標準成分表に準拠（mg）
+    title:
+      ja: 亜鉛
+      en: Zinc
+    description:
+      ja: 日本食品標準成分表に準拠（mg）
+      en: Value based on the Standard Tables of Food Composition in Japan (mg)
   - name: carbohydrate_g
-    title: 炭水化物
-    description: 日本食品標準成分表に準拠（g）
+    title:
+      ja: 炭水化物
+      en: Carbohydrate
+    description:
+      ja: 日本食品標準成分表に準拠（g）
+      en: Value based on the Standard Tables of Food Composition in Japan (g)
   - name: sugar_g
-    title: 糖質量
-    description: 日本食品標準成分表に準拠（g）
+    title:
+      ja: 糖質量
+      en: Sugar content
+    description:
+      ja: 日本食品標準成分表に準拠（g）
+      en: Value based on the Standard Tables of Food Composition in Japan (g)
   - name: allergen_disclosure
-    title: アレルゲン情報公開・非公開
-    description: アレルゲン情報を公開している場合 true（元データの 1=公開 / 0=非公開）
+    title:
+      ja: アレルゲン情報公開・非公開
+      en: Allergen information disclosed or undisclosed
+    description:
+      ja: アレルゲン情報を公開している場合 true（元データの 1=公開 / 0=非公開）
+      en: true when allergen information is published (1=published / 0=not published in the source data)
   - name: allergen_items
-    title: アレルゲン品目
-    description: 「小麦;卵;乳…」とセミコロン区切りで列記。公開の場合のみ
+    title:
+      ja: アレルゲン品目
+      en: Allergen items
+    description:
+      ja: 「小麦;卵;乳…」とセミコロン区切りで列記。公開の場合のみ
+      en: List separated by semicolons, such as "小麦;卵;乳…" (wheat; egg; milk…). Only when published
   - name: cooking_method_dish
-    title: 調理方法（料理単位）
+    title:
+      ja: 調理方法（料理単位）
+      en: Cooking method (per dish)
   - name: cooking_method_ingredient
-    title: 調理方法（食材単位）
+    title:
+      ja: 調理方法（食材単位）
+      en: Cooking method (per ingredient)
   - name: notes
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: extras
-    title: 追加列
-    description: 標準列にマッピングできなかった元データの列（JSON）
+    title:
+      ja: 追加列
+      en: Additional columns
+    description:
+      ja: 標準列にマッピングできなかった元データの列（JSON）
+      en: Source data columns that could not be mapped to standard columns (JSON)
   - name: org_code
-    title: 提供組織コード
-    description: catalog.organizations との結合キー
+    title:
+      ja: 提供組織コード
+      en: Providing organization code
+    description:
+      ja: catalog.organizations との結合キー
+      en: Join key to catalog.organizations
   - name: org_title
-    title: 提供組織名
+    title:
+      ja: 提供組織名
+      en: Providing organization name
   - name: package_id
-    title: データセットID
-    description: catalog.datasets との結合キー
+    title:
+      ja: データセットID
+      en: Dataset ID
+    description:
+      ja: catalog.datasets との結合キー
+      en: Join key to catalog.datasets
   - name: source_url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL

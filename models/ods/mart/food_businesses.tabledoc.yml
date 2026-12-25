@@ -26,115 +26,245 @@ sources:
   - catalog
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 情報の管理主体の全国地方公共団体コード（元データの表記のまま）
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 情報の管理主体の全国地方公共団体コード（元データの表記のまま）
+      en: Local government code of the entity managing the information (as written in the source data)
     entity: city
   - name: facility_id
     title: ID
-    description: 元データの ID / NO 列。Excel の指数表記のまま復元できない値がある
+    description:
+      ja: 元データの ID / NO 列。Excel の指数表記のまま復元できない値がある
+      en: ID / NO column of the source data. Some values remain in Excel scientific notation and cannot be restored
   - name: name
-    title: 施設名称
+    title:
+      ja: 施設名称
+      en: Facility name
   - name: name_kana
-    title: 施設名称カナ
+    title:
+      ja: 施設名称カナ
+      en: Facility name kana
   - name: name_en
-    title: 施設名称英字
+    title:
+      ja: 施設名称英字
+      en: Facility name in Latin characters
   - name: business_type
-    title: 営業の種類
-    description: 飲食店営業・菓子製造業など。表記は自治体ごとに違う
+    title:
+      ja: 営業の種類
+      en: Type of business
+    description:
+      ja: 飲食店営業・菓子製造業など。表記は自治体ごとに違う
+      en: 飲食店営業 (restaurant business), 菓子製造業 (confectionery manufacturing), etc. Notation varies by municipality
   - name: business_category
-    title: 業態
-    description: 居酒屋・食料品販売など営業の種類より詳細な業態。記載している自治体のみ
+    title:
+      ja: 業態
+      en: Business type
+    description:
+      ja: 居酒屋・食料品販売など営業の種類より詳細な業態。記載している自治体のみ
+      en: Business format more detailed than the business type, such as 居酒屋 (izakaya) or 食料品販売 (food retail). Only for municipalities that provide it
   - name: address
-    title: 所在地
-    description: 所在地の連結表記（旧形式の「住所」列を含む）
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 所在地の連結表記（旧形式の「住所」列を含む）
+      en: Concatenated form of the address (including the "住所" column of the old format)
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture
   - name: city
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: town
-    title: 所在地_町字
+    title:
+      ja: 所在地_町字
+      en: 'Address: town or aza'
   - name: street_number
-    title: 所在地_番地以下
+    title:
+      ja: 所在地_番地以下
+      en: 'Address: street number and below'
   - name: building_name
-    title: 施設方書（建物名等）
+    title:
+      ja: 施設方書（建物名等）
+      en: Facility additional address line (building name, etc.)
   - name: street_address_id
-    title: 町字ID
-    description: アドレス・ベース・レジストリの町字ID（記載している自治体のみ）
+    title:
+      ja: 町字ID
+      en: Machiaza ID
+    description:
+      ja: アドレス・ベース・レジストリの町字ID（記載している自治体のみ）
+      en: Town/aza ID of the Address Base Registry (only for municipalities that provide it)
   - name: location_local_government_code
-    title: 所在地_全国地方公共団体コード
-    description: 施設の所在地の全国地方公共団体コード。管轄外にある場合は管理主体のコードと異なる
+    title:
+      ja: 所在地_全国地方公共団体コード
+      en: 'Address: local government code'
+    description:
+      ja: 施設の所在地の全国地方公共団体コード。管轄外にある場合は管理主体のコードと異なる
+      en: Local government code of the facility location. Differs from the managing entity's code when the facility is outside its jurisdiction
     entity: city
   - name: postal_code
-    title: 郵便番号
+    title:
+      ja: 郵便番号
+      en: Postal code
     entity: postal_code
   - name: phone_number
-    title: 施設電話番号
+    title:
+      ja: 施設電話番号
+      en: Facility phone number
   - name: email
-    title: 連絡先メールアドレス
+    title:
+      ja: 連絡先メールアドレス
+      en: Contact email address
   - name: contact_form_url
-    title: 連絡先FormURL
+    title:
+      ja: 連絡先FormURL
+      en: Contact form URL
   - name: contact_notes
-    title: 連絡先備考
+    title:
+      ja: 連絡先備考
+      en: Contact remarks
   - name: latitude
-    title: 緯度
-    description: 十進度
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 十進度
+      en: Decimal degrees
   - name: longitude
-    title: 経度
-    description: 十進度
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 十進度
+      en: Decimal degrees
   - name: geo_latitude
-    title: 緯度（地図表示用）
-    description: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+    title:
+      ja: 緯度（地図表示用）
+      en: Latitude (for map display)
+    description:
+      ja: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+      en: Latitude assigned by Queria. Either the value from the original source or one derived from the address. geo_source indicates the origin
   - name: geo_longitude
-    title: 経度（地図表示用）
-    description: Queria が付与。geo_latitude と対になる経度
+    title:
+      ja: 経度（地図表示用）
+      en: Longitude (for map display)
+    description:
+      ja: Queria が付与。geo_latitude と対になる経度
+      en: Longitude assigned by Queria, paired with geo_latitude
   - name: geo_source
-    title: 座標の由来
-    description: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+    title:
+      ja: 座標の由来
+      en: Origin of coordinates
+    description:
+      ja: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+      en: source=original source / source_swapped=latitude and longitude swapped / abr=from the address / NULL=none
   - name: geo_level
-    title: 座標の粒度
-    description: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+    title:
+      ja: 座標の粒度
+      en: Granularity of coordinates
+    description:
+      ja: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+      en: Granularity of the coordinates. source for values from the original source, and 町字 (town or aza) to 住居番号 (residence number) for values derived from the address
   - name: geometry
-    title: ジオメトリ
-    description: geo_latitude / geo_longitude の POINT。座標が無い行は NULL
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: geo_latitude / geo_longitude の POINT。座標が無い行は NULL
+      en: POINT of geo_latitude / geo_longitude. NULL for rows without coordinates
   - name: corporate_name
-    title: 法人名
-    description: 申請主体が法人の場合の法人名（個人事業は空）
+    title:
+      ja: 法人名
+      en: Corporation name
+    description:
+      ja: 申請主体が法人の場合の法人名（個人事業は空）
+      en: Corporation name when the applicant is a corporation (empty for sole proprietorships)
   - name: legal_entity_number
-    title: 法人番号
-    description: 申請主体が法人の場合の法人番号（記載している自治体のみ）。houjin_bangou と結合可能
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 申請主体が法人の場合の法人番号（記載している自治体のみ）。houjin_bangou と結合可能
+      en: Corporate number when the applicant is a corporation (only for municipalities that provide it). Can be joined with houjin_bangou
     entity: legal_entity
   - name: permit_number
-    title: 許可番号
+    title:
+      ja: 許可番号
+      en: Permit number
   - name: first_permit_date
-    title: 初回許可年月日
-    description: 初回に営業許可を出した年月日
+    title:
+      ja: 初回許可年月日
+      en: First permit date
+    description:
+      ja: 初回に営業許可を出した年月日
+      en: Date on which the business permit was first granted
   - name: permit_date
-    title: 許可年月日
-    description: 直近で営業許可を出した年月日
+    title:
+      ja: 許可年月日
+      en: Permit date
+    description:
+      ja: 直近で営業許可を出した年月日
+      en: Date on which the business permit was most recently granted
   - name: permit_start_date
-    title: 許可開始日
+    title:
+      ja: 許可開始日
+      en: Permit start date
   - name: permit_expiry_date
-    title: 許可満了日
+    title:
+      ja: 許可満了日
+      en: Permit expiry date
   - name: closure_date
-    title: 廃業年月日
-    description: 廃業届を受理した廃業日（廃業していなければ空）
+    title:
+      ja: 廃業年月日
+      en: Date of business discontinuation
+    description:
+      ja: 廃業届を受理した廃業日（廃業していなければ空）
+      en: Business closure date for which a closure notification was accepted (empty if not closed)
   - name: application_type
-    title: 申請区分
-    description: 受理した申請の区分（新規・継続・変更・廃業など）。統制語彙だが自治体ごとに表記が揺れるため生値のまま
+    title:
+      ja: 申請区分
+      en: Application category
+    description:
+      ja: 受理した申請の区分（新規・継続・変更・廃業など）。統制語彙だが自治体ごとに表記が揺れるため生値のまま
+      en: Category of the accepted application (新規 (new), 継続 (continuation), 変更 (change), 廃業 (closure), etc.). A controlled vocabulary, but kept as raw values because notation varies by municipality
   - name: permit_condition
-    title: 許可条件
+    title:
+      ja: 許可条件
+      en: Permit conditions
   - name: notes
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: extras
-    title: 追加列
-    description: 標準列にマッピングできなかった元データの列（JSON）
+    title:
+      ja: 追加列
+      en: Additional columns
+    description:
+      ja: 標準列にマッピングできなかった元データの列（JSON）
+      en: Source data columns that could not be mapped to standard columns (JSON)
   - name: org_code
-    title: 提供組織コード
-    description: catalog.organizations との結合キー
+    title:
+      ja: 提供組織コード
+      en: Providing organization code
+    description:
+      ja: catalog.organizations との結合キー
+      en: Join key to catalog.organizations
   - name: org_title
-    title: 提供組織名
+    title:
+      ja: 提供組織名
+      en: Providing organization name
   - name: package_id
-    title: データセットID
-    description: catalog.datasets との結合キー
+    title:
+      ja: データセットID
+      en: Dataset ID
+    description:
+      ja: catalog.datasets との結合キー
+      en: Join key to catalog.datasets
   - name: source_url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL

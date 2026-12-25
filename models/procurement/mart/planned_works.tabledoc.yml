@@ -24,52 +24,106 @@ sources:
   - t131202d0000000114
 columns:
   - name: org_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: org_name
-    title: 地方公共団体名
+    title:
+      ja: 地方公共団体名
+      en: Local government name
   - name: category
-    title: 区分
-    description: 公表の区分（建築・機械・電気工事等 / 設計・測量・調査 / 土木工事等 など）
+    title:
+      ja: 区分
+      en: Category
+    description:
+      ja: 公表の区分（建築・機械・電気工事等 / 設計・測量・調査 / 土木工事等 など）
+      en: Published category (building, mechanical and electrical works, etc. / design, surveying and investigation / civil engineering works, etc.)
   - name: period_label
-    title: 公表対象期間
+    title:
+      ja: 公表対象期間
+      en: Period covered by the announcement
   - name: work_type
-    title: 工事種別
-    description: 設計・測量・調査では業種
+    title:
+      ja: 工事種別
+      en: Type of construction work
+    description:
+      ja: 設計・測量・調査では業種
+      en: For design, surveying and investigation, the business type
   - name: title
-    title: 件名
+    title:
+      ja: 件名
+      en: Subject
   - name: location
-    title: 工事場所
-    description: 設計・測量・調査では履行場所
+    title:
+      ja: 工事場所
+      en: Construction site
+    description:
+      ja: 設計・測量・調査では履行場所
+      en: For design, surveying and investigation, the place of performance
   - name: location_prefecture
-    title: 工事場所の都道府県
+    title:
+      ja: 工事場所の都道府県
+      en: Prefecture of the construction site
   - name: location_city
-    title: 工事場所の市区町村
+    title:
+      ja: 工事場所の市区町村
+      en: Municipality of the construction site
   - name: location_town
-    title: 工事場所の町字
+    title:
+      ja: 工事場所の町字
+      en: Town or aza of the construction site
   - name: location_block
-    title: 工事場所の番地以下
+    title:
+      ja: 工事場所の番地以下
+      en: Lot number and below of the construction site
   - name: location_building
-    title: 建物名等
+    title:
+      ja: 建物名等
+      en: Building name, etc.
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: period_start
-    title: 工期の始期
-    description: YYYY-MM または YYYY-MM-DD
+    title:
+      ja: 工期の始期
+      en: Start of the construction period
+    description:
+      ja: YYYY-MM または YYYY-MM-DD
+      en: YYYY-MM or YYYY-MM-DD
   - name: period_end
-    title: 工期の終期
-    description: YYYY-MM または YYYY-MM-DD
+    title:
+      ja: 工期の終期
+      en: End of the construction period
+    description:
+      ja: YYYY-MM または YYYY-MM-DD
+      en: YYYY-MM or YYYY-MM-DD
   - name: summary
-    title: 概要
+    title:
+      ja: 概要
+      en: Summary
   - name: bidding_method
-    title: 入札方法
+    title:
+      ja: 入札方法
+      en: Bidding method
   - name: bidding_timing
-    title: 入札時期（予定）
+    title:
+      ja: 入札時期（予定）
+      en: Bidding timing (planned)
   - name: note
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: source_resource
-    title: リソース名
+    title:
+      ja: リソース名
+      en: Resource name
   - name: source_url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL

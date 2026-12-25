@@ -29,47 +29,107 @@ sources:
   - t000008d0000000012
 columns:
   - name: survey_round
-    title: 調査の回
-    description: 調査の回（第何回か）。今は 9
+    title:
+      ja: 調査の回
+      en: Survey round
+    description:
+      ja: 調査の回（第何回か）。今は 9
+      en: Survey round (which round it is). Currently 9
   - name: city_name
-    title: 区市町名
-    description: 原典の表記
+    title:
+      ja: 区市町名
+      en: Ward or city name
+    description:
+      ja: 原典の表記
+      en: Notation as in the original source
   - name: town_name
-    title: 町丁目名
-    description: 原典の表記。数字は全角
+    title:
+      ja: 町丁目名
+      en: Town and chome name
+    description:
+      ja: 原典の表記。数字は全角
+      en: Notation as in the original source. Digits are full-width
   - name: ground_class
-    title: 地盤分類
-    description: 谷底低地・沖積低地・台地・丘陵・山地などの区分（谷底低地1〜3、沖積低地1〜5、台地1・2、丘陵、山地）
+    title:
+      ja: 地盤分類
+      en: Ground classification
+    description:
+      ja: 谷底低地・沖積低地・台地・丘陵・山地などの区分（谷底低地1〜3、沖積低地1〜5、台地1・2、丘陵、山地）
+      en: Classification such as valley bottom lowland, alluvial lowland, upland, hill, or mountain (谷底低地 (valley bottom lowland) 1〜3, 沖積低地 (alluvial lowland) 1〜5, 台地 (upland) 1・2, 丘陵 (hill), 山地 (mountain))
   - name: building_collapse_risk
-    title: 建物倒壊危険度の危険量
-    description: 地震の揺れで建物が壊れる危険量（棟/ha）
+    title:
+      ja: 建物倒壊危険度の危険量
+      en: Risk quantity for building collapse risk
+    description:
+      ja: 地震の揺れで建物が壊れる危険量（棟/ha）
+      en: Risk quantity of buildings being damaged by earthquake shaking (buildings/ha)
   - name: building_collapse_rank_order
-    title: 建物倒壊危険度の順位
-    description: 都内の町丁目の中での順位。1 が最も危険
+    title:
+      ja: 建物倒壊危険度の順位
+      en: Ranking of building collapse risk
+    description:
+      ja: 都内の町丁目の中での順位。1 が最も危険
+      en: Rank among block areas (chome) in Tokyo. 1 is the most dangerous
   - name: building_collapse_rank
-    title: 建物倒壊危険度のランク
-    description: 1（低い）〜5（高い）
+    title:
+      ja: 建物倒壊危険度のランク
+      en: Rank of building collapse risk
+    description:
+      ja: 1（低い）〜5（高い）
+      en: 1 (low) 〜 5 (high)
   - name: fire_risk
-    title: 火災危険度の危険量
-    description: 地震の後の火災の危険量（棟/ha）
+    title:
+      ja: 火災危険度の危険量
+      en: Risk quantity for fire risk
+    description:
+      ja: 地震の後の火災の危険量（棟/ha）
+      en: Risk quantity of fire after an earthquake (buildings/ha)
   - name: fire_rank_order
-    title: 火災危険度の順位
-    description: 都内の町丁目の中での順位。1 が最も危険
+    title:
+      ja: 火災危険度の順位
+      en: Ranking of fire risk
+    description:
+      ja: 都内の町丁目の中での順位。1 が最も危険
+      en: Rank among block areas (chome) in Tokyo. 1 is the most dangerous
   - name: fire_rank
-    title: 火災危険度のランク
-    description: 1（低い）〜5（高い）
+    title:
+      ja: 火災危険度のランク
+      en: Rank of fire risk
+    description:
+      ja: 1（低い）〜5（高い）
+      en: 1 (low) 〜 5 (high)
   - name: difficulty_coefficient
-    title: 災害時活動困難度の困難係数
-    description: 避難や消火・救助のしにくさ。大きいほど困難
+    title:
+      ja: 災害時活動困難度の困難係数
+      en: Difficulty coefficient for disaster response activity difficulty
+    description:
+      ja: 避難や消火・救助のしにくさ。大きいほど困難
+      en: Difficulty of evacuation, firefighting, and rescue. The larger the value, the greater the difficulty
   - name: total_risk
-    title: 総合危険度の危険量
-    description: 建物倒壊危険度と火災危険度に災害時活動困難度を加味した危険量（棟/ha）
+    title:
+      ja: 総合危険度の危険量
+      en: Risk quantity for overall risk
+    description:
+      ja: 建物倒壊危険度と火災危険度に災害時活動困難度を加味した危険量（棟/ha）
+      en: Risk quantity that combines building collapse risk and fire risk, taking into account the difficulty of emergency response activities (buildings/ha)
   - name: total_rank_order
-    title: 総合危険度の順位
-    description: 都内の町丁目の中での順位。1 が最も危険
+    title:
+      ja: 総合危険度の順位
+      en: Ranking of overall risk
+    description:
+      ja: 都内の町丁目の中での順位。1 が最も危険
+      en: Rank among block areas (chome) in Tokyo. 1 is the most dangerous
   - name: total_rank
-    title: 総合危険度のランク
-    description: 1（低い）〜5（高い）
+    title:
+      ja: 総合危険度のランク
+      en: Rank of overall risk
+    description:
+      ja: 1（低い）〜5（高い）
+      en: 1 (low) 〜 5 (high)
   - name: geometry
-    title: 町丁目の境界
-    description: 'CRS: EPSG:6668 (JGD2011)。原典の境界（JGD2000 平面直角座標系第 9 系）を経緯度に変換したもの'
+    title:
+      ja: 町丁目の境界
+      en: Block area (chome) boundary
+    description:
+      ja: 'CRS: EPSG:6668 (JGD2011)。原典の境界（JGD2000 平面直角座標系第 9 系）を経緯度に変換したもの'
+      en: 'CRS: EPSG:6668 (JGD2011). Boundaries from the original source (JGD2000 Japan Plane Rectangular Coordinate System zone 9) converted to longitude and latitude'

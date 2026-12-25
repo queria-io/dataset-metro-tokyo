@@ -22,32 +22,62 @@ sources:
   - t131202d0000000114
 columns:
   - name: org_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: org_name
-    title: 地方公共団体名
+    title:
+      ja: 地方公共団体名
+      en: Local government name
   - name: category
-    title: 区分
+    title:
+      ja: 区分
+      en: Category
   - name: period_label
-    title: 公表対象期間
+    title:
+      ja: 公表対象期間
+      en: Period covered by the announcement
   - name: item_type
-    title: 種目
+    title:
+      ja: 種目
+      en: Species
   - name: title
-    title: 件名
+    title:
+      ja: 件名
+      en: Subject
   - name: delivery_place
-    title: 納入場所
+    title:
+      ja: 納入場所
+      en: Delivery location
   - name: delivery_deadline
-    title: 納期
-    description: 原典の表記（「令和9年3月」）
+    title:
+      ja: 納期
+      en: Delivery deadline
+    description:
+      ja: 原典の表記（「令和9年3月」）
+      en: Notation as in the original source ("令和9年3月")
   - name: summary
-    title: 概要
+    title:
+      ja: 概要
+      en: Summary
   - name: bidding_method
-    title: 入札方法（予定）
+    title:
+      ja: 入札方法（予定）
+      en: Bidding method (planned)
   - name: bidding_timing
-    title: 入札時期（予定）
+    title:
+      ja: 入札時期（予定）
+      en: Bidding timing (planned)
   - name: note
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: source_resource
-    title: リソース名
+    title:
+      ja: リソース名
+      en: Resource name
   - name: source_url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL
