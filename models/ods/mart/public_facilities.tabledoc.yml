@@ -22,87 +22,179 @@ sources:
   - catalog
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6桁の全国地方公共団体コード（元データの表記のまま。5桁の場合もある）
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6桁の全国地方公共団体コード（元データの表記のまま。5桁の場合もある）
+      en: 6-digit local government code (as written in the source data; sometimes 5 digits)
     entity: city
   - name: facility_id
     title: ID
-    description: 元データの ID / NO 列。Excel の指数表記のまま復元できない値がある
+    description:
+      ja: 元データの ID / NO 列。Excel の指数表記のまま復元できない値がある
+      en: ID / NO column of the source data. Some values remain in Excel scientific notation and cannot be restored
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: name_kana
-    title: 名称カナ
+    title:
+      ja: 名称カナ
+      en: Name kana
   - name: name_alias
-    title: 名称通称
+    title:
+      ja: 名称通称
+      en: Common name
   - name: poi_code
-    title: POIコード
+    title:
+      ja: POIコード
+      en: POI code
   - name: address
-    title: 所在地
-    description: 所在地の連結表記（旧形式の「住所」列を含む）
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 所在地の連結表記（旧形式の「住所」列を含む）
+      en: Concatenated form of the address (including the "住所" column of the old format)
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture
   - name: city
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: postal_code
-    title: 郵便番号
+    title:
+      ja: 郵便番号
+      en: Postal code
     entity: postal_code
   - name: phone_number
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Phone number
   - name: latitude
-    title: 緯度
-    description: 十進度
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 十進度
+      en: Decimal degrees
   - name: longitude
-    title: 経度
-    description: 十進度
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 十進度
+      en: Decimal degrees
   - name: geo_latitude
-    title: 緯度（地図表示用）
-    description: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+    title:
+      ja: 緯度（地図表示用）
+      en: Latitude (for map display)
+    description:
+      ja: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+      en: Latitude assigned by Queria. Either the value from the original source or one derived from the address. geo_source indicates the origin
   - name: geo_longitude
-    title: 経度（地図表示用）
-    description: Queria が付与。geo_latitude と対になる経度
+    title:
+      ja: 経度（地図表示用）
+      en: Longitude (for map display)
+    description:
+      ja: Queria が付与。geo_latitude と対になる経度
+      en: Longitude assigned by Queria, paired with geo_latitude
   - name: geo_source
-    title: 座標の由来
-    description: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+    title:
+      ja: 座標の由来
+      en: Origin of coordinates
+    description:
+      ja: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+      en: source=original source / source_swapped=latitude and longitude swapped / abr=from the address / NULL=none
   - name: geo_level
-    title: 座標の粒度
-    description: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+    title:
+      ja: 座標の粒度
+      en: Granularity of coordinates
+    description:
+      ja: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+      en: Granularity of the coordinates. source for values from the original source, and 町字 (town or aza) to 住居番号 (residence number) for values derived from the address
   - name: geometry
-    title: ジオメトリ
-    description: geo_latitude / geo_longitude の POINT。座標が無い行は NULL
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: geo_latitude / geo_longitude の POINT。座標が無い行は NULL
+      en: POINT of geo_latitude / geo_longitude. NULL for rows without coordinates
   - name: legal_entity_number
-    title: 法人番号
+    title:
+      ja: 法人番号
+      en: Corporate number
     entity: legal_entity
   - name: corporate_name
-    title: 団体名
-    description: 運営主体（指定管理者等）の名称
+    title:
+      ja: 団体名
+      en: Organization name
+    description:
+      ja: 運営主体（指定管理者等）の名称
+      en: Name of the operating entity (designated manager or similar)
   - name: available_days
-    title: 利用可能曜日
+    title:
+      ja: 利用可能曜日
+      en: Available days of the week
   - name: start_time
-    title: 開始時間
+    title:
+      ja: 開始時間
+      en: Start time
   - name: end_time
-    title: 終了時間
+    title:
+      ja: 終了時間
+      en: End time
   - name: available_notes
-    title: 利用可能日時特記事項
+    title:
+      ja: 利用可能日時特記事項
+      en: Special notes on available dates and times
   - name: access
-    title: アクセス方法
+    title:
+      ja: アクセス方法
+      en: Access method
   - name: parking
-    title: 駐車場情報
+    title:
+      ja: 駐車場情報
+      en: Parking information
   - name: description
-    title: 説明
+    title:
+      ja: 説明
+      en: Description
   - name: url
     title: URL
   - name: notes
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: extras
-    title: 追加列
-    description: 標準列にマッピングできなかった元データの列（JSON、ヘッダー名→値）。バリアフリー設備等
+    title:
+      ja: 追加列
+      en: Additional columns
+    description:
+      ja: 標準列にマッピングできなかった元データの列（JSON、ヘッダー名→値）。バリアフリー設備等
+      en: Source data columns that could not be mapped to standard columns (JSON, header name → value). Barrier-free equipment, etc
   - name: org_code
-    title: 提供組織コード
-    description: catalog.organizations との結合キー
+    title:
+      ja: 提供組織コード
+      en: Providing organization code
+    description:
+      ja: catalog.organizations との結合キー
+      en: Join key to catalog.organizations
   - name: org_title
-    title: 提供組織名
+    title:
+      ja: 提供組織名
+      en: Providing organization name
   - name: package_id
-    title: データセットID
-    description: catalog.datasets との結合キー
+    title:
+      ja: データセットID
+      en: Dataset ID
+    description:
+      ja: catalog.datasets との結合キー
+      en: Join key to catalog.datasets
   - name: source_url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL

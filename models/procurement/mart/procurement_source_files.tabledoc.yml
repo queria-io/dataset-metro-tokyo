@@ -20,25 +20,47 @@ sources:
   - t131202d0000000114
 columns:
   - name: package_name
-    title: データセットID
+    title:
+      ja: データセットID
+      en: Dataset ID
   - name: org_name
-    title: 提供組織名
+    title:
+      ja: 提供組織名
+      en: Providing organization name
   - name: kind
-    title: 種別
+    title:
+      ja: 種別
+      en: Type
     description: private_contracts / planned_works / planned_goods
   - name: category
-    title: 区分
+    title:
+      ja: 区分
+      en: Category
   - name: period_label
-    title: 公表対象期間
+    title:
+      ja: 公表対象期間
+      en: Period covered by the announcement
   - name: resource_name
-    title: リソース名
+    title:
+      ja: リソース名
+      en: Resource name
   - name: url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL
   - name: status
-    title: 結果
+    title:
+      ja: 結果
+      en: Result
   - name: reason
-    title: 理由
+    title:
+      ja: 理由
+      en: Reason
   - name: rows
-    title: 行数
+    title:
+      ja: 行数
+      en: Row count
   - name: retrieved_at
-    title: 取得日時
+    title:
+      ja: 取得日時
+      en: Retrieval date and time

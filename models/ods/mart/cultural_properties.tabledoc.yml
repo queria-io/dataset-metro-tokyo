@@ -26,116 +26,246 @@ sources:
   - catalog
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6桁の全国地方公共団体コード（元データの表記のまま。5桁の場合もある）
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6桁の全国地方公共団体コード（元データの表記のまま。5桁の場合もある）
+      en: 6-digit local government code (as written in the source data; sometimes 5 digits)
     entity: city
   - name: facility_id
     title: ID
-    description: 元データの ID / NO 列。Excel の指数表記のまま復元できない値がある
+    description:
+      ja: 元データの ID / NO 列。Excel の指数表記のまま復元できない値がある
+      en: ID / NO column of the source data. Some values remain in Excel scientific notation and cannot be restored
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: name_kana
-    title: 名称カナ
+    title:
+      ja: 名称カナ
+      en: Name kana
   - name: name_alias
-    title: 名称_通称
+    title:
+      ja: 名称_通称
+      en: 'Name: common name'
   - name: name_en
-    title: 名称_英語
+    title:
+      ja: 名称_英語
+      en: 'Name: English'
   - name: property_class
-    title: 文化財分類
-    description: 重要文化財・都指定文化財・区登録有形文化財など。複数指定は「;」区切り
+    title:
+      ja: 文化財分類
+      en: Cultural property classification
+    description:
+      ja: 重要文化財・都指定文化財・区登録有形文化財など。複数指定は「;」区切り
+      en: 重要文化財 (Important Cultural Property), 都指定文化財 (Tokyo-designated cultural property), 区登録有形文化財 (ward-registered tangible cultural property), etc. Multiple designations are separated by ";"
   - name: property_type
-    title: 種類
-    description: 建造物・美術工芸品・無形民俗文化財・考古資料など
+    title:
+      ja: 種類
+      en: Kind
+    description:
+      ja: 建造物・美術工芸品・無形民俗文化財・考古資料など
+      en: 建造物 (buildings and structures), 美術工芸品 (fine arts and crafts), 無形民俗文化財 (intangible folk cultural property), 考古資料 (archaeological materials), etc
   - name: place_name
-    title: 場所名称
-    description: 文化財が設置されている施設・建物などの名称
+    title:
+      ja: 場所名称
+      en: Place name
+    description:
+      ja: 文化財が設置されている施設・建物などの名称
+      en: Name of the facility, building, or other place where the cultural property is located
   - name: address
-    title: 所在地
-    description: 所在地の連結表記（旧形式の「住所」列を含む）
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 所在地の連結表記（旧形式の「住所」列を含む）
+      en: Concatenated form of the address (including the "住所" column of the old format)
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture
   - name: city
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: building_name
-    title: 建物名等(方書)
+    title:
+      ja: 建物名等(方書)
+      en: Building name, etc. (additional address line)
   - name: postal_code
-    title: 郵便番号
+    title:
+      ja: 郵便番号
+      en: Postal code
     entity: postal_code
   - name: phone_number
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Phone number
   - name: latitude
-    title: 緯度
-    description: 原典の値。入れ替わりや誤りがあるので地図には geo_latitude を使う
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 原典の値。入れ替わりや誤りがあるので地図には geo_latitude を使う
+      en: Value from the original source. Use geo_latitude for maps because of swapped or erroneous values
   - name: longitude
-    title: 経度
-    description: 十進度。緯度と同じく元データの生値。地図に出すときは geo_longitude を使う
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 十進度。緯度と同じく元データの生値。地図に出すときは geo_longitude を使う
+      en: Decimal degrees. Raw value from the source data, as with latitude. Use geo_longitude when showing on a map
   - name: geo_latitude
-    title: 緯度（地図表示用）
-    description: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+    title:
+      ja: 緯度（地図表示用）
+      en: Latitude (for map display)
+    description:
+      ja: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+      en: Latitude assigned by Queria. Either the value from the original source or one derived from the address. geo_source indicates the origin
   - name: geo_longitude
-    title: 経度（地図表示用）
-    description: Queria が付与。geo_latitude と対になる経度
+    title:
+      ja: 経度（地図表示用）
+      en: Longitude (for map display)
+    description:
+      ja: Queria が付与。geo_latitude と対になる経度
+      en: Longitude assigned by Queria, paired with geo_latitude
   - name: geo_source
-    title: 座標の由来
-    description: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+    title:
+      ja: 座標の由来
+      en: Origin of coordinates
+    description:
+      ja: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+      en: source=original source / source_swapped=latitude and longitude swapped / abr=from the address / NULL=none
   - name: geo_level
-    title: 座標の粒度
-    description: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+    title:
+      ja: 座標の粒度
+      en: Granularity of coordinates
+    description:
+      ja: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+      en: Granularity of the coordinates. source for values from the original source, and 町字 (town or aza) to 住居番号 (residence number) for values derived from the address
   - name: geometry
-    title: ジオメトリ
-    description: geo_latitude / geo_longitude の POINT。座標が無い行は NULL
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: geo_latitude / geo_longitude の POINT。座標が無い行は NULL
+      en: POINT of geo_latitude / geo_longitude. NULL for rows without coordinates
   - name: quantity
-    title: 員数（数）
-    description: 数値化できない表記は NULL
+    title:
+      ja: 員数（数）
+      en: Quantity (number)
+    description:
+      ja: 数値化できない表記は NULL
+      en: NULL for notations that cannot be converted to a number
   - name: quantity_unit
-    title: 員数（単位）
-    description: 棟・基・幅・軀・双など
+    title:
+      ja: 員数（単位）
+      en: Quantity (unit)
+    description:
+      ja: 棟・基・幅・軀・双など
+      en: 棟, 基, 幅, 軀, 双, etc. (Japanese counter words)
   - name: legal_entity_number
-    title: 法人番号
-    description: 所有者・管理者・保護団体等の法人番号（元データの表記のまま）
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 所有者・管理者・保護団体等の法人番号（元データの表記のまま）
+      en: Corporate number of the owner, manager, preservation group, or similar (as written in the source data)
     entity: legal_entity
   - name: owner
-    title: 所有者等
-    description: 所有者・管理者・保護団体等。個人所有は「個人」と記載される
+    title:
+      ja: 所有者等
+      en: Owner or other right holder
+    description:
+      ja: 所有者・管理者・保護団体等。個人所有は「個人」と記載される
+      en: Owner, manager, preservation group, or similar. Individual ownership is recorded as "個人" (individual)
   - name: designated_date
-    title: 文化財指定日
-    description: 原典の文字列のまま。日が不明なものは 99（1982-04-99 など）
+    title:
+      ja: 文化財指定日
+      en: Cultural property designation date
+    description:
+      ja: 原典の文字列のまま。日が不明なものは 99（1982-04-99 など）
+      en: String as in the original source. An unknown day is recorded as 99 (such as 1982-04-99)
   - name: available_days
-    title: 利用可能曜日
-    description: 公開している文化財のみ
+    title:
+      ja: 利用可能曜日
+      en: Available days of the week
+    description:
+      ja: 公開している文化財のみ
+      en: Only for cultural properties open to the public
   - name: start_time
-    title: 開始時間
+    title:
+      ja: 開始時間
+      en: Start time
   - name: end_time
-    title: 終了時間
+    title:
+      ja: 終了時間
+      en: End time
   - name: available_notes
-    title: 利用可能日時特記事項
+    title:
+      ja: 利用可能日時特記事項
+      en: Special notes on available dates and times
   - name: image
-    title: 画像
-    description: 画像の格納先 URL
+    title:
+      ja: 画像
+      en: Image
+    description:
+      ja: 画像の格納先 URL
+      en: URL where the image is stored
   - name: image_license
-    title: 画像_ライセンス
+    title:
+      ja: 画像_ライセンス
+      en: 'Image: license'
   - name: summary
-    title: 概要
+    title:
+      ja: 概要
+      en: Summary
   - name: summary_en
-    title: 概要_英語
+    title:
+      ja: 概要_英語
+      en: 'Summary: English'
   - name: description
-    title: 説明
+    title:
+      ja: 説明
+      en: Description
   - name: description_en
-    title: 説明_英語
+    title:
+      ja: 説明_英語
+      en: 'Description: English'
   - name: url
     title: URL
   - name: notes
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: extras
-    title: 追加列
-    description: 標準列にマッピングできなかった元データの列（JSON）。指定番号・作成年代等
+    title:
+      ja: 追加列
+      en: Additional columns
+    description:
+      ja: 標準列にマッピングできなかった元データの列（JSON）。指定番号・作成年代等
+      en: Source data columns that could not be mapped to standard columns (JSON). Designation number, period of creation, etc
   - name: org_code
-    title: 提供組織コード
-    description: catalog.organizations との結合キー
+    title:
+      ja: 提供組織コード
+      en: Providing organization code
+    description:
+      ja: catalog.organizations との結合キー
+      en: Join key to catalog.organizations
   - name: org_title
-    title: 提供組織名
+    title:
+      ja: 提供組織名
+      en: Providing organization name
   - name: package_id
-    title: データセットID
-    description: catalog.datasets との結合キー
+    title:
+      ja: データセットID
+      en: Dataset ID
+    description:
+      ja: catalog.datasets との結合キー
+      en: Join key to catalog.datasets
   - name: source_url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL

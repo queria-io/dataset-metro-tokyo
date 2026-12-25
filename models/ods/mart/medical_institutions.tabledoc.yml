@@ -23,85 +23,173 @@ sources:
   - catalog
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: facility_id
     title: ID
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: name_kana
-    title: 名称カナ
+    title:
+      ja: 名称カナ
+      en: Name kana
   - name: institution_type
-    title: 医療機関の種類
-    description: 病院・診療所・歯科診療所等（元データの表記のまま）
+    title:
+      ja: 医療機関の種類
+      en: Medical institution type
+    description:
+      ja: 病院・診療所・歯科診療所等（元データの表記のまま）
+      en: 病院 (hospital), 診療所 (clinic), 歯科診療所 (dental clinic), etc. (as written in the source data)
   - name: address
-    title: 所在地
+    title:
+      ja: 所在地
+      en: Location
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture
   - name: city
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: postal_code
-    title: 郵便番号
+    title:
+      ja: 郵便番号
+      en: Postal code
     entity: postal_code
   - name: phone_number
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Phone number
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: geo_latitude
-    title: 緯度（地図表示用）
-    description: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+    title:
+      ja: 緯度（地図表示用）
+      en: Latitude (for map display)
+    description:
+      ja: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+      en: Latitude assigned by Queria. Either the value from the original source or one derived from the address. geo_source indicates the origin
   - name: geo_longitude
-    title: 経度（地図表示用）
-    description: Queria が付与。geo_latitude と対になる経度
+    title:
+      ja: 経度（地図表示用）
+      en: Longitude (for map display)
+    description:
+      ja: Queria が付与。geo_latitude と対になる経度
+      en: Longitude assigned by Queria, paired with geo_latitude
   - name: geo_source
-    title: 座標の由来
-    description: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+    title:
+      ja: 座標の由来
+      en: Origin of coordinates
+    description:
+      ja: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+      en: source=original source / source_swapped=latitude and longitude swapped / abr=from the address / NULL=none
   - name: geo_level
-    title: 座標の粒度
-    description: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+    title:
+      ja: 座標の粒度
+      en: Granularity of coordinates
+    description:
+      ja: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+      en: Granularity of the coordinates. source for values from the original source, and 町字 (town or aza) to 住居番号 (residence number) for values derived from the address
   - name: geometry
-    title: ジオメトリ
-    description: geo_latitude / geo_longitude の POINT。座標が無い行は NULL
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: geo_latitude / geo_longitude の POINT。座標が無い行は NULL
+      en: POINT of geo_latitude / geo_longitude. NULL for rows without coordinates
   - name: corporate_name
-    title: 法人の名称
+    title:
+      ja: 法人の名称
+      en: Corporation name
   - name: medical_institution_code
-    title: 医療機関コード
+    title:
+      ja: 医療機関コード
+      en: Medical institution code
   - name: consultation_days
-    title: 診療曜日
+    title:
+      ja: 診療曜日
+      en: Consultation days
   - name: start_time
-    title: 診療開始時間
+    title:
+      ja: 診療開始時間
+      en: Consultation start time
   - name: end_time
-    title: 診療終了時間
+    title:
+      ja: 診療終了時間
+      en: Consultation end time
   - name: consultation_notes
-    title: 診療日時特記事項
+    title:
+      ja: 診療日時特記事項
+      en: Special notes on consultation days and hours
   - name: after_hours
-    title: 時間外対応
+    title:
+      ja: 時間外対応
+      en: After-hours care
   - name: departments
-    title: 診療科目
-    description: 複数値は ; 区切り
+    title:
+      ja: 診療科目
+      en: Medical departments
+    description:
+      ja: 複数値は ; 区切り
+      en: Multiple values separated by ;
   - name: beds
-    title: 病床数
-    description: 床。数値化できない表記は NULL
+    title:
+      ja: 病床数
+      en: Number of beds
+    description:
+      ja: 床。数値化できない表記は NULL
+      en: Beds. NULL for notations that cannot be converted to a number
   - name: disaster_base
-    title: 災害拠点分類
+    title:
+      ja: 災害拠点分類
+      en: Disaster base classification
   - name: status
-    title: 状況
+    title:
+      ja: 状況
+      en: Status
   - name: url
     title: URL
   - name: notes
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: extras
-    title: 追加列
-    description: 標準列にマッピングできなかった元データの列（JSON）
+    title:
+      ja: 追加列
+      en: Additional columns
+    description:
+      ja: 標準列にマッピングできなかった元データの列（JSON）
+      en: Source data columns that could not be mapped to standard columns (JSON)
   - name: org_code
-    title: 提供組織コード
-    description: catalog.organizations との結合キー
+    title:
+      ja: 提供組織コード
+      en: Providing organization code
+    description:
+      ja: catalog.organizations との結合キー
+      en: Join key to catalog.organizations
   - name: org_title
-    title: 提供組織名
+    title:
+      ja: 提供組織名
+      en: Providing organization name
   - name: package_id
-    title: データセットID
-    description: catalog.datasets との結合キー
+    title:
+      ja: データセットID
+      en: Dataset ID
+    description:
+      ja: catalog.datasets との結合キー
+      en: Join key to catalog.datasets
   - name: source_url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL
