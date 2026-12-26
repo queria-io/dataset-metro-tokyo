@@ -26,7 +26,7 @@
 | `ods` | 自治体標準オープンデータセット 22 種類（AED・避難場所・公共施設・子育て施設・介護サービス事業所・人口など）を、種類ごとに区市町村をまたいで統合したもの。取り込みの結果は `ods.source_files` |
 | `childcare` | 都内の認可保育所（`nursery_schools`）と児童館（`children_centers`） |
 | `public_health_centers` | 保健所台帳の食品関係営業（`food_establishments`）と環境衛生施設（`sanitation_facilities`） |
-| `stats` | 住民基本台帳の世帯と人口（`resident_population`）、国籍・地域別外国人人口（`foreign_population`）、毎月勤労統計調査の給与・労働時間・労働者数・賞与・入職率と離職率・指数（`labour_*`）、労働力調査の就業状態・産業別就業者数・完全失業率（`labour_force`）とその四半期平均（`labour_force_quarterly`）、東京都・南関東・全国の完全失業率（`labour_force_unemployment_rate`）とその四半期平均（`labour_force_unemployment_rate_quarterly`）、就業状態・活動状態別15歳以上人口（`labour_force_activity`）とその四半期平均（`labour_force_activity_quarterly`）、従業上の地位別就業者数の四半期平均（`labour_force_status_quarterly`）、年齢階級別就業状態（`labour_force_by_age`）、主な職業別就業者数（`labour_force_by_occupation`）、年齢階級・雇用形態別の役員を除く雇用者数（`labour_force_by_employment_type`）、都民のくらしむきの家計収支（`household_budget`）、年間収入階級別の家計支出（`household_budget_by_income`）、年間収入7分位階層別の家計支出（`household_budget_by_income_septile`）、世帯主年齢階層別の家計支出（`household_budget_by_age`）、世帯人員別の家計支出（`household_budget_by_size`）、世帯類型別の家計支出（`household_budget_by_type`）、住居所有形態別の家計支出（`household_budget_by_tenure`）と職能形態別の家計支出（`household_budget_by_occupation`） |
+| `stats` | 住民基本台帳の世帯と人口（`resident_population`）、国籍・地域別外国人人口（`foreign_population`）、毎月勤労統計調査の給与・労働時間・労働者数・賞与・入職率と離職率・指数（`labour_*`）、労働力調査の就業状態・産業別就業者数・完全失業率（`labour_force`）とその四半期平均（`labour_force_quarterly`）、東京都・南関東・全国の完全失業率（`labour_force_unemployment_rate`）とその四半期平均（`labour_force_unemployment_rate_quarterly`）、就業状態・活動状態別15歳以上人口（`labour_force_activity`）とその四半期平均（`labour_force_activity_quarterly`）、従業上の地位別就業者数の四半期平均（`labour_force_status_quarterly`）、年齢階級別就業状態（`labour_force_by_age`）、主な職業別就業者数（`labour_force_by_occupation`）、年齢階級・雇用形態別の役員を除く雇用者数（`labour_force_by_employment_type`）、都民のくらしむきの家計収支（`household_budget`）、生計支出7分位階層別の家計支出（`household_budget_by_expenditure_septile`）、年間収入階級別の家計支出（`household_budget_by_income`）、年間収入7分位階層別の家計支出（`household_budget_by_income_septile`）、世帯主年齢階層別の家計支出（`household_budget_by_age`）、世帯人員別の家計支出（`household_budget_by_size`）、世帯類型別の家計支出（`household_budget_by_type`）、住居所有形態別の家計支出（`household_budget_by_tenure`）と職能形態別の家計支出（`household_budget_by_occupation`） |
 | `industry` | 第3次産業活動指数の月次（`tertiary_activity_index`）。業種別の原指数と季節調整済指数を、2013年1月から持つ |
 | `disaster` | 町丁目別の地震の地域危険度（`seismic_risk`）。建物倒壊・火災・総合の危険量と順位とランク、災害時活動困難度、地盤分類、町丁目の境界。東京都の 5,192 町丁目 |
 | `procurement` | 区市町村の随意契約の締結状況（`private_contracts`）、工事の発注予定（`planned_works`）、物品買入れの発注予定（`planned_goods`）。今は練馬区だけ。取り込みの結果は `procurement.source_files` |
@@ -235,10 +235,20 @@ ORDER BY organizations DESC;
 - 小分類の金額の和は、親の項目と丸めの範囲（子の数まで）で一致します。エンゲル係数は食料と消費支出から計算した値と 0.1 ポイント以内で一致します
 - 健康保持用摂取品は 1995 年から、公共的料金負担率は 1979 年からです。それ以前の年は空です
 
+`household_budget_by_expenditure_septile`（都民のくらしむきの第 2 表。2011 年までは第 3 表）:
+
+- 東京都生計分析調査（都民のくらしむき）の年報の生計支出 7 分位階層別の表で、全世帯の 1 世帯当たり年平均 1 か月間の生計支出を、生計支出の 7 分位階層（第 1 階層〜第 7 階層）と都平均で持ちます。1 行が 1 年・1 階層・1 項目で、2006 年からです。年報が出るたびに、取得する年が増えます
+- 表の番号が年で違うので、第 2 表と第 3 表の CSV を開き、表題が生計支出 7 分位階層別の全世帯の表であるものを使います
+- 7 分位階層は、世帯を生計支出の少ない方から順に並べて 7 等分したものです。2025 年の生計支出は第 1 階層が 101,760 円、第 7 階層が 1,006,029 円です。年間収入で分けた `household_budget_by_income_septile` とは、同じ番号の階層でも世帯の集まりが違います
+- 項目は原典の見出しを「／」でつないだもので、上位の項目を含みます。同じ年の項目を足さないでください。世帯数分布（都内の世帯を 10,000 とした各階層の数。各年とも 1,429 で、7 階層の和は 10,003）・調査世帯数・世帯人員・有業人員・世帯主平均年齢も項目として入り、単位は `unit` にあります。平均年間収入の項目はありません
+- `share` は消費支出を 100 とした割合です。「現物総額」で始まる項目だけは現物総額を 100 とした割合です。`growth_rate` は都平均だけにあります
+- 都平均の値は、`household_budget` にも載る項目（1,340 件）で同じ年の値と全件一致します。消費支出は大分類の和と丸めの範囲（差 3 まで）で一致します
+- 項目の数は年で違います（2006〜2011 年 140、2012〜2018 年 146、2019 年から 135）。「（再掲）」の項目は 2012 年からです。現物総額の項目は 2006〜2018 年にあり、2018 年は値が空です。2025 年の年報から被服の項目名が「男子用・婦人用」から「男性用・女性用」に、2015 年から「めん類」が「麺類」に、2010 年から「その他の諸雑費」が「他の諸雑費」に変わっているので、年をまたいで比べるときは両方の名前を指定してください
+
 `household_budget_by_income`（都民のくらしむきの第 3 表）:
 
 - 東京都生計分析調査（都民のくらしむき）の年報の第 3 表で、全世帯の 1 世帯当たり年平均 1 か月間の生計支出を、年間収入の 5 階級（400 万円未満から 1,000 万円以上まで）と都平均で持ちます。1 行が 1 年・1 階級・1 項目で、2012 年からです。年報が出るたびに、取得する年が増えます
-- 年間収入階級別の表は 2012 年の年報から載っています。2006〜2011 年の年報の第 3 表は生計支出 7 分位階層別なので持っていません
+- 年間収入階級別の表は 2012 年の年報から載っています。2006〜2011 年の年報の第 3 表は生計支出 7 分位階層別なので、`household_budget_by_expenditure_septile` にあります
 - 項目は原典の見出しを「／」でつないだもので、上位の項目を含みます。同じ年の項目を足さないでください。世帯数分布（都内の世帯を 10,000 とした各階級の数）・調査世帯数・世帯人員・有業人員・世帯主平均年齢・平均年間収入も項目として入り、単位は `unit` にあります
 - `share` は消費支出を 100 とした割合です。`growth_rate` は都平均だけにあります
 - 都平均の値は、`household_budget` にも載る項目（67 項目）で同じ年の値と全件一致します。消費支出は大分類の和と丸めの範囲（差 5 まで）で、世帯数分布の 5 階級の和は 10,000 と差 5 までで一致します

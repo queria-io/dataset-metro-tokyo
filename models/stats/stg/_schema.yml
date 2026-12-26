@@ -34,3 +34,4 @@ models:
   - name: stg_household_budget_by_tenure
   - name: stg_household_budget_by_occupation
   - name: stg_household_budget_by_income_septile
+  - name: stg_household_budget_by_expenditure_septile
