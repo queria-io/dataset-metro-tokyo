@@ -98,6 +98,7 @@ columns:
     description:
       ja: アドレス・ベース・レジストリの町字ID（記載している自治体のみ）
       en: Town/aza ID of the Address Base Registry (only for municipalities that provide it)
+    entity: jp.town
   - name: location_local_government_code
     title:
       ja: 所在地_全国地方公共団体コード
