@@ -82,7 +82,8 @@ ABR の配布元は国外からの取得に 403 を返し、GitHub のランナ�
 50MB ずつの断片と目録に分けて assets.queria.io に置き、ビルドはまずそれを展開して
 取得の代わりにする（pipelines/geocode.py の ABR_SNAPSHOT_URL が目録）。断片は目録の
 SHA-256 で確かめる。展開できなかったときだけ配布元から取る。
-作り直しは日本から scripts/refresh_abr_snapshot.py --upload で行い、出力された日付を
+作り直しは、環境変数 CLOUDFLARE_ACCOUNT_ID に assets.queria.io のバケットを持つアカウントの
+ID を入れ、日本から scripts/refresh_abr_snapshot.py --upload で行う。出力された日付を
 ABR_SNAPSHOT_DATE に書いて PR にする。CDN のキャッシュに古い中身が残らないよう、
 置く名前には作った日付を入れて上書きしない。
 
