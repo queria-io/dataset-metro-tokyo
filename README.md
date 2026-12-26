@@ -26,7 +26,7 @@
 | `ods` | 自治体標準オープンデータセット 22 種類（AED・避難場所・公共施設・子育て施設・介護サービス事業所・人口など）を、種類ごとに区市町村をまたいで統合したもの。取り込みの結果は `ods.source_files` |
 | `childcare` | 都内の認可保育所（`nursery_schools`）と児童館（`children_centers`） |
 | `public_health_centers` | 保健所台帳の食品関係営業（`food_establishments`）と環境衛生施設（`sanitation_facilities`） |
-| `stats` | 住民基本台帳の世帯と人口（`resident_population`）、国籍・地域別外国人人口（`foreign_population`）、毎月勤労統計調査の給与・労働時間・労働者数・賞与・入職率と離職率・指数（`labour_*`）、労働力調査の就業状態・産業別就業者数・完全失業率（`labour_force`）とその四半期平均（`labour_force_quarterly`）、東京都・南関東・全国の完全失業率（`labour_force_unemployment_rate`）とその四半期平均（`labour_force_unemployment_rate_quarterly`）、就業状態・活動状態別15歳以上人口（`labour_force_activity`）とその四半期平均（`labour_force_activity_quarterly`）、従業上の地位別就業者数の四半期平均（`labour_force_status_quarterly`）、年齢階級別就業状態（`labour_force_by_age`）、主な職業別就業者数（`labour_force_by_occupation`）、年齢階級・雇用形態別の役員を除く雇用者数（`labour_force_by_employment_type`）、都民のくらしむきの家計収支（`household_budget`）、生計支出7分位階層別の家計支出（`household_budget_by_expenditure_septile`）、年間収入階級別の家計支出（`household_budget_by_income`）、年間収入7分位階層別の家計支出（`household_budget_by_income_septile`）、世帯主年齢階層別の家計支出（`household_budget_by_age`）、世帯人員別の家計支出（`household_budget_by_size`）、世帯類型別の家計支出（`household_budget_by_type`）、住居所有形態別の家計支出（`household_budget_by_tenure`）と職能形態別の家計支出（`household_budget_by_occupation`） |
+| `stats` | 住民基本台帳の世帯と人口（`resident_population`）、国籍・地域別外国人人口（`foreign_population`）、毎月勤労統計調査の給与・労働時間・労働者数・賞与・入職率と離職率・指数（`labour_*`）、労働力調査の就業状態・産業別就業者数・完全失業率（`labour_force`）とその四半期平均（`labour_force_quarterly`）、東京都・南関東・全国の完全失業率（`labour_force_unemployment_rate`）とその四半期平均（`labour_force_unemployment_rate_quarterly`）、就業状態・活動状態別15歳以上人口（`labour_force_activity`）とその四半期平均（`labour_force_activity_quarterly`）、従業上の地位別就業者数の四半期平均（`labour_force_status_quarterly`）、年齢階級別就業状態（`labour_force_by_age`）、主な職業別就業者数（`labour_force_by_occupation`）、年齢階級・雇用形態別の役員を除く雇用者数（`labour_force_by_employment_type`）、都民のくらしむきの家計収支（`household_budget`）、生計支出7分位階層別の家計支出（`household_budget_by_expenditure_septile`）、年間収入階級別の家計支出（`household_budget_by_income`）、年間収入7分位階層別の家計支出（`household_budget_by_income_septile`）、世帯主年齢階層別の家計支出（`household_budget_by_age`）、世帯人員別の家計支出（`household_budget_by_size`）、世帯類型別の家計支出（`household_budget_by_type`）、住居所有形態別の家計支出（`household_budget_by_tenure`）、職能形態別の家計支出（`household_budget_by_occupation`）と、勤労者世帯の世帯主年齢階層別の収入と家計支出（`household_budget_workers_by_age`） |
 | `industry` | 第3次産業活動指数の月次（`tertiary_activity_index`）。業種別の原指数と季節調整済指数を、2013年1月から持つ |
 | `disaster` | 町丁目別の地震の地域危険度（`seismic_risk`）。建物倒壊・火災・総合の危険量と順位とランク、災害時活動困難度、地盤分類、町丁目の境界。東京都の 5,192 町丁目 |
 | `procurement` | 区市町村の随意契約の締結状況（`private_contracts`）、工事の発注予定（`planned_works`）、物品買入れの発注予定（`planned_goods`）。今は練馬区だけ。取り込みの結果は `procurement.source_files` |
@@ -313,6 +313,18 @@ WHERE ST_Contains(geometry, ST_Point(139.7454, 35.6586))
 - 調査世帯数の少ない世帯類型（母子世帯は 2006 年に 7 世帯、母親と 20 歳未満の子供のみの世帯は 2025 年に 6 世帯）は、年による値の揺れが大きくなります
 - `share` は消費支出を 100 とした割合です。対前年増加率の列は原典にありません
 - 項目の数は年で違います（2006〜2011 年 140、2012〜2018 年 146、2019 年から 135）。2006〜2018 年は現物総額の項目があり、2019 年からはありません。被服の項目名の変更（2025 年）と「めん類」の表記の変更（2015 年）は `household_budget_by_size` と同じなので、年をまたいで比べるときは両方の名前を指定してください
+
+`household_budget_workers_by_age`（都民のくらしむきの第 19 表）:
+
+- 東京都生計分析調査（都民のくらしむき）の年報の第 19 表で、勤労者世帯の 1 世帯当たり年平均 1 か月間の収入・生計支出・税と社会保険料・可処分所得・黒字を、世帯主の年齢階層と都平均で持ちます。1 行が 1 年・1 階層・1 項目で、2006 年からです。年報が出るたびに、取得する年が増えます
+- 年齢階層は 2011 年までが 30 歳未満・30〜34 歳から 5 歳刻みで 65 歳以上まで、2012 年からが 35 歳未満・35〜39 歳から 5 歳刻みで 65 歳以上までです
+- 項目は原典の見出しを「／」でつないだもので、上位の項目を含みます。同じ年の項目を足さないでください。世帯数分布（都内の勤労者世帯を 10,000 とした各階層の数）・調査世帯数・世帯人員・有業人員・世帯主平均年齢も項目として入り、単位は `unit` にあります
+- 可処分所得は実収入から「実支出／その他の実支出」を引いた額、黒字は可処分所得から消費支出を引いた額で、どの年・階層でも丸めの範囲で一致します
+- `household_budget_by_age`（全世帯）の支出の項目は、先頭に「実支出／」を付けるとこの表の項目名になります。勤労者世帯と全世帯を比べるときに使ってください
+- 調査世帯数は都平均で 321〜415 世帯、年齢階層では 12〜76 世帯です。少ない年齢階層（30 歳未満は 2009 年に 12 世帯）は、年による値の揺れが大きくなります
+- `share` は、実収入の項目が実収入を 100、消費支出と「（再掲）」の項目が消費支出を 100、現物総額の項目が現物総額を 100 とした割合です。対前年増加率の列は原典にありません
+- 項目の数は年で違います（2006〜2011 年 219、2012〜2018 年 225、2019 年 212、2020 年から 209）。「（再掲）」の項目は 2012 年からです。現物総額の項目は 2006〜2018 年にあり、2018 年は値が空です
+- 項目名は年で変わるので、年をまたいで比べるときは両方の名前を指定してください。2007 年に「収入総額」「支出総額」が「受取」「支払」に、2010 年に「保険取金」「保険掛金」が「保険金」「保険料」に、2020 年に「分割払購入借入金」と「一括払購入借入金」が「クレジット購入借入金」に変わりました。「麺類」（2015 年）と被服（2025 年）の変更は `household_budget_by_age` と同じです
 
 ## procurement の注意
 
