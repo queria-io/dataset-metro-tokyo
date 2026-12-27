@@ -116,6 +116,7 @@ columns:
     title:
       ja: 医療機関コード
       en: Medical institution code
+    entity: jp.medical_institution
   - name: consultation_days
     title:
       ja: 診療曜日

@@ -88,6 +88,7 @@ columns:
     title:
       ja: 町字ID
       en: Machiaza ID
+    entity: jp.town
   - name: street_number
     title:
       ja: 番地以下

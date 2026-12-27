@@ -44,6 +44,7 @@ columns:
     description:
       ja: 文部科学省が定める学校コード（付番済の自治体のみ）
       en: School code defined by the Ministry of Education, Culture, Sports, Science and Technology (only for municipalities that have assigned it)
+    entity: jp.school
   - name: school_name
     title:
       ja: 学校名称
