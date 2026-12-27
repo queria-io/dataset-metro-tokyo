@@ -14,34 +14,64 @@ description:
     Source: Tokyo Metropolitan Open Data Catalog (Tokyo Metropolitan Government and municipalities in Tokyo). Processed by Queria.
 image: cover.png
 topics:
-  - 東京都
-  - 子育て
-  - 保育所
-  - 児童館
-  - 施設
-  - GIS
-  - カタログ
-  - メタデータ
-  - 人口
-  - 世帯
-  - 外国人
-  - 賃金
-  - 賞与
-  - 労働時間
-  - パートタイム
-  - 雇用
-  - 入職率
-  - 離職率
-  - 賃金指数
-  - 実質賃金
-  - 食品衛生
-  - 営業許可
-  - 飲食店
-  - 生活衛生
-  - 調達
-  - 随意契約
-  - 発注予定
-  - 入札
+  ja:
+    - 東京都
+    - 子育て
+    - 保育所
+    - 児童館
+    - 施設
+    - GIS
+    - カタログ
+    - メタデータ
+    - 人口
+    - 世帯
+    - 外国人
+    - 賃金
+    - 賞与
+    - 労働時間
+    - パートタイム
+    - 雇用
+    - 入職率
+    - 離職率
+    - 賃金指数
+    - 実質賃金
+    - 食品衛生
+    - 営業許可
+    - 飲食店
+    - 生活衛生
+    - 調達
+    - 随意契約
+    - 発注予定
+    - 入札
+  en:
+    - Tokyo
+    - childcare
+    - childcare centers
+    - children's centers
+    - facilities
+    - GIS
+    - catalog
+    - metadata
+    - population
+    - households
+    - foreign nationals
+    - wages
+    - bonuses
+    - working hours
+    - part-time work
+    - employment
+    - accession rate
+    - separation rate
+    - wage indices
+    - real wages
+    - food sanitation
+    - business permits
+    - restaurants
+    - environmental health
+    - procurement
+    - negotiated contracts
+    - planned orders
+    - bidding
 synonyms:
   - 東京都オープンデータ
   - 自治体標準オープンデータセット
