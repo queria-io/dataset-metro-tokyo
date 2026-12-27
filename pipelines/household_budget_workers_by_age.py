@@ -16,7 +16,6 @@ CSV の形は年間収入階級別の第3表（pipelines/household_budget_by_inc
 https://www.toukei.metro.tokyo.lg.jp/seikei/sb-index.htm
 """
 
-import csv
 import json
 import logging
 import re
@@ -24,6 +23,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
+from pipelines.csv_utils import csv_rows
 from pipelines.household_budget import INDEX_URL, _get, _latest_annual_page
 from pipelines.household_budget_by_income import _annual_pages, _parse
 from shared.fetch import replacing
@@ -76,7 +76,7 @@ def download_household_budget_workers_by_age(dest_dir: str) -> None:
             raise RuntimeError(f"第19表の CSV を1つに決められません: {page_url} {links}")
         url = urljoin(page_url, links[0])
         text = _get(url)
-        if not _is_target(list(csv.reader(text.splitlines()))):
+        if not _is_target(list(csv_rows(text))):
             raise RuntimeError(
                 f"第19表が世帯主年齢階層別の勤労者世帯の表ではありません: {url}"
             )

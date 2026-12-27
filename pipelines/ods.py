@@ -13,7 +13,6 @@ strict デコードを試行する。
 https://catalog.data.metro.tokyo.lg.jp/
 """
 
-import csv
 import json
 import logging
 import re
@@ -30,6 +29,8 @@ from urllib.request import Request, urlopen
 
 import certifi
 import yaml
+
+from pipelines.csv_utils import csv_rows
 
 logger = logging.getLogger("pipelines")
 
@@ -493,7 +494,7 @@ def download_and_normalize(
                 return
 
             text, encoding = _decode(data)
-            rows = list(csv.reader(text.splitlines()))
+            rows = list(csv_rows(text))
             header_index = _find_header(rows, dataset.header_map)
             if header_index is None:
                 log_source(

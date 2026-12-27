@@ -70,15 +70,24 @@ case when {{ lat }} is not null then st_point({{ lon }}, {{ lat }}) end
 
    住所キーの作り方は pipelines/geocode.py の address_of と一致させること。
    ずれると突合が丸ごと外れ、補完が静かに 0 件になる。address 列を持つ種別は
-   trim(address) だけで引き、空欄の行に分割列を代替させない。 #}
+   改行を除いた住所で引き、空欄の行に分割列を代替させない。 #}
 {# 結合先の stg_geocode も address 列を持つので、必ず別名で修飾する。
    修飾を落とすと Ambiguous reference で dbt build が落ちる #}
+{# Python の address_of と同じ順で、各欄の改行を除いてから前後の空白を取る。
+   DuckDB の trim だけではタブが残る。 #}
+{% macro ods_address_part(column) -%}
+regexp_replace(
+    regexp_replace({{ column }}, '[\x0a-\x0d\x1c-\x1e\x{85}\x{2028}\x{2029}]', '', 'g'),
+    '^[\t\x1f\p{Zs}]+|[\t\x1f\p{Zs}]+$', '', 'g'
+)
+{%- endmacro %}
+
 {% macro ods_address_key(parts=none, relation='source') -%}
-{%- if parts -%}
-concat_ws('', {% for part in parts %}trim(coalesce({{ relation }}.{{ part }}, '')){% if not loop.last %}, {% endif %}{% endfor %})
-{%- else -%}
-trim({{ relation }}.address)
-{%- endif -%}
+concat_ws('',
+    {% for part in parts or ['address'] %}
+    {{ ods_address_part(relation ~ '.' ~ part) }}{% if not loop.last %},{% endif %}
+    {% endfor %}
+)
 {%- endmacro %}
 
 {# columns にジオコーディング結果の列名を渡すと、abr_<列名> として一緒に受け取れる。

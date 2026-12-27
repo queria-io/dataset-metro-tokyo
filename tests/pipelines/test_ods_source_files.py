@@ -10,6 +10,7 @@ reason の文字列形式は source_files.tabledoc.yml の列説明で利用者�
 import json
 from unittest.mock import patch
 
+import pytest
 import yaml
 
 from pipelines import ods
@@ -257,3 +258,22 @@ def test_page_whose_csv_is_already_registered_is_recorded_as_duplicate(tmp_path)
     assert page_rows[0]["reason"] == "duplicate_url: kept=c1"
     # CSV はカタログ側の1回だけ取り込む
     assert [r["resource_id"] for r in rows if r["status"] == "ok"] == ["c1"]
+
+
+@pytest.mark.parametrize(
+    "field, expected",
+    [
+        ('"\n市役所\n本館\r\n受付\u2028付近\t"', "市役所\n本館\r\n受付\u2028付近"),
+        ("市役所\v本館\v受付", "市役所\v本館\v受付"),
+    ],
+)
+def test_csv_line_breaks_are_preserved(tmp_path, field, expected):
+    data = f'名称,住所,備考\r\n{field},○○市,"\t \r\n　"\r\n'.encode()
+    resource = {"id": "r1", "name": "AED一覧", "format": "CSV", "url": CSV_URL}
+    rows = run(tmp_path, [package([resource])], responses={CSV_URL: data})
+
+    assert rows[0]["row_count"] == 1
+    record = json.loads((tmp_path / "out" / "aed.ndjson").read_text(encoding="utf-8"))
+    assert record["name"] == expected
+    assert record["address"] == "○○市"
+    assert "_extras" not in record
