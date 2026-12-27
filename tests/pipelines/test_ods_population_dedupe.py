@@ -191,3 +191,16 @@ def test_resource_without_modified_time_loses_to_one_with(con):
     assert con.execute("select resource_id from stg_population").fetchall() == [
         ("r-dated",)
     ]
+
+
+def test_comma_separated_counts_are_cast_to_bigint(con):
+    """桁区切りカンマ付きの数値（豊島区等）が NULL に落ちず BIGINT になる。"""
+    con.execute(
+        "insert into raw_population (_org_code, survey_date, area_code, area_name, total_population, male, female, age_0_4_male, households, _resource_id, _resource_modified) "
+        "values ('t131164', '2022/4/1', '0', '豊島区', '283,595', '142,042', '141,553', '4,653', '176,816', 'r-toshima', null)"
+    )
+
+    row = con.execute(
+        "select total_population, male, female, age_0_4_male, households from stg_population"
+    ).fetchone()
+    assert row == (283595, 142042, 141553, 4653, 176816)
