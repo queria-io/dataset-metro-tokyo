@@ -27,6 +27,8 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+from pipelines.csv_utils import LINE_BREAKS
+
 logger = logging.getLogger("pipelines")
 
 #: 使う abr-geocoder のバージョン。上げるときは採用率を測ってから
@@ -144,11 +146,11 @@ def address_of(row: dict, dataset_id: str) -> str:
 
     address 列を持つ種別はその値だけを使う。持たない種別だけ ADDRESS_PARTS の列を
     連結する。address が空の行に連結を代替させないのは、SQL 側の突合条件を
-    単純に保つため（trim(address) だけで引ける）。
+    単純に保つため。1 行ずつ検索するので、検索と結合に使う住所からは従来どおり改行を除く。
     """
     parts = ADDRESS_PARTS.get(dataset_id)
     if parts is None:
-        return _clean(row.get("address"))
+        return LINE_BREAKS.sub("", _clean(row.get("address"))).strip()
     return "".join(_clean(row.get(part)) for part in parts)
 
 

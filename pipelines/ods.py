@@ -13,7 +13,6 @@ strict デコードを試行する。
 https://catalog.data.metro.tokyo.lg.jp/
 """
 
-import csv
 import json
 import logging
 import re
@@ -30,6 +29,8 @@ from urllib.request import Request, urlopen
 
 import certifi
 import yaml
+
+from pipelines.csv_utils import csv_rows, strip_single_line
 
 logger = logging.getLogger("pipelines")
 
@@ -413,14 +414,14 @@ def _normalize_rows(
         record: dict = {}
         extras: dict = {}
         for i, cell in enumerate(row):
-            value = cell.strip()
+            value = strip_single_line(cell)
             if not value:
                 continue
             if i in key_by_index:
                 record[key_by_index[i]] = value
             elif i in extra_by_index:
                 extras[extra_by_index[i]] = value
-        if not record.get(dataset.identity_column):
+        if not record.get(dataset.identity_column, "").strip():
             continue
         if extras:
             record["_extras"] = extras
@@ -493,7 +494,7 @@ def download_and_normalize(
                 return
 
             text, encoding = _decode(data)
-            rows = list(csv.reader(text.splitlines()))
+            rows = list(csv_rows(text))
             header_index = _find_header(rows, dataset.header_map)
             if header_index is None:
                 log_source(

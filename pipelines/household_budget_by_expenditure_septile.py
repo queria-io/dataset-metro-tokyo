@@ -17,7 +17,6 @@ CSV の形は年間収入階級別の第3表（pipelines/household_budget_by_inc
 https://www.toukei.metro.tokyo.lg.jp/seikei/sb-index.htm
 """
 
-import csv
 import json
 import logging
 import re
@@ -25,6 +24,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
+from pipelines.csv_utils import csv_rows
 from pipelines.household_budget import INDEX_URL, _get, _latest_annual_page
 from pipelines.household_budget_by_income import _annual_pages, _parse
 from shared.fetch import replacing
@@ -45,7 +45,7 @@ _OUTPUT_FILENAME = "household_budget_by_expenditure_septile.ndjson"
 def _is_target(text: str) -> bool:
     """CSV の末尾に置かれた表題の行が生計支出7分位階層別の全世帯の表であること。"""
     return any(
-        row and _TITLE_RE.match(row[0].strip()) for row in csv.reader(text.splitlines())
+        row and _TITLE_RE.match(row[0].strip()) for row in csv_rows(text)
     )
 
 

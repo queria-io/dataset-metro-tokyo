@@ -16,7 +16,6 @@ CSV は 1行 = 項目、列 = 階級 × 指標（「400万円未満／実数（�
 https://www.toukei.metro.tokyo.lg.jp/seikei/sb-index.htm
 """
 
-import csv
 import json
 import logging
 import re
@@ -24,6 +23,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
+from pipelines.csv_utils import csv_rows
 from pipelines.household_budget import INDEX_URL, _get, _latest_annual_page
 from shared.fetch import replacing
 
@@ -101,7 +101,7 @@ def _parse(
     （「-」は該当なし、空欄は原典に無い列）。
     階層0の項目は親にしないが、root_items に渡した名前だけは続く項目の親にする。
     """
-    rows = list(csv.reader(text.splitlines()))
+    rows = list(csv_rows(text))
     if not rows:
         raise ValueError("空のファイルです")
     headers = [h.strip() for h in rows[0]]
@@ -182,7 +182,7 @@ def download_household_budget_by_income(dest_dir: str) -> None:
             raise RuntimeError(f"第3表の CSV を1つに決められません: {page_url} {links}")
         url = urljoin(page_url, links[0])
         text = _get(url)
-        if not _is_target(list(csv.reader(text.splitlines()))):
+        if not _is_target(list(csv_rows(text))):
             skipped.append(report_year)
             continue
         parsed = _parse(text, report_year)

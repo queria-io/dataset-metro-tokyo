@@ -14,7 +14,6 @@
 https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
 """
 
-import csv
 import html
 import json
 import logging
@@ -23,6 +22,8 @@ import time
 from datetime import UTC, date, datetime
 from pathlib import Path
 from urllib.request import Request, urlopen
+
+from pipelines.csv_utils import csv_rows, strip_single_line
 
 logger = logging.getLogger("pipelines")
 
@@ -216,7 +217,7 @@ def _parse(text: str, columns: dict[str, str], fixed: dict[str, str]) -> list[di
 
     様式が変わったことに気付けるよう、未知の列が 1 つでもあれば止める。
     """
-    rows = list(csv.reader(text.splitlines()))
+    rows = list(csv_rows(text))
     if not rows:
         raise ValueError("空のファイルです")
 
@@ -233,8 +234,8 @@ def _parse(text: str, columns: dict[str, str], fixed: dict[str, str]) -> list[di
         record = dict(fixed)
         for key, value in zip(keys, row, strict=False):
             if key is not None:
-                record[key] = value.strip()
-        if not (record.get("address") or ""):
+                record[key] = strip_single_line(value)
+        if not (record.get("address") or "").strip():
             continue
         records.append(record)
     return records

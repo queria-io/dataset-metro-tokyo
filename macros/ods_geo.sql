@@ -70,14 +70,14 @@ case when {{ lat }} is not null then st_point({{ lon }}, {{ lat }}) end
 
    住所キーの作り方は pipelines/geocode.py の address_of と一致させること。
    ずれると突合が丸ごと外れ、補完が静かに 0 件になる。address 列を持つ種別は
-   trim(address) だけで引き、空欄の行に分割列を代替させない。 #}
+   改行を除いた住所で引き、空欄の行に分割列を代替させない。 #}
 {# 結合先の stg_geocode も address 列を持つので、必ず別名で修飾する。
    修飾を落とすと Ambiguous reference で dbt build が落ちる #}
 {% macro ods_address_key(parts=none, relation='source') -%}
 {%- if parts -%}
 concat_ws('', {% for part in parts %}trim(coalesce({{ relation }}.{{ part }}, '')){% if not loop.last %}, {% endif %}{% endfor %})
 {%- else -%}
-trim({{ relation }}.address)
+trim(regexp_replace({{ relation }}.address, '[\x0a-\x0d\x1c-\x1e\x{85}\x{2028}\x{2029}]', '', 'g'))
 {%- endif -%}
 {%- endmacro %}
 
