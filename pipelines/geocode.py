@@ -14,6 +14,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -26,8 +27,6 @@ from collections import Counter
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
-
-from pipelines.csv_utils import LINE_BREAKS
 
 logger = logging.getLogger("pipelines")
 
@@ -132,6 +131,7 @@ PREFECTURES = (
     "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県",
 )
 
+LINE_BREAKS = re.compile(r"[\r\n\v\f\x1c-\x1e\x85\u2028\u2029]")
 
 
 def _clean(value: object) -> str:
@@ -148,10 +148,8 @@ def address_of(row: dict, dataset_id: str) -> str:
     連結する。address が空の行に連結を代替させないのは、SQL 側の突合条件を
     単純に保つため。1 行ずつ検索するので、検索と結合に使う住所からは従来どおり改行を除く。
     """
-    parts = ADDRESS_PARTS.get(dataset_id)
-    if parts is None:
-        return LINE_BREAKS.sub("", _clean(row.get("address"))).strip()
-    return "".join(_clean(row.get(part)) for part in parts)
+    parts = ADDRESS_PARTS.get(dataset_id, ("address",))
+    return "".join(LINE_BREAKS.sub("", _clean(row.get(part))).strip() for part in parts)
 
 
 def normalize(text: str) -> str:

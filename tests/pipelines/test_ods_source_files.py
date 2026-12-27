@@ -263,12 +263,12 @@ def test_page_whose_csv_is_already_registered_is_recorded_as_duplicate(tmp_path)
 @pytest.mark.parametrize(
     "field, expected",
     [
-        ('"\n市役所\n本館\r\n受付\u2028付近"', "\n市役所\n本館\r\n受付\u2028付近"),
+        ('"\n市役所\n本館\r\n受付\u2028付近\t"', "市役所\n本館\r\n受付\u2028付近"),
         ("市役所\v本館\v受付", "市役所\v本館\v受付"),
     ],
 )
 def test_csv_line_breaks_are_preserved(tmp_path, field, expected):
-    data = f"名称,住所\r\n{field},○○市\r\n".encode()
+    data = f'名称,住所,備考\r\n{field},○○市,"\t \r\n　"\r\n'.encode()
     resource = {"id": "r1", "name": "AED一覧", "format": "CSV", "url": CSV_URL}
     rows = run(tmp_path, [package([resource])], responses={CSV_URL: data})
 
@@ -276,3 +276,4 @@ def test_csv_line_breaks_are_preserved(tmp_path, field, expected):
     record = json.loads((tmp_path / "out" / "aed.ndjson").read_text(encoding="utf-8"))
     assert record["name"] == expected
     assert record["address"] == "○○市"
+    assert "_extras" not in record

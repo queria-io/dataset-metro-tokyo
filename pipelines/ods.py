@@ -30,7 +30,7 @@ from urllib.request import Request, urlopen
 import certifi
 import yaml
 
-from pipelines.csv_utils import csv_rows, strip_single_line
+from pipelines.csv_utils import csv_rows
 
 logger = logging.getLogger("pipelines")
 
@@ -414,14 +414,14 @@ def _normalize_rows(
         record: dict = {}
         extras: dict = {}
         for i, cell in enumerate(row):
-            value = strip_single_line(cell)
+            value = cell.strip()
             if not value:
                 continue
             if i in key_by_index:
                 record[key_by_index[i]] = value
             elif i in extra_by_index:
                 extras[extra_by_index[i]] = value
-        if not record.get(dataset.identity_column, "").strip():
+        if not record.get(dataset.identity_column):
             continue
         if extras:
             record["_extras"] = extras

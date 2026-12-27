@@ -23,7 +23,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from pipelines.csv_utils import csv_rows, strip_single_line
+from pipelines.csv_utils import csv_rows
 
 logger = logging.getLogger("pipelines")
 
@@ -234,8 +234,8 @@ def _parse(text: str, columns: dict[str, str], fixed: dict[str, str]) -> list[di
         record = dict(fixed)
         for key, value in zip(keys, row, strict=False):
             if key is not None:
-                record[key] = strip_single_line(value)
-        if not (record.get("address") or "").strip():
+                record[key] = value.strip()
+        if not (record.get("address") or ""):
             continue
         records.append(record)
     return records
