@@ -1,11 +1,13 @@
+# 随意契約の締結状況は 4 か月ごとに Excel または CSV で公開される。書式は年によって
+# 見出しの行の位置と列（「契約請求課」の有無）が違い、古いものは .xls、令和7年12月以降は CSV
 """区市町村の調達情報のダウンロード。
 
 東京都オープンデータカタログに登録された区市町村の「調達情報」から、
-工事・物品の発注予定（CSV）と随意契約の締結状況（Excel）を取り込む。
+工事・物品の発注予定（CSV）と随意契約の締結状況（Excel / CSV）を取り込む。
 
 - 発注予定は公共施設・AED と同じ自治体標準オープンデータセットの書式の CSV で、
   半期ごとに同じ URL のまま中身が差し替わる。取り込むのは公開中の最新の半期だけ
-- 随意契約の締結状況は 4 か月ごとの Excel が増えていく。書式は年によって
+- 随意契約の締結状況は 4 か月ごとの Excel または CSV が増えていく。書式は年によって
   見出しの行の位置と列（「契約請求課」の有無）が違い、古いものは .xls
 
 リソースは URL を固定せず、catalog スキーマ用に取得済みの packages.ndjson から
@@ -29,6 +31,8 @@ from urllib.request import Request, urlopen
 
 import openpyxl
 import xlrd
+
+from pipelines.csv_utils import csv_rows
 
 logger = logging.getLogger("pipelines")
 
@@ -92,6 +96,14 @@ _PLANNED_WORK_RE = re.compile(r"^〔工事の発注予定〕(.+)[（(]((?:令和
 _PLANNED_GOODS_RE = re.compile(r"^物品買入れ契約.*の発注予定[（(](.+)[）)]$")
 _CONTRACT_RE = re.compile(r"^〔随意契約の締結状況〕(.+)[（(]((?:令和|平成).+まで)[）)]$")
 
+# 随意契約の CSV 固有の見出し -> 補助キー
+_CONTRACT_CSV_COLUMNS = {
+    "契約種別": "contract_type",
+    "履行（開始）日": "performance_start_raw",
+    "履行終了日": "performance_end_raw",
+}
+
+_ISO_DATE_RE = re.compile(r"(\d{4})-(\d{1,2})-(\d{1,2})")
 _ERA_FIRST_YEAR = {"令和": 2019, "平成": 1989, "R": 2019, "H": 1989}
 # 「令和 3年 7月20日」「令和7年10月28日」「R2.12.2」
 _WAREKI_DATE_RE = re.compile(
@@ -127,11 +139,12 @@ def _year(era: str, number: str) -> int:
 
 
 def parse_wareki_dates(text: str | None) -> list[date]:
-    """文字列に含まれる和暦の日付を順に返す（「R2.12.3～R3.2.26」なら 2 つ）。"""
+    """文字列に含まれる和暦・西暦の日付を順に返す（「R2.12.3～R3.2.26」なら 2 つ）。"""
     if not text:
         return []
-    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):  # Excel の日付セル
-        return [date.fromisoformat(text)]
+    iso_dates = _ISO_DATE_RE.findall(text)
+    if iso_dates:
+        return [date(int(y), int(m), int(d)) for y, m, d in iso_dates]
     return [
         date(_year(era, y), int(m), int(d))
         for era, y, m, d in _WAREKI_DATE_RE.findall(text)
@@ -167,6 +180,61 @@ def _cell_text(value) -> str | None:
         return value.date().isoformat()
     text = re.sub(r"\s*\r?\n\s*", "", str(value)).strip()
     return text or None
+
+
+def _is_excel(data: bytes) -> bool:
+    return data[:2] == b"PK" or data[:8] == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+
+
+def _decode_csv(data: bytes) -> str:
+    for encoding in ("utf-8-sig", "cp932"):
+        try:
+            return data.decode(encoding)
+        except UnicodeDecodeError:
+            continue
+    raise ValueError("not_excel")
+
+
+def parse_contracts_csv(text: str) -> list[dict]:
+    """CSV 形式の随意契約の締結状況を行のリストにする。"""
+    rows = list(csv_rows(text.lstrip("\ufeff")))
+    if not rows:
+        raise ValueError("not_excel")
+    headers = [re.sub(r"\s+", "", h.strip()) for h in rows[0]]
+    header: dict[int, str] = {}
+    for i, h in enumerate(headers):
+        if h in _CONTRACT_CSV_COLUMNS:
+            header[i] = _CONTRACT_CSV_COLUMNS[h]
+            continue
+        base = re.sub(r"[（(].*$", "", h)
+        if base in _CONTRACT_COLUMNS:
+            header[i] = _CONTRACT_COLUMNS[base]
+    if "title" not in header.values() or "business_type" not in header.values():
+        raise ValueError("not_excel")
+
+    out = []
+    for row in rows[1:]:
+        cells = [_cell_text(v) for v in row]
+        record = {key: cells[i] if i < len(cells) else None for i, key in header.items()}
+        if not record.get("title"):
+            continue
+        contract_type = record.pop("contract_type", None)
+        if contract_type:
+            record["category"] = (
+                "工事・設計等" if contract_type.startswith("工事") else "物品・委託・賃貸借等"
+            )
+        start_raw = record.pop("performance_start_raw", None)
+        end_raw = record.pop("performance_end_raw", None)
+        if start_raw and end_raw:
+            record["performance_period"] = f"{start_raw}～{end_raw}"
+        elif start_raw or end_raw:
+            record["performance_period"] = start_raw or end_raw
+        else:
+            record["performance_period"] = None
+        record["contract_amount_text"] = record.get("contract_amount")
+        record["contract_amount"] = parse_amount(record.get("contract_amount"))
+        out.append(record)
+    return out
 
 
 def _sheet_rows(data: bytes) -> list[list]:
@@ -309,31 +377,45 @@ def download_procurement(
         try:
             data = _fetch(url)
             if kind == "private_contracts":
-                title, rows = parse_contracts(_sheet_rows(data))
-                # リソース名と中身の期間が食い違うことがある（令和6年12月〜令和7年3月の
-                # リソースに令和5年12月〜令和6年3月の表が入っている）。期間は表題から取る
-                file_period = _PERIOD_IN_TITLE_RE.search(title or "")
-                period_label = unicodedata.normalize(
-                    "NFKC", file_period.group(1) if file_period else period_label
-                )
+                if _is_excel(data):
+                    title, rows = parse_contracts(_sheet_rows(data))
+                    # リソース名と中身の期間が食い違うことがある（令和6年12月〜令和7年3月の
+                    # リソースに令和5年12月〜令和6年3月の表が入っている）。期間は表題から取る
+                    file_period = _PERIOD_IN_TITLE_RE.search(title or "")
+                    period_label = unicodedata.normalize(
+                        "NFKC", file_period.group(1) if file_period else period_label
+                    )
+                else:
+                    rows = parse_contracts_csv(_decode_csv(data))
                 entry["period_label"] = period_label
-                if (category, period_label) in seen_contracts:
+                start, end = parse_period_months(period_label)
+                records = []
+                categories: list[str] = []
+                for r in rows:
+                    rec_category = r.pop("category", category)
+                    if (rec_category, period_label) in seen_contracts:
+                        continue
+                    if rec_category not in categories:
+                        categories.append(rec_category)
+                    records.append(
+                        {
+                            **to_contract_record(r),
+                            **common,
+                            "category": rec_category,
+                            "period_label": period_label,
+                            "org_code": org_code,
+                            "org_name": org.get("title"),
+                            "period_start_month": start,
+                            "period_end_month": end,
+                        }
+                    )
+                if not records and rows:
                     ledger.append({**entry, "status": "skipped", "reason": "duplicate_content"})
                     continue
-                seen_contracts.add((category, period_label))
-                start, end = parse_period_months(period_label)
-                records = [
-                    {
-                        **to_contract_record(r),
-                        **common,
-                        "period_label": period_label,
-                        "org_code": org_code,
-                        "org_name": org.get("title"),
-                        "period_start_month": start,
-                        "period_end_month": end,
-                    }
-                    for r in rows
-                ]
+                for rec_category in categories:
+                    seen_contracts.add((rec_category, period_label))
+                if categories:
+                    entry["category"] = " / ".join(categories)
             else:
                 columns = (
                     _PLANNED_WORK_COLUMNS if kind == "planned_works" else _PLANNED_GOODS_COLUMNS
