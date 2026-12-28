@@ -7,8 +7,10 @@ import pytest
 from pipelines.procurement import (
     _PLANNED_WORK_COLUMNS,
     classify,
+    download_procurement,
     parse_amount,
     parse_contracts,
+    parse_contracts_csv,
     parse_period_months,
     parse_planned,
     parse_wareki_dates,
@@ -49,6 +51,10 @@ def test_parse_wareki_dates():
     ]
     assert parse_wareki_dates("R2.12.3～R3.2.26") == [date(2020, 12, 3), date(2021, 2, 26)]
     assert parse_wareki_dates("2025-04-01") == [date(2025, 4, 1)]
+    assert parse_wareki_dates("2025-12-5～2026-2-20") == [
+        date(2025, 12, 5),
+        date(2026, 2, 20),
+    ]
     assert parse_wareki_dates(None) == []
 
 
@@ -102,3 +108,63 @@ def test_parse_planned_design_headers():
 def test_parse_planned_header_mismatch():
     with pytest.raises(ValueError, match="header_mismatch"):
         parse_planned("件名,備考\nA,\n", _PLANNED_WORK_COLUMNS)
+
+
+def test_parse_contracts_csv_and_download(tmp_path, monkeypatch):
+    import json
+
+    csv_text = (
+        "\ufeff契約期間区分,契約種別,整理番号,件名,業種,契約金額（契約変更後の金額を含む）,"
+        "契約年月日,履行（開始）日,履行終了日,契約者,区内外,随意契約理由,契約請求課\n"
+        "2025年12月~2026年3月,工事請負・工事系委託（設計、工事監理、測量等）,1,補修工事,"
+        "建築工事,10120000,2025-12-17,2025-12-18,2026-2-20,A建設,区内,理由1,総務課\n"
+        "2025年12月~2026年3月,物品、委託、賃貸借等,1,絵本購入,図書,,2025-12-5,2026-3-6,,"
+        "B書店,区外,理由2,図書課\n"
+    )
+    records = parse_contracts_csv(csv_text)
+    assert len(records) == 2
+    assert records[0]["category"] == "工事・設計等"
+    assert records[0]["contract_amount"] == 10_120_000
+    assert records[1]["category"] == "物品・委託・賃貸借等"
+    assert records[1]["contract_amount"] is None
+
+    r0 = to_contract_record(records[0])
+    assert (r0["contract_date"], r0["performance_start"], r0["performance_end"]) == (
+        "2025-12-17",
+        "2025-12-18",
+        "2026-02-20",
+    )
+    r1 = to_contract_record(records[1])
+    assert (r1["contract_date"], r1["performance_start"], r1["performance_end"]) == (
+        "2025-12-05",
+        None,
+        "2026-03-06",
+    )
+
+    pkg = {
+        "id": "pkg-1",
+        "name": "t131202d0000000114",
+        "organization": {"title": "練馬区"},
+        "resources": [
+            {
+                "name": "〔随意契約の締結状況〕随意契約の締結状況(令和7年12月から令和8年3月まで)",
+                "url": "https://example.com/20260715_zuiikeiyaku.csv",
+            }
+        ],
+    }
+    packages_path = tmp_path / "packages.ndjson"
+    packages_path.write_text(json.dumps(pkg, ensure_ascii=False) + "\n", encoding="utf-8")
+    dest = tmp_path / "out"
+    monkeypatch.setattr("pipelines.procurement._fetch", lambda _url: csv_text.encode("utf-8"))
+    download_procurement(str(dest), packages_path=str(packages_path))
+
+    written = [json.loads(line) for line in (dest / "private_contracts.ndjson").read_text().splitlines()]
+    assert len(written) == 2
+    assert [(w["category"], w["seq_no"], w["period_start_month"], w["period_end_month"]) for w in written] == [
+        ("工事・設計等", "1", "2025-12", "2026-03"),
+        ("物品・委託・賃貸借等", "1", "2025-12", "2026-03"),
+    ]
+    ledger = [json.loads(line) for line in (dest / "source_files.ndjson").read_text().splitlines()]
+    assert ledger[0]["status"] == "ok"
+    assert ledger[0]["rows"] == 2
+    assert ledger[0]["category"] == "工事・設計等 / 物品・委託・賃貸借等"
