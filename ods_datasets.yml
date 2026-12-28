@@ -288,7 +288,7 @@ datasets:
       - key: poi_code
         source: ["POIコード"]
       - key: address
-        source: ["所在地_連結表記", "住所"]
+        source: ["所在地_連結表記", "所在地_連結表示", "住所"]
       - key: prefecture
         source: ["所在地_都道府県", "都道府県名"]
       - key: city

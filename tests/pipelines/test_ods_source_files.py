@@ -277,3 +277,30 @@ def test_csv_line_breaks_are_preserved(tmp_path, field, expected):
     assert record["name"] == expected
     assert record["address"] == "○○市"
     assert "_extras" not in record
+
+
+def test_public_facility_address_alias_is_loaded(tmp_path):
+    """「所在地_連結表示」を使う公共施設一覧 CSV でも address が欠落しないこと。"""
+    config_path = str(ods.Path(__file__).resolve().parents[2] / "ods_datasets.yml")
+    csv_data = (
+        "全国地方公共団体コード,ID,地方公共団体名,名称,所在地_連結表示\n"
+        "132098,1,○○市,○○市役所,東京都○○市中央1-2-3\n"
+    ).encode("utf-8")
+    pkg = package(
+        [{"id": "r1", "name": "公共施設一覧", "format": "CSV", "url": "https://example.jp/132098_public_facility.csv"}],
+        title="公共施設一覧",
+    )
+    pkg_path = write_packages(tmp_path, [pkg])
+    out_dir = tmp_path / "out"
+    with patch("pipelines.ods._fetch", return_value=csv_data):
+        ods.download_and_normalize(
+            config_path=config_path,
+            packages_path=pkg_path,
+            dest_dir=str(out_dir),
+        )
+
+    rows = [json.loads(line) for line in (out_dir / "source_files.ndjson").read_text(encoding="utf-8").splitlines()]
+    assert rows[0]["status"] == "ok"
+    assert rows[0]["row_count"] == 1
+    record = json.loads((out_dir / "public_facility.ndjson").read_text(encoding="utf-8"))
+    assert record["address"] == "東京都○○市中央1-2-3"
